@@ -113,8 +113,8 @@ footer{margin-top:40px;padding:24px 0 34px;border-top:1px solid var(--line);colo
   /* avisos da Comissão por equipe (ficam aqui, não no equipes.js, para não sumirem quando a lista for gerada de novo) */
   var MAIL = 'andrea.biavatti@sistemafiep.org.br';
   var AVISO_EMAIL = '<b>⚠ E-mail do líder inválido</b>O e-mail informado na inscrição não existe, e a senha da área da equipe não pode ser enviada. O líder deve mandar o e-mail correto para <a href="mailto:' + MAIL + '?subject=Rali%20-%20e-mail%20correto%20do%20l%C3%ADder">' + MAIL + '</a>.';
-  var AVISOS = { 'EQ-12': AVISO_EMAIL, 'EQ-65': AVISO_EMAIL, 'EQ-78': AVISO_EMAIL };
-  var NOTAS = { 'EQ-92': '<b>Equipe formada pela Comissão (02/12)</b>Juntou as inscrições individuais EQ-92 e EQ-100, com o mesmo desafio. As outras inscrições individuais dos dois (EQ-05, EQ-98 e EQ-99) foram encerradas.' };
+  var AVISOS = { 'EQ-12': AVISO_EMAIL, 'EQ-65': AVISO_EMAIL };
+  var NOTAS = { 'EQ-79': '<b>Inscrição enviada mais de uma vez</b>Vale esta. As cópias EQ-77, EQ-78 foram retiradas da lista.', 'EQ-121': '<b>Inscrição enviada mais de uma vez</b>Vale esta. A cópia EQ-120 foi retirada da lista (sem o Josimar).', 'EQ-116': '<b>Inscrição enviada mais de uma vez</b>Vale esta. A cópia EQ-115 foi retirada da lista (sem a Simone).', 'EQ-41': '<b>Inscrição enviada mais de uma vez</b>Vale esta. A cópia EQ-119 foi retirada da lista.', 'EQ-74': '<b>Integrante novo (02/12)</b>O Leyber entrou na equipe; ele vinha da EQ-73, que se desfez.', 'EQ-92': '<b>Equipe formada pela Comissão (02/12)</b>Juntou as inscrições individuais EQ-92 e EQ-100, com o mesmo desafio. As outras inscrições individuais dos dois (EQ-05, EQ-98 e EQ-99) foram encerradas.' };
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
   function limpa(s){ s = String(s || ''); if (s.normalize) s = s.normalize('NFD').replace(/[̀-ͯ]/g, ''); return s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
