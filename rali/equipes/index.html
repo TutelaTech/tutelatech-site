@@ -60,6 +60,7 @@ h1{font-size:44px;font-weight:800}
 .pessoas{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding:0;list-style:none}
 .eq .alerta{margin-top:10px;background:var(--gold-2);border:1.5px solid var(--gold);border-radius:10px;padding:8px 10px;font-size:14.5px;line-height:1.4}
 .eq .alerta b{display:block;font:800 16px var(--display)}
+.eq .alerta.nota-eq{background:var(--blue-2);border-color:var(--blue)}
 .eq .alerta a{font-weight:700;word-break:break-all}
 .pessoas li{background:var(--blue-2);border-radius:999px;padding:4px 10px;font:700 14px var(--display)}
 .pessoas li small{font:700 11px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-left:4px}
@@ -113,6 +114,7 @@ footer{margin-top:40px;padding:24px 0 34px;border-top:1px solid var(--line);colo
   var MAIL = 'andrea.biavatti@sistemafiep.org.br';
   var AVISO_EMAIL = '<b>⚠ E-mail do líder inválido</b>O e-mail informado na inscrição não existe, e a senha da área da equipe não pode ser enviada. O líder deve mandar o e-mail correto para <a href="mailto:' + MAIL + '?subject=Rali%20-%20e-mail%20correto%20do%20l%C3%ADder">' + MAIL + '</a>.';
   var AVISOS = { 'EQ-12': AVISO_EMAIL, 'EQ-65': AVISO_EMAIL, 'EQ-78': AVISO_EMAIL };
+  var NOTAS = { 'EQ-92': '<b>Equipe formada pela Comissão (02/12)</b>Juntou as inscrições individuais EQ-92 e EQ-100, com o mesmo desafio. As outras inscrições individuais dos dois (EQ-05, EQ-98 e EQ-99) foram encerradas.' };
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
   function limpa(s){ s = String(s || ''); if (s.normalize) s = s.normalize('NFD').replace(/[̀-ͯ]/g, ''); return s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
@@ -121,7 +123,7 @@ footer{margin-top:40px;padding:24px 0 34px;border-top:1px solid var(--line);colo
   var pessoas = L.reduce(function(s, e){ return s + e.n; }, 0);
   $('kpis').innerHTML = [['Inscrições', L.length], ['Equipes', eqs.length], ['Sem equipe', inds.length], ['Participantes', pessoas]]
     .map(function(k){ return '<div class="kpi"><span>' + k[0] + '</span><b>' + k[1] + '</b></div>'; }).join('');
-  function texto(e){ return limpa([e.id, e.nome, e.des].concat(e.p.map(function(p){ return p.n; })).join(' ')); }
+  function texto(e){ return limpa([e.id, e.nome, e.des, NOTAS[e.id] || ''].concat(e.p.map(function(p){ return p.n; })).join(' ')); }
   function desenhar(){
     var q = limpa(busca), qj = q.replace(/ /g, '');
     var vis = L.filter(function(e){
@@ -136,7 +138,7 @@ footer{margin-top:40px;padding:24px 0 34px;border-top:1px solid var(--line);colo
       var sub = e.ind ? 'aguardando equipe' : plural(e.n, 'participante', 'participantes') + (e.nome ? '' : ' · nome da equipe não divulgado');
       var ps = e.p.map(function(p){ return '<li' + (p.i ? ' class="ini" title="Nome não autorizado para divulgação: só as iniciais"' : '') + '>' + esc(p.n) + (p.l ? '<small>líder</small>' : '') + '</li>'; }).join('');
       return '<li class="eq' + (e.ind ? ' ind' : '') + '"><div class="id">' + esc(e.id) + '</div><h3>' + esc(titulo) + '</h3><div class="sub">' + sub + '</div>' +
-        '<p class="des">' + (e.ind ? 'Interesse' : 'Desafio') + ': <b>' + esc(e.des) + '</b></p><ul class="pessoas" aria-label="Integrantes">' + ps + '</ul>' + (AVISOS[e.id] ? '<p class="alerta" role="note">' + AVISOS[e.id] + '</p>' : '') + (e.q ? '<p class="quando">Inscrição enviada em ' + esc(e.q) + '</p>' : '') + '</li>';
+        '<p class="des">' + (e.ind ? 'Interesse' : 'Desafio') + ': <b>' + esc(e.des) + '</b></p><ul class="pessoas" aria-label="Integrantes">' + ps + '</ul>' + (AVISOS[e.id] ? '<p class="alerta" role="note">' + AVISOS[e.id] + '</p>' : '') + (NOTAS[e.id] ? '<p class="alerta nota-eq" role="note">' + NOTAS[e.id] + '</p>' : '') + (e.q ? '<p class="quando">Inscrição enviada em ' + esc(e.q) + '</p>' : '') + '</li>';
     }).join('') : '';
     if (!vis.length) $('grade').innerHTML = '<li class="vazio">Nenhuma inscrição encontrada. Confira a grafia ou escreva para a Comissão.</li>';
   }
