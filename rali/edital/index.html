@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Edital nº 01/2026 do Rali de Inovação 2ª Edição — Desafios da Indústria (SENAI Toledo e IguassuTec).">
-<title>Edital · Rali de Inovação 2ª Edição</title>
+<meta name="description" content="Edital nº 01/2026 do Rali de Inovação 2ª Edição — Desafios da Indústria (SENAI Toledo e IguassuTec): regras, prazos e modelos do termo de uso de imagem.">
+<title>Edital · Rali de Inovação</title>
 <link rel="icon" href="/assets/logo-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=Michroma&family=Source+Sans+3:wght@400;600;700&display=swap">
@@ -15,8 +15,10 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--body)}
 h1,h2{font-family:var(--display);line-height:1.1;margin:0}
+h2{font-size:26px;font-weight:800;margin:30px 0 12px}
 p{margin:0}
 a{color:var(--blue)}
+[hidden]{display:none !important}
 :focus-visible{outline:3px solid var(--foco);outline-offset:2px}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
 .top{position:sticky;top:0;z-index:9;background:var(--paper);border-bottom:1px solid var(--line)}
@@ -25,11 +27,12 @@ a{color:var(--blue)}
 .tutela img{width:42px;height:42px;border-radius:50%;margin-right:11px}
 .tutela .t1{display:block;font:400 14px/1 Michroma,var(--display);letter-spacing:.12em;color:var(--ink)}
 .tutela .t2{display:block;font:400 8px/1 Michroma,var(--display);letter-spacing:.5em;color:var(--blue);margin-top:4px}
-.toplink{font:700 15px var(--display);text-decoration:none;color:var(--ink-2);padding:12px;border-radius:8px;border:1px solid var(--line)}
+.toplink{font:700 15px var(--display);text-decoration:none;color:var(--ink-2);padding:12px;border-radius:8px;border:1px solid var(--line);margin-left:8px;white-space:nowrap}
 .eyebrow{font:700 13px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:30px 0 10px}
 h1{font-size:44px;font-weight:800}
-@media (max-width:560px){h1{font-size:33px}}
-.lead{font-size:18px;color:var(--ink-2);margin-top:8px;max-width:760px}
+@media (max-width:560px){h1{font-size:31px}}
+.versao{display:inline-block;margin-top:12px;background:var(--blue-2);border-radius:10px;padding:8px 12px;font:700 17px/1.3 var(--display)}
+.lead{font-size:18px;color:var(--ink-2);margin-top:10px;max-width:760px}
 .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:10px;font:700 17px var(--display);text-decoration:none;border:1.5px solid var(--line);color:var(--ink);background:var(--paper)}
 .btn.forte{background:var(--blue);border-color:var(--blue);color:var(--paper)}
@@ -37,8 +40,17 @@ h1{font-size:44px;font-weight:800}
 .item{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .item b{display:block;font:800 19px var(--display)}
 .item span{display:block;color:var(--ink-2);font-size:15.5px;margin-top:3px}
-.aviso{margin-top:18px;background:var(--gold-2);border:1.5px solid var(--gold);border-radius:14px;padding:14px 16px;font-size:16px}
-.aviso b{font-family:var(--display);font-size:18px}
+.quadro{margin-top:18px;background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:14px;padding:14px 16px;font-size:16px}
+.aviso{margin-top:14px;background:var(--gold-2);border:1.5px solid var(--gold);border-radius:14px;padding:14px 16px;font-size:16px}
+.aviso b,.quadro b{font-family:var(--display);font-size:18px}
+.modelos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.modelo{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.modelo b{display:block;font:800 19px var(--display);margin-bottom:6px}
+.modelo a{display:inline-block;margin:6px 10px 0 0;font:700 15px var(--display);text-decoration:none;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg)}
+.nota{color:var(--muted);font-size:15px;margin-top:10px}
+.itens{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}
+.itens li{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px}
+.itens li b{font-family:var(--display);font-size:18px;margin-right:6px;color:var(--blue)}
 .leitor{margin-top:22px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)}
 .leitor object{display:block;width:100%;height:85vh;min-height:520px;border:0}
 .leitor p{padding:20px}
@@ -49,18 +61,22 @@ footer{margin-top:40px;padding:24px 0 34px;border-top:1px solid var(--line);colo
 <body>
 <header class="top"><div class="wrap">
   <a class="tutela" href="/" title="Tutela Tech"><img src="/assets/emblema.png" alt="" width="42" height="42"><span><span class="t1">TUTELA</span><span class="t2">TECH</span></span></a>
+  <a class="toplink" href="/rali/entrega/">Área da equipe</a>
   <a class="toplink" href="/rali/">← Rali</a>
 </div></header>
 <main class="wrap">
   <p class="eyebrow">Rali de Inovação · 2ª edição</p>
-  <h1>Edital nº 01/2026</h1>
+  <h1>Edital nº 01/2026 — Rali de Inovação 2ª Edição</h1>
+  <p class="versao" id="versao" hidden>Versão vigente: <span id="versao-x"></span></p>
+  <p class="lead" id="sem-edital" hidden>O Edital será publicado aqui.</p>
   <p class="lead">Regras completas do Rali de Inovação 2ª Edição — Desafios da Indústria: participação, equipes, fases, avaliação, premiação e anexos.</p>
   <div class="acoes">
-    <a class="btn forte" href="edital-rali-2a-edicao.pdf" download>⬇ Baixar o Edital (PDF)</a>
-    <a class="btn" href="edital-rali-2a-edicao.pdf" target="_blank" rel="noopener">Abrir em outra aba</a>
+    <a class="btn forte" id="abrir" href="edital-rali-2a-edicao.pdf" target="_blank" rel="noopener">Abrir o PDF</a>
+    <a class="btn" id="baixar" href="edital-rali-2a-edicao.pdf" download>⬇ Baixar</a>
   </div>
 
-  <div class="aviso"><b>Antes de enviar os termos:</b> o líder dá ciência deste Edital na Área da equipe, em nome da equipe. A entrega da Classificatória só é liberada depois que a Comissão Organizadora validar os termos de todos os integrantes (item 5.4) — envie os termos com antecedência.</div>
+  <div class="quadro"><b>Para as equipes:</b> antes de enviar os termos, o líder confirma na área da equipe que a equipe leu este Edital. Se a Comissão publicar uma versão nova, a área pede a confirmação de novo. <a href="/rali/entrega/">Ir para a área da equipe</a></div>
+  <div class="aviso" id="regra">A entrega da Classificatória só é liberada depois que a Comissão Organizadora validar os termos de uso de imagem de todos os integrantes ativos. A Comissão confere em até 1 dia útil: termo enviado perto do prazo pode não ser validado a tempo. Enviem com antecedência.</div>
 
   <div class="resumo">
     <div class="item"><b>Até 15/12/2026, 23h59</b><span>Entrega única da Classificatória e termos de imagem</span></div>
@@ -71,13 +87,70 @@ footer{margin-top:40px;padding:24px 0 34px;border-top:1px solid var(--line);colo
     <div class="item"><b>13/05/2027, à noite</b><span>Grande Final, resultado e premiação</span></div>
   </div>
 
+  <h2>Modelos do termo de uso de imagem (Anexo II)</h2>
+  <div class="modelos">
+    <div class="modelo"><b>Participante com 18 anos ou mais</b>
+      <a href="/rali/modelos/Rali-2a-Edicao-Termo-de-Imagem-Maior-de-18.pdf" target="_blank" rel="noopener">PDF para imprimir</a><a href="/rali/modelos/Rali-2a-Edicao-Termo-de-Imagem-Maior-de-18.docx" download>Word (DOCX)</a></div>
+    <div class="modelo"><b>Participante com menos de 18 anos</b>
+      <a href="/rali/modelos/Rali-2a-Edicao-Termo-de-Imagem-Menor-de-18.pdf" target="_blank" rel="noopener">PDF para imprimir</a><a href="/rali/modelos/Rali-2a-Edicao-Termo-de-Imagem-Menor-de-18.docx" download>Word (DOCX)</a></div>
+  </div>
+  <p class="nota">Um termo por integrante, no modelo do Anexo II do Edital<span id="modelo-versao"></span>. Menor de 18 anos: assinado também pelo responsável. A equipe envia a foto ou o PDF de cada termo na área da equipe.</p>
+
+  <h2>Itens que mais pesam no dia a dia</h2>
+  <ul class="itens">
+    <li><b>2.7</b>Participante em mais de uma equipe</li>
+    <li><b>3.5</b>Troca de integrantes</li>
+    <li><b>4.5</b>Troca de desafio</li>
+    <li><b>5.2</b>O que entregar e o prazo</li>
+    <li><b>5.3</b>Envio único</li>
+    <li><b>5.4</b>Termos de uso de imagem</li>
+    <li><b>5.5</b>Habilitação</li>
+    <li><b>5.15</b>Prazos improrrogáveis</li>
+    <li><b>5.17</b>Ranking</li>
+  </ul>
+
   <div class="leitor">
-    <object data="edital-rali-2a-edicao.pdf#view=FitH" type="application/pdf" aria-label="Edital do Rali de Inovação 2ª Edição">
+    <object id="leitor" data="edital-rali-2a-edicao.pdf#view=FitH" type="application/pdf" aria-label="Edital do Rali de Inovação 2ª Edição">
       <p>O seu navegador não mostra PDF aqui. <a href="edital-rali-2a-edicao.pdf">Baixe o Edital</a>.</p>
     </object>
   </div>
   <p style="margin-top:16px;color:var(--muted);font-size:15px">Dúvidas: andrea.biavatti@sistemafiep.org.br (Comissão Organizadora).</p>
 </main>
 <footer><div class="wrap">Rali de Inovação · 2ª Edição · SENAI Toledo · IguassuTec · Biopark · INSIDE Sistemas</div></footer>
+<script>
+(function () {
+  'use strict';
+  // Endereço do App da Web (termina em /exec), o mesmo da área da equipe. Vazio = a página usa só o PDF gravado aqui.
+  var API = 'https://script.google.com/macros/s/AKfycbzwRTUUzjXcllMWMjeYac146HVR9M-dFrlCCdgxQuo0xJDjUe_qzGhv5Ni4HT_zDGtO/exec';
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+    var teste = new URLSearchParams(location.search).get('api');
+    if (teste) API = teste;
+  }
+  if (!API || !window.fetch) return;
+  var ctl = window.AbortController ? new AbortController() : null;
+  var tempo = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
+  fetch(API, ctl ? { redirect: 'follow', signal: ctl.signal } : { redirect: 'follow' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (e) {
+      clearTimeout(tempo);
+      if (!e || e.ok === false || !(e.v >= 5) || !e.edital) return;
+      var ed = e.edital;
+      if (!ed.publicado) { document.getElementById('sem-edital').hidden = false; return; }
+      document.getElementById('versao-x').textContent = ed.versao;
+      document.getElementById('versao').hidden = false;
+      document.getElementById('modelo-versao').textContent = ' (versão ' + ed.versao + ')';
+      // o PDF vigente vem do sistema (Config EDITAL LINK); só link https (ou do servidor de teste) para um .pdf
+      if (ed.link && /^(https:\/\/|http:\/\/localhost[:/])[^?#]*\.pdf([?#].*)?$/i.test(ed.link)) {
+        document.getElementById('abrir').href = ed.link;
+        document.getElementById('baixar').href = ed.link;
+        var o = document.getElementById('leitor'); o.data = ed.link + '#view=FitH';
+      }
+      if (ed.regraTermos === 'enviados') {
+        document.getElementById('regra').textContent = 'A entrega da Classificatória só é liberada depois que os termos de todos os integrantes ativos forem enviados.';
+      }
+    })
+    .catch(function () { clearTimeout(tempo); /* sem sistema: vale o PDF gravado na página */ });
+})();
+</script>
 </body>
 </html>

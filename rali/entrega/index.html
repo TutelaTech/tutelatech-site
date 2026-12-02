@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Rali de Inovação 2ª Edição — área da equipe: termos de autorização de imagem de cada integrante e entrega da classificatória (vídeo pitch, PM Canvas, resumo da solução e protótipo). Prazo: 15/12/2026.">
+<meta name="description" content="Rali de Inovação 2ª Edição — área da equipe: confirmação de leitura do Edital, termo de imagem de cada integrante e entrega única da Classificatória. Prazo: 15/12/2026.">
 <meta name="robots" content="noindex">
 <title>Área da equipe · Rali de Inovação</title>
 <link rel="icon" href="/assets/logo-512.png">
@@ -44,7 +44,6 @@ a{color:var(--blue)}
 .tutela .t2{display:block;font:400 8px/1 Michroma,var(--display);letter-spacing:.5em;color:var(--blue);margin-top:4px}
 .toplink{font:700 15px var(--display);text-decoration:none;color:var(--ink-2);padding:10px 12px;border-radius:8px;border:1px solid var(--line);margin-left:8px;white-space:nowrap}
 .toplink:hover,.toplink:focus-visible{background:var(--blue-2);color:var(--ink);outline:none}
-@media (max-width:520px){ .toplink.painel{display:none} }
 
 .hero{padding-top:34px;padding-bottom:6px}
 .eyebrow{font:700 13px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
@@ -171,8 +170,23 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--blue-2);border-c
 .comprovante dd{margin:0;color:var(--ink);overflow-wrap:anywhere}
 .comprovante .alerta{background:var(--gold-2);border-left:6px solid var(--gold);border-radius:0 10px 10px 0;padding:12px 14px;margin-top:16px;font-weight:600}
 
+/* passos, pendências, Edital */
+.passos{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:640px){ .passos{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.passos li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--paper);font:700 16px/1.25 var(--display);color:var(--muted)}
+.passos li .st{display:block;font:600 13.5px/1.3 var(--body);margin-top:3px}
+.passos li.feito{border-color:var(--ok);background:var(--ok-2);color:var(--ok)}
+.passos li.atual{border:2px solid var(--blue);background:var(--blue-2);color:var(--ink)}
+.pendencias{background:var(--gold-2);border-left:6px solid var(--gold);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 18px}
+.pendencias b{font:800 18px var(--display);display:block;margin-bottom:4px}
+.pendencias ul{margin:0;padding-left:20px;color:var(--ink)}
+.declaracao{background:var(--field);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15.5px;color:var(--ink-2);max-height:280px;overflow:auto;margin-top:10px}
+.edital-ok{color:var(--ok);font-weight:700}
+.bloqueio{background:var(--off-2);border-radius:10px;padding:12px 14px;color:var(--ink);font-weight:600}
+.regra{background:var(--blue-2);border-radius:10px;padding:10px 13px;margin:8px 0 6px;font-size:15.5px;color:var(--ink)}
+.msg-entrar{color:var(--ink-2);font-weight:600;margin-top:8px}
 footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-@media print{ .top,.hero,#oque,#entrar,#termos,#form-entrega,#status-entrega,footer,.acoes,.aviso,.eqtopo{display:none !important} body{background:#fff} .comprovante{border-color:#000} }
+@media print{ .top,.hero,#oque,#entrar,#termos,#edital,#passos,#pendencias,#form-entrega,#status-entrega,footer,.acoes,.aviso,.eqtopo{display:none !important} body{background:#fff} .comprovante{border-color:#000} }
 </style>
 </head>
 <body>
@@ -182,7 +196,7 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
     <img src="/assets/emblema.png" alt="" width="42" height="42">
     <span><span class="t1">TUTELA</span><span class="t2">TECH</span></span>
   </a>
-  <a class="toplink painel" href="/rali/painel/">Painel das equipes</a>
+  <a class="toplink" href="/rali/edital/">Edital</a>
   <a class="toplink" href="/rali/">← Rali</a>
 </div></header>
 
@@ -190,7 +204,7 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
   <div class="hero">
     <p class="eyebrow">Rali de Inovação · 2ª edição · Etapa 1</p>
     <h1>Área da equipe</h1>
-    <p class="lead">O líder entra com o <strong>usuário e a senha da equipe</strong> para enviar o <strong>termo de imagem de cada integrante</strong> e a <strong>entrega da classificatória</strong>. Dá para enviar aos poucos, até o prazo.</p>
+    <p class="lead">O líder entra com o <strong>código da equipe e a senha</strong> para: 1) confirmar a leitura do Edital, 2) enviar o termo de imagem de cada integrante e 3) fazer a entrega única da Classificatória, liberada depois que a Comissão validar todos os termos.</p>
     <p class="prazo">Prazo: <b>15/12/2026 às 23:59</b> <span id="falta"></span></p>
   </div>
 
@@ -200,29 +214,33 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
   <div class="aviso espera" id="aviso-rede" hidden><b id="aviso-rede-t">Sem conexão com o servidor</b><span id="aviso-rede-x">Não conseguimos carregar a área da equipe. Confira a internet e </span><a href="">recarregue a página</a>.</div>
 
   <section id="oque">
-    <h2>O que a equipe entrega até 15/12</h2>
+    <h2>O que a equipe faz até 15/12</h2>
     <ol class="itens">
-      <li data-n="1"><b>Vídeo pitch no YouTube</b>Até 5 minutos, gravado na <strong>horizontal</strong>, publicado como vídeo comum (<strong>não é Shorts</strong>) e com visibilidade <strong>Não listado</strong>.</li>
-      <li data-n="2"><b>PM Canvas preenchido</b>Em PDF, Word (DOCX) ou imagem.
-        <span><a class="baixar" href="/rali/modelos/Rali-2a-Edicao-PM-Canvas.docx" download>⬇ Modelo (Word)</a><a class="baixar" href="/rali/modelos/Rali-2a-Edicao-PM-Canvas.pdf" target="_blank" rel="noopener">⬇ PDF para imprimir</a></span></li>
-      <li data-n="3"><b>Resumo da solução</b>Em PDF ou Word (DOCX), até 3 páginas, seguindo o roteiro.
-        <span><a class="baixar" href="/rali/modelos/Rali-2a-Edicao-Resumo-da-Solucao.docx" download>⬇ Roteiro (Word)</a><a class="baixar" href="/rali/modelos/Rali-2a-Edicao-Resumo-da-Solucao.pdf" target="_blank" rel="noopener">⬇ PDF</a></span></li>
-      <li data-n="4"><b>Apresentação do protótipo</b>Imagens, fotos ou PDF mostrando o protótipo (até 5 arquivos).</li>
-      <li data-n="5" class="largo"><b>Termo de autorização de imagem de cada integrante</b>Impresso, preenchido e assinado. Para <strong>menores de 18 anos</strong>, assinado também pelos pais ou responsáveis. Envie a foto ou o PDF de cada um na área da equipe (ou um arquivo só com todos).
+      <li data-n="1" class="largo"><b>Ler o Edital</b>O líder confirma na área da equipe, em nome de todos, que a equipe leu o Edital. É o primeiro passo: sem ele, os termos não podem ser enviados.
+        <span><a class="baixar" href="/rali/edital/">📄 Ler o Edital</a></span></li>
+      <li data-n="2" class="largo"><b>Termo de autorização de imagem de cada integrante</b>Impresso, preenchido e assinado. <span class="modelo-anexo">Use o modelo do Anexo II do Edital. Menor de 18 anos: assinado também pelo responsável.</span> Envie a foto ou o PDF de cada um na área da equipe (ou um arquivo só com todos). A Comissão confere em até 1 dia útil.
         <span><a class="baixar" href="/rali/modelos/Rali-2a-Edicao-Termo-de-Imagem-Maior-de-18.pdf" target="_blank" rel="noopener">⬇ Termo — 18 anos ou mais</a><a class="baixar" href="/rali/modelos/Rali-2a-Edicao-Termo-de-Imagem-Menor-de-18.pdf" target="_blank" rel="noopener">⬇ Termo — menor de 18</a></span></li>
+      <li data-n="3"><b>Vídeo pitch no YouTube</b>Até 5 minutos, gravado na <strong>horizontal</strong>, publicado como vídeo comum (<strong>não é Shorts</strong>) e com visibilidade <strong>Não listado</strong>.</li>
+      <li data-n="4"><b>PM Canvas preenchido</b>Em PDF, Word (DOCX) ou imagem.
+        <span><a class="baixar" href="/rali/modelos/Rali-2a-Edicao-PM-Canvas.docx" download>⬇ Modelo (Word)</a><a class="baixar" href="/rali/modelos/Rali-2a-Edicao-PM-Canvas.pdf" target="_blank" rel="noopener">⬇ PDF para imprimir</a></span></li>
+      <li data-n="5"><b>Resumo da solução</b>Em PDF ou Word (DOCX), até 3 páginas, seguindo o roteiro.
+        <span><a class="baixar" href="/rali/modelos/Rali-2a-Edicao-Resumo-da-Solucao.docx" download>⬇ Roteiro (Word)</a><a class="baixar" href="/rali/modelos/Rali-2a-Edicao-Resumo-da-Solucao.pdf" target="_blank" rel="noopener">⬇ PDF</a></span></li>
+      <li data-n="6"><b>Apresentação do protótipo</b>Imagens, fotos ou PDF mostrando o protótipo (até 5 arquivos).</li>
     </ol>
+    <p class="nota">A entrega (vídeo, PM Canvas, resumo e protótipo) é única e vai de uma vez, depois que os termos forem validados.</p>
   </section>
 
   <!-- 1) entrar -->
   <section id="entrar" hidden>
     <div class="card">
       <h2>Entrar na área da equipe</h2>
-      <p class="sub">Use o <strong>usuário e a senha</strong> que o líder recebeu por e-mail do Rali. Cada equipe vê só a própria área.</p>
+      <p class="sub">Use o <strong>código da equipe</strong> e a <strong>senha</strong> que o líder recebeu por e-mail do Rali. Cada equipe vê só a própria área.</p>
+      <p class="msg-entrar" id="msg-codigo" role="status" hidden></p>
       <div class="caixa-erro" id="erro-entrar" role="alert" hidden></div>
       <form id="f-entrar" novalidate>
-        <div class="campo" data-campo="usuario"><label for="usuario">Usuário</label>
-          <input id="usuario" type="text" maxlength="120" autocomplete="username" autocapitalize="none" spellcheck="false" inputmode="email" placeholder="e-mail do líder ou código da equipe (EQ-07)">
-          <span class="dica">O e-mail do líder (o mesmo da inscrição) ou o código da equipe, que vem no e-mail.</span><span class="msg-erro"></span></div>
+        <div class="campo" data-campo="usuario"><label for="usuario">Código da equipe</label>
+          <input id="usuario" type="text" maxlength="40" autocomplete="username" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="Ex.: EQ-07">
+          <span class="dica">Está no e-mail do Rali e no card da equipe no Ranking.</span><span class="msg-erro"></span></div>
         <div class="campo" data-campo="senha"><label for="senha">Senha</label>
           <div class="com-olho"><input id="senha" type="password" maxlength="20" autocomplete="current-password" autocapitalize="characters" spellcheck="false" placeholder="Ex.: K7Q2-MD8P"><button class="olho" type="button" id="ver-senha" aria-pressed="false">Mostrar</button></div>
           <span class="dica">8 letras e números, no e-mail que o líder recebeu do Rali (confira o spam). Perdeu a senha? Procure o comitê do Rali.</span><span class="msg-erro"></span></div>
@@ -239,11 +257,23 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
       <button class="btn ghost pequeno" type="button" id="sair">Sair</button>
     </div>
 
-    <div class="aviso espera" id="aviso-hora" role="status" hidden><b id="aviso-hora-t"></b>O que chegar depois do prazo não é aceito (Edital, item 5.15). Envie com folga: arquivos grandes demoram para subir.</div>
+    <ol class="passos" id="passos" aria-label="Passos da equipe"></ol>
+    <div class="pendencias" id="pendencias" hidden><b>Pendências da equipe</b><ul id="pendencias-lista"></ul></div>
+
+    <div class="aviso espera" id="aviso-hora" role="status" hidden><b id="aviso-hora-t"></b>O que chegar depois do prazo não é aceito (Edital, itens 5.2 e 5.15). Enviem com folga: arquivos grandes demoram para subir.</div>
+
+    <div class="card" id="edital">
+      <h2>Passo 1 · Edital</h2>
+      <div class="caixa-erro" id="erro-edital" role="alert" hidden></div>
+      <div id="edital-corpo"></div>
+    </div>
 
     <div class="card" id="termos">
-      <h2>Termos de imagem</h2>
-      <p class="sub">Um termo por integrante, assinado. Envie a foto (com boa luz, legível) ou o PDF de cada um. O comitê confere e muda o status para <strong>Validado</strong>.</p>
+      <h2>Passo 2 · Termos de imagem</h2>
+      <p class="sub">Um termo por integrante, assinado, no modelo do Anexo II do Edital<span id="termo-versao"></span>. Menor de 18 anos: assinado também pelo responsável. Envie a foto (com boa luz, legível) ou o PDF de cada um. A Comissão confere e muda o status para <strong>Validado</strong>.</p>
+      <p class="regra" id="regra-termos"></p>
+      <p class="bloqueio" id="termos-bloqueio" hidden>Primeiro, confirmem a leitura do Edital (passo 1).</p>
+      <p class="regra" id="reenvio-recusado" hidden></p>
       <div class="resumo-termos" id="resumo-termos"></div>
       <ul class="pessoas" id="pessoas"></ul>
       <div class="todos" id="todos" hidden>
@@ -251,11 +281,11 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
         <span class="dica">Por exemplo, um PDF escaneado com os termos. Ele vale para quem está "A entregar" ou "Recusado"; quem já mandou o próprio termo continua com o dele.</span>
         <div class="envio"><label class="btn pequeno ghost" id="todos-botao">Enviar arquivo com todos os termos<input type="file" id="todos-arquivo" accept=".pdf,.jpg,.jpeg,.png,.webp" aria-label="Enviar um arquivo com os termos de todos os integrantes"></label><span class="estado" id="todos-estado" role="status"></span></div>
       </div>
-      <p class="nota">Status: <strong>A entregar</strong> → <strong>Em validação</strong> (enviado, aguardando o comitê) → <strong>Validado</strong>. Se aparecer <strong>Recusado</strong>, veja o motivo e envie de novo.</p>
+      <p class="nota">Status: <strong>A entregar</strong> → <strong>Em validação</strong> (enviado, aguardando o comitê) → <strong>Validado</strong>. Se aparecer <strong>Recusado</strong>, veja o motivo e envie de novo. A entrega é liberada quando todos estiverem Validados.</p>
     </div>
 
-    <div class="card">
-      <h2>Entrega da classificatória</h2>
+    <div class="card" id="cartao-entrega">
+      <h2>Passo 4 · Entrega única</h2>
       <div id="status-entrega"></div>
       <div class="caixa-erro" id="erro" role="alert" hidden></div>
 
@@ -310,7 +340,7 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
           </select><span class="msg-erro"></span></div>
         <div class="campo" data-campo="titulo"><label for="titulo">Nome da solução</label>
           <input id="titulo" type="text" maxlength="120" autocomplete="off" placeholder="Ex.: Kit de Troca Rápida">
-          <span class="dica">Aparece no painel das equipes.</span><span class="msg-erro"></span></div>
+          <span class="dica">Vai para a Comissão e para os avaliadores.</span><span class="msg-erro"></span></div>
         <div class="campo" data-campo="video"><label for="video">Link do vídeo pitch no YouTube</label>
           <input id="video" type="url" inputmode="url" maxlength="300" placeholder="https://youtu.be/..." autocomplete="off">
           <span class="dica">No YouTube: Compartilhar › Copiar link. Em “Visibilidade”, escolha <strong>Não listado</strong> (com “Privado” a banca não consegue assistir).</span>
@@ -366,11 +396,32 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
 (function () {
   'use strict';
   // Endereço do App da Web (termina em /exec). Vazio = área da equipe ainda não aberta.
-  var API = '';
+  var API = 'https://script.google.com/macros/s/AKfycbzwRTUUzjXcllMWMjeYac146HVR9M-dFrlCCdgxQuo0xJDjUe_qzGhv5Ni4HT_zDGtO/exec';
   if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
     var teste = new URLSearchParams(location.search).get('api');
     if (teste) API = teste;
   }
+  // código da equipe vindo do endereço (link do e-mail e card do Ranking): mesma regra do servidor (idDoUsuario_).
+  // Forma fora do padrão (ex.: EQ-07A) vai como está; o servidor confere.
+  function codigoDaUrl(v) {
+    var s = String(v || '').trim().toUpperCase();
+    if (!s) return '';
+    var m = s.match(/^(?:EQUIPE|EQ)?[\s.\-:#]*0*(\d{1,6})$/);
+    if (m) return 'EQ-' + (m[1].length < 2 ? '0' + m[1] : m[1]);
+    return /^[A-Z0-9][A-Z0-9.\-]{1,19}$/.test(s) ? s : '';
+  }
+  var CODIGO_URL = '';
+  (function () {
+    var q;
+    try { q = new URLSearchParams(location.search); } catch (x) { return; }
+    CODIGO_URL = codigoDaUrl(q.get('equipe'));
+    // a senha nunca é lida do endereço: se vier, sai do endereço (histórico e favoritos) e é ignorada
+    if (q.has('senha')) {
+      q.delete('senha');
+      var resto = q.toString();
+      try { history.replaceState(null, '', location.pathname + (resto ? '?' + resto : '') + location.hash); } catch (x) {}
+    }
+  })();
 
   var ITENS = {
     canvas:    { rotulo: 'PM Canvas',         max: 1, ext: ['pdf', 'docx', 'png', 'jpg', 'jpeg', 'webp'] },
@@ -385,6 +436,11 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
     menor: '/rali/modelos/Rali-2a-Edicao-Termo-de-Imagem-Menor-de-18.pdf'
   };
   var ROTULO_TERMO = { validado: 'Validado', em_validacao: 'Em validação', recusado: 'Recusado', a_entregar: 'A entregar' };
+  // tempo-limite de cada pedido (regra 11: o navegador nunca desiste antes do servidor). entrar, equipe, ciencia e sair
+  // não pedem a trava; iniciar e finalizar esperam até 30 s pela trava + o trabalho; termo e arquivo pedem a trava duas vezes.
+  var TEMPO = { entrar: 30000, equipe: 30000, ciencia: 30000, sair: 30000, iniciar: 75000, finalizar: 75000, termo: 180000, arquivo: 180000 };
+  // pedidos que podem ser repetidos sozinhos em qualquer falha (os outros só quando o servidor responde "temporario")
+  var REPETE = { entrar: true, equipe: true, ciencia: true, sair: true, termo: true, arquivo: true };
 
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, texto) { var e = document.createElement(tag); if (cls) e.className = cls; if (texto !== undefined) e.textContent = texto; return e; }
@@ -412,6 +468,10 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
     if (e.prazoIso) { prazoMs = new Date(e.prazoIso).getTime(); document.querySelector('.prazo b').textContent = e.prazo; }
     if (e.agoraIso) desvio = new Date(e.agoraIso).getTime() - Date.now();
     if (e.limites) { MAX_MB = e.limites.arquivoMb || MAX_MB; TERMO_MB = e.limites.termoMb || TERMO_MB; MAX_TOTAL_MB = e.limites.totalMb || MAX_TOTAL_MB; }
+    if (e.edital && e.edital.publicado) {
+      var ma = document.querySelector('.modelo-anexo');
+      if (ma) ma.textContent = 'Use o modelo do Anexo II do Edital (versão ' + e.edital.versao + '). Menor de 18 anos: assinado também pelo responsável.';
+    }
     $('aviso-fechado').hidden = !!e.aberto;
     if (!e.aberto) $('motivo-fechado').textContent = e.motivo || 'O envio está fechado.';
     contagem();
@@ -419,29 +479,47 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
 
   /* ---------- conversa com o servidor ---------- */
   function esperar(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
+  // espera crescente e sorteada (± 30%), para as páginas abertas não baterem juntas
+  function espera(n) { return Math.round(2500 * Math.pow(2, n - 1) * (0.7 + Math.random() * 0.6)); }
+  // fetch com tempo-limite (AbortController); tempo esgotado vira erro com .tempo
+  function pedir(url, opcoes, ms) {
+    var ctl = window.AbortController ? new AbortController() : null, relogio = null;
+    if (ctl) { opcoes.signal = ctl.signal; relogio = setTimeout(function () { ctl.abort(); }, ms); }
+    return fetch(url, opcoes)
+      .then(function (r) { if (!r.ok) { var h = new Error('HTTP ' + r.status); h.http = r.status; throw h; } return r.json(); })
+      .then(function (j) { if (relogio) clearTimeout(relogio); return j; }, function (e) {
+        if (relogio) clearTimeout(relogio);
+        if (ctl && ctl.signal.aborted) { var t = new Error('Sem resposta do sistema.'); t.tempo = true; throw t; }
+        throw e;
+      });
+  }
   function buscar(acao) {
-    return fetch(API + (acao ? (API.indexOf('?') >= 0 ? '&' : '?') + 'acao=' + acao : ''), { redirect: 'follow' })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    return pedir(API + (acao ? (API.indexOf('?') >= 0 ? '&' : '?') + 'acao=' + acao : ''), { redirect: 'follow' }, 30000)
       .then(function (j) {
         if (!j || j.ok === false) { var e = new Error((j && j.erro) || 'Resposta inesperada do servidor.'); e.servidor = true; throw e; }
+        if (!acao && !(j.v >= 5)) { var v = new Error('Sistema em atualização. Tente de novo em alguns minutos.'); v.servidor = true; throw v; }
         return j;
       });
   }
   function chamar(obj, tentativa) {
     tentativa = tentativa || 1;
-    return fetch(API, { method: 'POST', body: JSON.stringify(obj), redirect: 'follow' })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    var acao = obj.acao;
+    return pedir(API, { method: 'POST', body: JSON.stringify(obj), redirect: 'follow' }, TEMPO[acao] || 30000)
       .then(function (j) {
-        if (j && !j.ok && j.temporario) { var t = new Error(j.erro || 'Servidor ocupado.'); t.aviso = j.erro; throw t; }
+        if (j && !j.ok && j.temporario) { var t = new Error(j.erro || 'Servidor ocupado.'); t.aviso = j.erro; t.temporario = true; throw t; }
         return j;
       })
       .catch(function (e) {
-        if (tentativa >= 3) throw e;
-        return esperar(tentativa * 2500).then(function () { return chamar(obj, tentativa + 1); });
+        // repete sozinho: o servidor disse que nada foi feito (temporario), ou o pedido é seguro de repetir.
+        // iniciar e finalizar sem resposta nunca são repetidos às cegas (quem decide é a página, depois de perguntar)
+        if (tentativa >= 3 || !(e.temporario || REPETE[acao])) throw e;
+        return esperar(espera(tentativa)).then(function () { return chamar(obj, tentativa + 1); });
       })
       .then(function (j) {
         if (j && j.ok) { if (token) guardarSessao(); return j; }
-        var e = new Error((j && j.erro) || 'Resposta inesperada do servidor.'); e.servidor = true; e.campo = j && j.campo; e.sair = j && j.sair; e.reiniciar = j && j.reiniciar; throw e;
+        var e = new Error((j && j.erro) || 'Resposta inesperada do servidor.'); e.servidor = true; e.campo = j && j.campo; e.sair = j && j.sair; e.reiniciar = j && j.reiniciar;
+        e.entregue = !!(j && j.entregue); e.edital = !!(j && j.edital); e.recarregar = !!(j && j.recarregar);
+        throw e;
       });
   }
 
@@ -501,6 +579,9 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
     ['eq-id', 'eq-nome', 'eq-desafio', 'resumo-termos', 'pessoas', 'status-entrega', 'todos-estado', 'desafio-fixo-texto',
       'c-proto', 'c-quando', 'c-equipe', 'c-titulo', 'c-desafio', 'c-video', 'c-alerta', 'c-arquivos', 'and-texto'].forEach(function (id) { $(id).textContent = ''; });
     ['titulo', 'video', 'obs', 'desafio', 'usuario', 'senha'].forEach(function (id) { $(id).value = ''; });
+    $('usuario').value = CODIGO_URL; // o código que veio do endereço continua
+    ['passos', 'pendencias-lista', 'edital-corpo', 'termo-versao'].forEach(function (id) { $(id).textContent = ''; });
+    $('pendencias').hidden = true; $('erro-edital').hidden = true;
     $('confirmaVideo').checked = false; $('and-barra').style.width = '0';
     ORDEM.forEach(function (k) { escolhidos[k] = []; desenhar(k); });
     limparErros(); $('erro').hidden = true; $('pronto').hidden = true; $('status-entrega').hidden = false;
@@ -563,7 +644,7 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
     limparErros($('f-entrar')); $('erro-entrar').hidden = true;
     var usuario = $('usuario').value.trim(), senha = $('senha').value.trim();
     var ruim = false;
-    if (!usuario) { erroCampo('usuario', 'Informe o usuário: o e-mail do líder ou o código da equipe (ex.: EQ-07).'); ruim = true; }
+    if (!usuario) { erroCampo('usuario', 'Informe o código da equipe (ex.: EQ-07).'); ruim = true; }
     if (senha.replace(/[^A-Za-z0-9]/g, '').length < 4) { erroCampo('senha', 'Informe a senha da equipe (8 letras e números, no e-mail do líder).'); ruim = true; }
     if (ruim) return;
     var b = $('b-entrar'); b.disabled = true; b.textContent = 'Entrando…';
@@ -596,8 +677,106 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
     $('eq-id').textContent = equipe.id;
     $('eq-nome').textContent = equipe.nome || 'Equipe sem nome';
     $('eq-desafio').textContent = equipe.desafio ? 'Desafio: ' + equipe.desafio + (equipe.titulo ? ' · Solução: ' + equipe.titulo : '') : '';
+    desenharPassos();
+    desenharEdital();
     desenharTermos();
     desenharEntrega();
+  }
+  // depois de um termo, de uma ciência ou de um "recarregar": redesenha tudo com a equipe nova
+  function redesenhar(r) {
+    if (r.estado) aplicarEstado(r.estado);
+    equipe = r.equipe;
+    desenharPassos(); desenharEdital(); desenharTermos(); desenharEntrega();
+  }
+  function recarregarEquipe(depois) {
+    return chamar({ acao: 'equipe', token: token }).then(function (r) { if (token) { redesenhar(r); if (depois) depois(); } })
+      .catch(function (e) { semSessao(e); });
+  }
+
+  /* ---------- passos e pendências ---------- */
+  var PASSOS = [['edital', '1 · Ler o Edital'], ['termos', '2 · Enviar os termos'], ['validacao', '3 · Comissão valida'], ['entrega', '4 · Entrega única']];
+  function desenharPassos() {
+    var ol = $('passos'), atual = equipe.passo, fim = atual === 'entregue' || atual === 'conferencia' || atual === 'encerrado';
+    var n = fim ? 4 : Math.max(0, PASSOS.map(function (x) { return x[0]; }).indexOf(atual));
+    ol.textContent = '';
+    PASSOS.forEach(function (x, i) {
+      var classe, st;
+      if (fim && i === 3) {
+        if (atual === 'entregue') { classe = 'feito'; st = '✓ entregue'; }
+        else { classe = 'atual'; st = atual === 'conferencia' ? 'em conferência' : 'encerrado'; }
+      }
+      else if (i < n) { classe = 'feito'; st = '✓ feito'; }
+      else if (i === n) { classe = 'atual'; st = (i === 3 && !equipe.entregaLiberada) ? '🔒 ' + (equipe.entregaAberta ? 'bloqueada' : 'abre em breve') : 'agora'; }
+      else { classe = ''; st = '🔒'; }
+      var li = el('li', classe, x[1]);
+      li.appendChild(el('span', 'st', st));
+      if (classe === 'atual') li.setAttribute('aria-current', 'step');
+      ol.appendChild(li);
+    });
+    var p = equipe.pendencias || [], ul = $('pendencias-lista');
+    ul.textContent = '';
+    p.forEach(function (t) { ul.appendChild(el('li', '', t)); });
+    $('pendencias').hidden = !p.length;
+  }
+
+  /* ---------- Passo 1 · Edital ---------- */
+  function linkEdital(ed) {
+    var a = el('a', 'baixar', 'Abrir o Edital (versão ' + ed.versao + ') ↗');
+    a.href = /^https:\/\/|^http:\/\/localhost[:/]/.test(ed.link || '') ? ed.link : '/rali/edital/';
+    a.target = '_blank'; a.rel = 'noopener';
+    return a;
+  }
+  function desenharEdital() {
+    var ed = equipe.edital || {}, c = $('edital-corpo');
+    c.textContent = '';
+    $('termo-versao').textContent = ed.publicado ? ' (versão ' + ed.versao + ')' : '';
+    if (!ed.publicado) { c.appendChild(el('p', 'sub', 'O Edital ainda não foi publicado. Assim que for, confirme a leitura aqui para liberar o envio dos termos.')); return; }
+    if (ed.ciente) {
+      c.appendChild(el('p', 'edital-ok', '✓ Edital (versão ' + ed.versao + ') lido e confirmado em ' + ed.cienteEm + '.'));
+      c.appendChild(linkEdital(ed));
+      return;
+    }
+    if (ed.versaoAceita) c.appendChild(el('div', 'aviso espera', 'O Edital foi atualizado. Leia a versão nova e confirme de novo para continuar enviando.'));
+    c.appendChild(el('div', 'declaracao', ed.texto));
+    c.appendChild(linkEdital(ed));
+    var campo = el('div'); campo.setAttribute('data-campo', 'aceito');
+    var lab = el('label', 'confirma'), cx = el('input'); cx.type = 'checkbox'; cx.id = 'aceito';
+    lab.appendChild(cx); lab.appendChild(el('span', '', 'Li o Edital e concordo, em nome da equipe.'));
+    campo.appendChild(lab); campo.appendChild(el('span', 'msg-erro'));
+    c.appendChild(campo);
+    var acoes = el('div', 'acoes'), b = el('button', 'btn', 'Confirmar a leitura do Edital');
+    b.type = 'button'; b.disabled = true;
+    cx.addEventListener('change', function () { b.disabled = !cx.checked; campo.classList.remove('invalido'); });
+    b.addEventListener('click', function () { confirmarEdital(b, cx, ed.versao); });
+    acoes.appendChild(b); c.appendChild(acoes);
+  }
+  function confirmarEdital(b, cx, versao) {
+    if (!cx.checked) return;
+    $('erro-edital').hidden = true;
+    b.disabled = true; b.textContent = 'Confirmando…';
+    chamar({ acao: 'ciencia', token: token, versao: versao, aceito: true }).then(function (r) {
+      if (!token) return;
+      redesenhar(r);
+      $('termos').scrollIntoView({ block: 'start' });
+    }).catch(function (e) {
+      if (semSessao(e) || !token) return;
+      b.disabled = false; b.textContent = 'Confirmar a leitura do Edital';
+      var msg = e.servidor ? e.message : (e.aviso || 'Não foi possível confirmar agora. Confira a internet e tente de novo.');
+      if (e.recarregar) return recarregarEquipe(function () { erroEm('erro-edital', msg); });
+      if (!(e.campo && erroCampo(e.campo, msg))) erroEm('erro-edital', msg);
+    });
+  }
+
+  /* ---------- Passo 2 · Termos ---------- */
+  // "dd/MM/yyyy às HH:mm" (horário de Brasília) → ms
+  function quandoMs(t) {
+    var m = String(t || '').match(/^(\d{2})\/(\d{2})\/(\d{4}) às (\d{2}):(\d{2})$/);
+    return m ? Date.UTC(+m[3], +m[2] - 1, +m[1], +m[4] + 3, +m[5], 59) : 0;
+  }
+  // depois do PRAZO, só termo RECUSADO, até a data que a Comissão indicar (Edital 5.4)
+  function reenvioAberto() {
+    var ate = quandoMs(equipe.reenvioRecusadoAte);
+    return !!ate && Date.now() + desvio <= ate && Date.now() + desvio > prazoMs;
   }
 
   function desenharTermos() {
@@ -609,10 +788,19 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
     if (c.aEntregar) r.appendChild(el('span', '', c.aEntregar + ' a entregar'));
     var ul = $('pessoas');
     ul.textContent = '';
-    var aberto = !estado || estado.aberto;
-    // o arquivo com todos vale para quem está "A entregar" ou "Recusado"
-    var pendentes = equipe.integrantes.filter(function (p) { return p.termo === 'a_entregar' || p.termo === 'recusado'; }).length;
-    $('todos').hidden = !(aberto && pendentes >= 2);
+    var ed = equipe.edital || {}, ciente = !!ed.ciente;
+    var regra = (estado && estado.edital && estado.edital.regraTermos) || 'validados';
+    $('regra-termos').textContent = 'A Comissão confere os termos em até 1 dia útil. Enviem com antecedência: termo enviado depois de ' + (equipe.termosAte || '12/12/2026') +
+      ' pode não ser validado a tempo, e a entrega só é liberada com todos os termos ' + (regra === 'enviados' ? 'enviados.' : 'validados.');
+    $('termos-bloqueio').hidden = ciente;
+    var aberto = (!estado || estado.aberto) && ciente;
+    var soRecusado = !(!estado || estado.aberto) && ciente && reenvioAberto();
+    var rr = $('reenvio-recusado');
+    rr.hidden = !(soRecusado && equipe.termos.recusado);
+    if (!rr.hidden) rr.textContent = 'O prazo geral terminou. Termo recusado ainda pode ser reenviado até ' + equipe.reenvioRecusadoAte + ' (Edital, item 5.4).';
+    // o arquivo com todos vale para quem está "A entregar" ou "Recusado" (depois do prazo, só para os recusados)
+    var pendentes = equipe.integrantes.filter(function (p) { return soRecusado ? p.termo === 'recusado' : (p.termo === 'a_entregar' || p.termo === 'recusado'); }).length;
+    $('todos').hidden = !((aberto || soRecusado) && pendentes >= 2);
     equipe.integrantes.forEach(function (p) {
       var li = el('li', 'pessoa');
       var l1 = el('div', 'linha1');
@@ -620,7 +808,7 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
       if (p.lider) l1.appendChild(el('span', 'tag', 'Líder'));
       l1.appendChild(el('span', 'chip ' + p.termo, ROTULO_TERMO[p.termo] + (p.termo === 'em_validacao' && p.enviadoEm ? ' · ' + p.enviadoEm : '')));
       li.appendChild(l1);
-      if (p.termo === 'recusado' && p.motivo) li.appendChild(el('p', 'motivo', 'Motivo: ' + p.motivo));
+      if (p.termo === 'recusado') li.appendChild(el('p', 'motivo', p.motivo ? 'Motivo: ' + p.motivo : 'Motivo não informado: procure o comitê do Rali.'));
       if (p.termo !== 'validado') {
         var ajuda = el('p', 'ajuda');
         ajuda.appendChild(document.createTextNode('Modelo: '));
@@ -632,7 +820,7 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
           ajuda.appendChild(a);
         });
         li.appendChild(ajuda);
-        if (aberto) {
+        if (aberto || (soRecusado && p.termo === 'recusado')) {
           var envio = el('div', 'envio'), emEnvio = termosEmEnvio[p.pessoa], erro = termosErro[p.pessoa];
           var lab = el('label', 'btn pequeno' + (p.termo === 'a_entregar' || p.termo === 'recusado' ? '' : ' ghost') + (emEnvio ? ' ocupado' : ''));
           lab.appendChild(document.createTextNode(p.termo === 'em_validacao' ? 'Trocar o arquivo' : 'Enviar termo assinado'));
@@ -694,23 +882,23 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
     }).then(function (r) {
       fim();
       if (!token) return;
-      if (r.estado) aplicarEstado(r.estado);
-      equipe = r.equipe;
+      redesenhar(r);
       if (todos) { termosErro = {}; $('todos-estado').textContent = '✓ Arquivo enviado. Os termos estão em validação.'; }
-      desenharTermos();
     }).catch(function (e) {
       fim();
       if (semSessao(e) || !token) return;
       var msg = e.servidor || e.leitura ? e.message : (e.aviso || 'A conexão falhou. Confira a internet e tente de novo.');
       if (e.leitura) return avisoTermo(alvo, msg);
+      // falta a confirmação do Edital (ou a versão mudou): recarrega a equipe e mostra o passo 1
+      if (e.edital || e.recarregar) return recarregarEquipe(function () { if (e.edital) { erroEm('erro-edital', msg); } else avisoTermo(alvo, msg); });
       // confere no servidor como ficou: o termo pode ter sido gravado antes de a resposta se perder
       chamar({ acao: 'equipe', token: token }).then(function (r) {
         equipe = r.equipe;
         var depois = retrato(equipe);
         var p = equipe.integrantes.filter(function (x) { return x.pessoa === alvo; })[0];
         var chegou = depois !== antes && (todos ? depois === '0' : !!(p && p.termo === 'em_validacao'));
-        if (chegou) { if (todos) { termosErro = {}; $('todos-estado').textContent = '✓ Arquivo recebido. Os termos estão em validação.'; } else delete termosErro[alvo]; desenharTermos(); }
-        else avisoTermo(alvo, msg);
+        if (chegou) { if (todos) { termosErro = {}; $('todos-estado').textContent = '✓ Arquivo recebido. Os termos estão em validação.'; } else delete termosErro[alvo]; redesenhar(r); }
+        else { redesenhar(r); avisoTermo(alvo, msg); }
       }).catch(function (e2) { if (!semSessao(e2)) avisoTermo(alvo, msg); });
     });
   }
@@ -729,11 +917,15 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
       box.appendChild(el('b', '', '✓ Entrega recebida em ' + equipe.entrega.quando));
       box.appendChild(el('span', '', 'Protocolo ' + equipe.entrega.protocolo + (equipe.entrega.titulo ? ' · ' + equipe.entrega.titulo : '')));
       s.appendChild(box);
-      if (aberto) {
+      if (aberto && equipe.entregaLiberada) {
         var b = el('button', 'btn ghost pequeno', 'Enviar uma nova versão'); b.type = 'button';
         b.addEventListener('click', function () { $('form-entrega').hidden = false; b.hidden = true; prepararForm(); $('form-entrega').scrollIntoView({ block: 'start' }); });
         s.appendChild(b);
       }
+      $('form-entrega').hidden = true;
+    } else if (!equipe.entregaLiberada) {
+      // v5.0: a entrega fica fechada (entregaAberta = false); depois, bloqueada até os termos (D8)
+      s.appendChild(el('p', 'bloqueio', equipe.bloqueio || 'A entrega ainda não está liberada para a equipe.'));
       $('form-entrega').hidden = true;
     } else {
       s.appendChild(el('p', 'sub', aberto ? 'Ainda não enviada. Preencha tudo abaixo e envie de uma vez.' : 'A equipe não enviou a entrega.'));
@@ -872,7 +1064,7 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
         });
       }, Promise.resolve()).then(function () {
         andamento(feitos, total, 'Concluindo a entrega…');
-        return chamar({ acao: 'finalizar', protocolo: s.protocolo, token: s.token });
+        return chamar({ acao: 'finalizar', protocolo: s.protocolo, token: s.token }).catch(function (e) { e.etapa = 'finalizar'; throw e; });
       });
     });
   }
@@ -911,6 +1103,25 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
     }).catch(function (e) {
       enviando = false; btn.disabled = false; $('andamento').hidden = true; travar(false);
       if (semSessao(e)) return;
+      // o estado mudou (entrega já recebida, Edital, portão dos termos): recarrega a equipe e redesenha
+      if (e.servidor && (e.entregue || e.edital || e.recarregar)) {
+        sessao = null; envioId = null; btn.textContent = 'Enviar a entrega';
+        return recarregarEquipe(function () { erroEm(e.edital ? 'erro-edital' : 'erro', e.message); });
+      }
+      // o concluir pode ter dado certo sem a resposta chegar: pergunta à equipe antes de qualquer repetição
+      if (!e.servidor && !e.leitura && sessao && e.etapa === 'finalizar') {
+        var proto = sessao.protocolo;
+        btn.textContent = 'Continuar o envio';
+        return chamar({ acao: 'equipe', token: token }).then(function (r) {
+          equipe = r.equipe;
+          if (equipe.entrega && equipe.entrega.protocolo === proto) {
+            sessao = null; envioId = null; btn.textContent = 'Enviar a entrega';
+            redesenhar(r);
+            return;
+          }
+          erroEm('erro', 'Não tivemos resposta do sistema e a entrega ainda não aparece como concluída. Os arquivos continuam guardados: toque em “' + btn.textContent + '” de novo.');
+        }).catch(function (e2) { if (!semSessao(e2)) erroEm('erro', 'Não tivemos resposta do sistema. Confira a internet e toque em “' + btn.textContent + '”: o que já foi enviado não se perde.'); });
+      }
       if (e.leitura) {
         var cx = erroCampo(e.item, e.message);
         btn.textContent = sessao ? 'Continuar o envio' : 'Enviar a entrega';
@@ -925,6 +1136,10 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
         if (c) c.scrollIntoView({ block: 'center' }); else erroEm('erro', e.message + (sessao ? ' O que já foi enviado não se perde.' : ''));
         // o comitê pode ter trocado o desafio da equipe com a página aberta: atualiza
         if (e.campo === 'desafio') chamar({ acao: 'equipe', token: token }).then(function (r) { equipe = r.equipe; prepararForm(); }).catch(function () {});
+      } else if (e.tempo && !sessao) {
+        // iniciar sem resposta: não repete sozinho; o mesmo envioId volta no toque (não abre outra tentativa)
+        btn.textContent = 'Tentar de novo';
+        erroEm('erro', 'Não tivemos resposta do sistema. Toque em "Tentar de novo" (é seguro: não abre outra tentativa).');
       } else {
         btn.textContent = sessao ? 'Continuar o envio' : 'Enviar a entrega';
         erroEm('erro', e.aviso ? e.aviso + ' O que já foi enviado não se perde: aguarde alguns minutos e toque em “' + btn.textContent + '”.'
@@ -961,10 +1176,15 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
         return chamar({ acao: 'equipe', token: token }).then(mostrarArea).catch(function (e2) {
           if (semSessao(e2)) return;
           token = ''; $('entrar').hidden = false;
-          erroEm('erro-entrar', (e2.servidor ? e2.message : (e2.aviso || 'Não foi possível abrir a área da equipe agora.')) + ' Entre de novo com o usuário e a senha.');
+          erroEm('erro-entrar', (e2.servidor ? e2.message : (e2.aviso || 'Não foi possível abrir a área da equipe agora.')) + ' Entre de novo com o código da equipe e a senha.');
         });
       }
       $('entrar').hidden = false;
+      if (CODIGO_URL) {
+        $('usuario').value = CODIGO_URL;
+        var mc = $('msg-codigo'); mc.textContent = 'Equipe ' + CODIGO_URL + ' — digite a senha.'; mc.hidden = false;
+        $('senha').focus();
+      }
     }).catch(function (e) {
       $('aviso-rede').hidden = false;
       if (e && e.servidor) { $('aviso-rede-t').textContent = 'Sistema em manutenção'; $('aviso-rede-x').textContent = e.message + ' '; }
