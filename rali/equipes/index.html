@@ -60,7 +60,8 @@ h1{font-size:44px;font-weight:800}
 .pessoas{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding:0;list-style:none}
 .pessoas li{background:var(--blue-2);border-radius:999px;padding:4px 10px;font:700 14px var(--display)}
 .pessoas li small{font:700 11px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-left:4px}
-.pessoas li.oc{background:var(--off-2);color:var(--ink-2);font-weight:600}
+.pessoas li.ini{background:var(--off-2);color:var(--ink-2);letter-spacing:.04em}
+.eq .quando{font-size:13px;color:var(--muted);margin-top:8px}
 .vazio{margin-top:14px;border:1.5px dashed var(--off);border-radius:14px;padding:24px;text-align:center;color:var(--muted)}
 .nota{color:var(--muted);font-size:14px;margin-top:24px}
 footer{margin-top:40px;padding:24px 0 34px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
@@ -97,7 +98,7 @@ footer{margin-top:40px;padding:24px 0 34px;border-top:1px solid var(--line);colo
   <p class="conta" id="conta" role="status"></p>
   <ul class="grade" id="grade"></ul>
 
-  <p class="nota">Por proteção de dados (LGPD), aparecem só o nome da equipe quando ela autorizou a divulgação e o primeiro nome de quem autorizou; os demais aparecem como “participante”. Desafio “A definir”: a equipe ainda vai escolher o desafio.</p>
+  <p class="nota">Por proteção de dados (LGPD), aparecem só o primeiro nome de cada integrante e o nome da equipe quando ela autorizou a divulgação. A data e a hora da inscrição ajudam a reconhecer a equipe. Desafio “A definir”: a equipe ainda vai escolher o desafio.</p>
 </main>
 <footer><div class="wrap">Rali de Inovação · 2ª Edição · SENAI Toledo · IguassuTec · Biopark · INSIDE Sistemas</div></footer>
 
@@ -126,10 +127,9 @@ footer{margin-top:40px;padding:24px 0 34px;border-top:1px solid var(--line);colo
     $('grade').innerHTML = vis.length ? vis.map(function(e){
       var titulo = e.nome || (e.ind ? 'Inscrição individual' : 'Equipe ' + e.id);
       var sub = e.ind ? 'aguardando equipe' : plural(e.n, 'participante', 'participantes') + (e.nome ? '' : ' · nome da equipe não divulgado');
-      var ps = e.p.map(function(p){ return '<li>' + esc(p.n) + (p.l ? '<small>líder</small>' : '') + '</li>'; }).join('') +
-        (e.o ? '<li class="oc">' + plural(e.o, 'participante', 'participantes') + '</li>' : '');
+      var ps = e.p.map(function(p){ return '<li' + (p.i ? ' class="ini" title="Nome não autorizado para divulgação: só as iniciais"' : '') + '>' + esc(p.n) + (p.l ? '<small>líder</small>' : '') + '</li>'; }).join('');
       return '<li class="eq' + (e.ind ? ' ind' : '') + '"><div class="id">' + esc(e.id) + '</div><h3>' + esc(titulo) + '</h3><div class="sub">' + sub + '</div>' +
-        '<p class="des">' + (e.ind ? 'Interesse' : 'Desafio') + ': <b>' + esc(e.des) + '</b></p><ul class="pessoas" aria-label="Integrantes">' + ps + '</ul></li>';
+        '<p class="des">' + (e.ind ? 'Interesse' : 'Desafio') + ': <b>' + esc(e.des) + '</b></p><ul class="pessoas" aria-label="Integrantes">' + ps + '</ul>' + (e.q ? '<p class="quando">Inscrição enviada em ' + esc(e.q) + '</p>' : '') + '</li>';
     }).join('') : '';
     if (!vis.length) $('grade').innerHTML = '<li class="vazio">Nenhuma inscrição encontrada. Confira a grafia ou escreva para a Comissão.</li>';
   }
