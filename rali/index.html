@@ -159,22 +159,127 @@ html{scroll-padding-top:76px}
 .rules li::before{content:"";position:absolute;left:0;top:9px;width:12px;height:12px;border-radius:50%;background:var(--gold)}
 .rules{padding:0;margin-bottom:0}
 
-/* etapas */
-.timeline{display:grid;gap:12px;margin-top:26px}
-.step{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 24px;display:grid;
-  grid-template-columns:180px minmax(0,1fr);grid-template-areas:"when title" "when text" "when tag";column-gap:28px;row-gap:6px;align-items:start}
-.step .when{grid-area:when;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding-top:3px;font:700 13px/1.2 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
-.step .when em{font-style:normal;background:var(--gold-2);color:#8A5A00;padding:5px 8px;border-radius:5px}
+/* etapas: pista de corrida horizontal em todas as larguras; os cartões ficam embaixo (5 colunas no desktop, empilhados em telas estreitas).
+   Posição dos marcos na pista: x(k) = --L + --S * k. No desktop coincide com o centro de cada coluna de cartões. */
+.situacao{display:inline-flex;align-items:center;gap:10px;max-width:100%;margin:22px 0 0;padding:8px 16px 8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--paper);
+  font:700 15px/1.35 var(--display);color:var(--ink)}
+.situacao .sit-ico{flex:none;width:10px;height:10px;border-radius:50%;background:#F2C94C;box-shadow:0 0 0 3px rgba(242,201,76,.3)}
+.corrida{--g:14px;--ph:176px;--at:58px;--ah:76px;--zh:6px;--mr:22px;--mf:20px;--mb:3px;--cw:108px;--cg:6px;--lx:46px;--chx:26px;--chw:20px;--fw:34px;--bt:12px;--bf:13px;--pt:16px;--pf:11px;--a:1;
+  --L:calc((100% + var(--g)) / 10 - var(--g) / 2);--S:calc((100% + var(--g)) / 5);
+  --cx:clamp(4px,calc(var(--L) + var(--S) * var(--a) - var(--mr) - var(--cg) - var(--cw)),calc(100% - var(--cw) - 4px));
+  --asfalto:var(--navy);--zebra:repeating-linear-gradient(90deg,#D7372F 0 16px,#FFFFFF 16px 32px);position:relative;margin-top:18px}
+.corrida[data-modo="rumo"]{--cx:calc(var(--L) + var(--S) * (var(--a) - .5) - var(--cw) / 2)}
+:root[data-theme="dark"] .corrida{--asfalto:var(--dcard)}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .corrida{--asfalto:var(--dcard)} }
+.pista{position:absolute;left:0;right:0;top:0;height:var(--ph);pointer-events:none;z-index:0}
+.pista .asfalto{position:absolute;left:0;right:0;top:var(--at);height:var(--ah);background:var(--asfalto);border-radius:6px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 8px 20px rgba(11,37,69,.18)}
+.pista .asfalto::before,.pista .asfalto::after{content:"";position:absolute;left:0;right:0;height:var(--zh);background:var(--zebra);border-radius:3px}
+.pista .asfalto::before{top:calc(-1px - var(--zh))} .pista .asfalto::after{bottom:calc(-1px - var(--zh))}
+.pista .faixa{position:absolute;left:calc(var(--lx) + 14px);right:calc(var(--chx) + var(--chw) + 10px);top:calc(50% - 1px);height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 18px,transparent 18px 34px)}
+/* trecho já percorrido: faixa pintada (verde-limão para dourado) com marcas de pneu tracejadas */
+.pista .rastro{position:absolute;left:var(--lx);top:17%;bottom:17%;border-radius:0 8px 8px 0;width:max(0px,calc(var(--cx) + var(--cw) / 2 - var(--lx)));
+  background:
+    repeating-linear-gradient(90deg,rgba(6,20,40,.5) 0 9px,transparent 9px 16px) 0 30%/100% 3px no-repeat,
+    repeating-linear-gradient(90deg,rgba(6,20,40,.5) 0 9px,transparent 9px 16px) 0 72%/100% 3px no-repeat,
+    linear-gradient(90deg,rgba(198,245,90,.1),rgba(198,245,90,.36) 45%,rgba(242,201,76,.55))}
+.pista .largada{position:absolute;left:calc(var(--lx) - 8px);top:0;bottom:0;width:8px;background:repeating-linear-gradient(180deg,#FFFFFF 0 8px,transparent 8px 16px)}
+.pista .chegada{position:absolute;right:var(--chx);top:0;bottom:0;width:var(--chw);background:repeating-conic-gradient(#FFFFFF 0 25%,#0B2545 0 50%) 0 0/10px 10px;box-shadow:0 0 0 1px rgba(255,255,255,.5)}
+.pista .bandeira{position:absolute;top:calc(var(--at) - var(--zh) + 1px - var(--fw) * 38 / 30);display:flex;align-items:flex-end;gap:6px;font:800 12px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.pista .bandeira svg{display:block;width:var(--fw);height:calc(var(--fw) * 38 / 30);flex:none}
+.pista .bandeira span{padding-bottom:16px}
+.pista .bandeira.ini{left:calc(var(--lx) - 20px)} .pista .bandeira.fim{right:calc(var(--chx) - 4px);flex-direction:row-reverse}
+.corrida.reta-final .bandeira.fim span{visibility:hidden}
+.pista .carro{overflow:visible;position:absolute;top:calc(var(--at) + var(--ah) / 2);transform:translateY(-50%);left:var(--cx);width:var(--cw);height:auto;display:block;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+.pista .balao{position:absolute;top:var(--bt);left:calc(var(--cx) + var(--cw) * .62);transform:translateX(-50%);white-space:nowrap;background:#F2C94C;color:#0B2545;border-radius:999px;padding:.5em .85em;
+  font:800 var(--bf)/1 var(--display);letter-spacing:.06em;text-transform:uppercase;box-shadow:0 4px 12px rgba(11,37,69,.22)}
+.pista .balao::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#F2C94C}
+/* bandeirinha do prazo da Etapa 1, fincada entre o marco 2 e o 3 (o prazo está no texto; aqui é só enfeite) */
+.pista .prazo{position:absolute;left:calc(var(--L) + var(--S) * 1.5 - 1px);top:var(--pt);height:calc(var(--at) + var(--ah) / 2 + 10px - var(--pt));width:2px;background:#9AA9BC;border-radius:1px}
+.pista .prazo[hidden]{display:none}
+.pista .prazo::after{content:"";position:absolute;left:-3px;bottom:-2px;width:8px;height:4px;border-radius:50%;background:rgba(0,0,0,.45)}
+.pista .prazo b{position:absolute;left:2px;top:0;white-space:nowrap;background:#D7372F;color:#FFFFFF;padding:.3em .7em .3em .5em;border-radius:0 3px 3px 0;
+  font:800 var(--pf)/1 var(--display);letter-spacing:.06em;text-transform:uppercase;clip-path:polygon(0 0,100% 0,calc(100% - 5px) 50%,100% 100%,0 100%)}
+
+.paradas{list-style:none;margin:0;padding:var(--ph) 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--g);position:relative;z-index:1;counter-reset:etapa}
+.parada{display:flex;min-width:0;counter-increment:etapa}
+.parada:nth-child(1){--k:0} .parada:nth-child(2){--k:1} .parada:nth-child(3){--k:2} .parada:nth-child(4){--k:3} .parada:nth-child(5){--k:4}
+.parada .marco{position:absolute;left:calc(var(--L) + var(--S) * var(--k) - var(--mr));top:calc(var(--at) + var(--ah) / 2 - var(--mr));width:calc(var(--mr) * 2);height:calc(var(--mr) * 2);border-radius:50%;display:grid;place-items:center;
+  font:800 var(--mf)/1 var(--display);background:var(--paper);color:var(--ink-2);border:var(--mb) solid var(--line);box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.parada.feita .marco{background:var(--lime);color:#0B2545;border-color:#FFFFFF}
+.parada.atual .marco{background:#F2C94C;color:#0B2545;border-color:#FFFFFF}
+.parada::before{content:"";position:absolute;left:calc(var(--L) + var(--S) * var(--k) - 1px);top:calc(var(--at) + var(--ah) + var(--zh) + 1px);height:calc(var(--ph) - var(--at) - var(--ah) - var(--zh) - 1px);border-left:2px dashed var(--line)}
+.parada.feita::before{border-left-color:var(--lime)} .parada.atual::before{border-left:2px solid #E2B55B}
+
+.step{flex:1;min-width:0;background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--line);border-radius:12px;padding:15px 15px 16px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.parada.feita .step{border-top-color:var(--lime)}
+.parada.atual .step{border-color:#E2B55B;border-top-color:#F2C94C;box-shadow:0 10px 26px rgba(194,146,42,.22),0 1px 2px rgba(11,37,69,.06)}
+.step .when{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font:700 14px/1.2 var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
+.step .when em{font-style:normal;background:var(--gold-2);color:#8A5A00;padding:4px 7px;border-radius:5px;font-size:12.5px;letter-spacing:.08em}
 :root[data-theme="dark"] .step .when em{color:var(--ink)}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .step .when em{color:var(--ink)} }
-.step h3{grid-area:title;margin:0;color:var(--ink)}
-.step p{grid-area:text;font-size:16px;color:var(--ink-2)}
-.step .tag{grid-area:tag;justify-self:start;margin-top:4px;font:700 12px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;
-  background:var(--blue-2);color:var(--blue);padding:6px 9px;border-radius:999px}
-@media (max-width:640px){
-  .step{grid-template-columns:1fr;grid-template-areas:"when" "title" "text" "tag";row-gap:8px;padding:18px}
-  .step .when{flex-direction:row;flex-wrap:wrap;align-items:center;padding-top:0}
+.step .status{font:800 12px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:5px 9px}
+.step .status:empty{display:none}
+.parada.atual .status{background:#F2C94C;color:#0B2545}
+.parada.feita .status{background:var(--lime-2);color:#4F6B0F}
+:root[data-theme="dark"] .parada.feita .status{background:rgba(198,245,90,.16);color:#CFF36B}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .parada.feita .status{background:rgba(198,245,90,.16);color:#CFF36B} }
+.step h3{margin:0;color:var(--ink);font-size:21px}
+.step p{font-size:15px;line-height:1.5;color:var(--ink-2)}
+.step .tag{margin-top:auto;font:700 12px/1.2 var(--display);letter-spacing:.06em;text-transform:uppercase;background:var(--blue-2);color:var(--blue);padding:6px 9px;border-radius:8px}
+
+/* 960 a 1199: colunas estreitas, cartões um pouco mais compactos */
+@media (min-width:960px) and (max-width:1199px){
+  .step{padding:13px 12px 14px;gap:7px}
+  .step .when{font-size:13px}
+  .step h3{font-size:19px}
+  .step p{font-size:14px;line-height:1.45}
 }
+/* abaixo de 960: a pista continua horizontal, mais baixa; os cartões descem empilhados com o número do marco */
+@media (max-width:959px){
+  .corrida{--g:12px;--ph:120px;--at:48px;--ah:50px;--zh:5px;--mr:16px;--mf:15px;--cw:66px;--cg:5px;--lx:30px;--chx:16px;--chw:16px;--fw:22px;--bt:2px;--bf:12px;--pt:12px;--pf:11px;
+    --L:52px;--S:calc((100% - 108px) / 4)}
+  .pista .bandeira span{display:none}
+  .pista .bandeira.ini{left:calc(var(--lx) - 14px)} .pista .bandeira.fim{right:calc(var(--chx) - 2px)}
+  .paradas{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-top:calc(var(--ph) + 6px)}
+  .parada:last-child{grid-column:1 / -1}
+  .parada::before{display:none}
+  .step{padding:16px 18px 18px}
+  .step p{font-size:16px}
+  .step .when::before{content:counter(etapa);content:counter(etapa) / "";flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;
+    font:800 15px/1 var(--display);letter-spacing:0;background:var(--paper);color:var(--ink-2);border:2px solid var(--line)}
+  .parada.feita .when::before{background:var(--lime);color:#0B2545;border-color:var(--lime)}
+  .parada.atual .when::before{background:#F2C94C;color:#0B2545;border-color:#E2B55B}
+}
+@media (max-width:599px){
+  .corrida{--ph:98px;--at:46px;--ah:38px;--zh:4px;--mr:11px;--mf:12px;--mb:2px;--cg:5px;--cw:clamp(24px,calc(var(--S) - 2 * var(--mr) - 2 * var(--cg)),38px);--lx:17px;--chx:8px;--chw:12px;--fw:14px;--bt:0px;--bf:10px;--pt:22px;--pf:10px;
+    --L:30px;--S:calc((100% - 66px) / 4)}
+  .pista .bandeira.ini{left:calc(var(--lx) - 12px)} .pista .bandeira.fim{right:calc(var(--chx) - 2px)}
+  .pista .balao{letter-spacing:.03em}
+  .pista .balao::after{bottom:-5px;margin-left:-5px;border-width:5px 5px 0}
+  .pista .prazo .longo{display:none}
+  .paradas{grid-template-columns:1fr}
+  .situacao{font-size:14px;border-radius:14px}
+}
+
+@media (prefers-reduced-motion: no-preference){
+  .pista .carro{transition:left 2.6s cubic-bezier(.3,.75,.25,1)}
+  .pista .rastro{transition:width 2.6s cubic-bezier(.3,.75,.25,1)}
+  .pista .balao{transition:left 2.6s cubic-bezier(.3,.75,.25,1),opacity .4s ease 2.3s}
+  .corrida.prep{--cx:4px}
+  .corrida.prep .pista :is(.carro,.rastro,.balao),.corrida.direto .pista :is(.carro,.rastro,.balao){transition:none}
+  .corrida.prep .pista .balao{opacity:0}
+  .corrida.andando .pista .roda{animation:gira .35s linear 7;transform-box:fill-box;transform-origin:center}
+  .corrida.andando .pista .vento{animation:vento 2.4s ease-out forwards}
+  .parada.atual .marco::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:3px solid #F2C94C;animation:pulsoMarco 2.2s ease-out infinite}
+  @media (max-width:599px){ .parada.atual .marco::after{inset:-3px;border-width:2px;animation-name:pulsoMarcoP} }
+  .situacao .sit-ico{animation:pulsoSit 2.2s ease-out infinite}
+}
+.pista .vento{opacity:0}
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes vento{0%,70%{opacity:.9}100%{opacity:0}}
+@keyframes pulsoMarco{0%{transform:scale(.85);opacity:.9}75%,100%{transform:scale(1.22);opacity:0}}
+@keyframes pulsoMarcoP{0%{transform:scale(.9);opacity:.9}75%,100%{transform:scale(1.2);opacity:0}}
+@keyframes pulsoSit{0%{box-shadow:0 0 0 0 rgba(242,201,76,.6)}80%,100%{box-shadow:0 0 0 8px rgba(242,201,76,0)}}
 
 /* desafios */
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 6px}
@@ -421,12 +526,63 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <section class="band" id="etapas"><div class="wrap">
   <p class="eyebrow">Como funciona</p>
   <h2>Da largada à final em cinco momentos</h2>
-  <div class="timeline">
-    <div class="step"><span class="when">5 e 6 de novembro</span><h3>Largada no Mundo SENAI</h3><p>Conhecendo as empresas e os desafios, lançamento oficial, formação das equipes e regras do jogo — tudo nos dois dias.</p><span class="tag">Presencial</span></div>
-    <div class="step"><span class="when"><em>Etapa 1</em>nov e dez</span><h3>Classificatória</h3><p>Inscrições encerradas em 27/11. Entender a dor, pesquisar e desenhar a solução. Na área da equipe, o líder dá ciência do Edital e envia o termo de imagem de cada integrante; com todos os termos validados pela Comissão, a entrega é liberada. Até 15/12, 23h59, entrega única: vídeo pitch de até 5 minutos, PM Canvas, resumo da solução e apresentação do protótipo.</p><span class="tag">Vídeo pitch</span></div>
-    <div class="step"><span class="when">24 de fevereiro</span><h3>Anúncio dos semifinalistas</h3><p>Evento presencial, à noite, no SENAI Toledo ou na INSIDE Sistemas, com a divulgação das 20 equipes semifinalistas e a entrega do kit do semifinalista, com a camiseta oficial do Rali.</p><span class="tag">Kit do semifinalista</span></div>
-    <div class="step"><span class="when"><em>Etapa 2</em>25/02 a 24/03</span><h3>Semifinal</h3><p>No mínimo 3 mentorias online, uma por semana, com mentores do SENAI Toledo, do Biopark, das empresas da IguassuTec e convidados. Até 24/03, entrega única: novo vídeo pitch, vídeo do protótipo, Canvas de Mercado e Formulário de Avanço. Até 15 finalistas, divulgadas em 06/04.</p><span class="tag">Mentorias + protótipo</span></div>
-    <div class="step"><span class="when"><em>Etapa 3</em>abril e maio</span><h3>Grande final</h3><p>Workshops presenciais e mentorias a partir de 07/04. Em 13/05, à noite, na INSIDE Sistemas, as finalistas apresentam o pitch ao vivo, demonstram o protótipo e respondem à banca. Vencedores e premiação no mesmo dia.</p><span class="tag">Presencial na INSIDE Sistemas</span></div>
+  <p class="situacao"><span class="sit-ico" aria-hidden="true"></span><span class="sit-txt">Agora: Etapa 1 · Classificatória — entrega até 15/12</span></p>
+  <div class="corrida" data-modo="aqui" style="--a:1">
+    <div class="pista" aria-hidden="true">
+      <div class="asfalto"><span class="largada"></span><span class="faixa"></span><span class="rastro"></span><span class="chegada"></span></div>
+      <div class="bandeira ini"><svg viewBox="0 0 30 38"><rect x="3" y="2" width="2.5" height="36" rx="1" fill="currentColor"/><path d="M5.5 3h20l-4 6.5 4 6.5h-20z" fill="#9CC73C" stroke="#0B2545" stroke-width="1"/></svg><span>Largada</span></div>
+      <div class="bandeira fim"><svg viewBox="0 0 30 38"><defs><pattern id="xadrez-pista" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#FFFFFF"/><rect width="3" height="3" fill="#0B2545"/><rect x="3" y="3" width="3" height="3" fill="#0B2545"/></pattern></defs><rect x="24.5" y="2" width="2.5" height="36" rx="1" fill="currentColor"/><path d="M24.5 3h-21q3 6.5 0 13h21z" fill="url(#xadrez-pista)" stroke="#0B2545" stroke-width="1"/></svg><span>Chegada</span></div>
+      <svg class="carro" viewBox="0 0 96 40" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <g class="vento" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity=".8"><path d="M-22 14h14M-30 22h20M-20 30h12"/></g>
+  <path d="M9 9h3l3 14h-3z" fill="#14181F"/>
+  <rect x="2" y="4" width="17" height="6" rx="1.5" fill="#F2C94C"/>
+  <rect x="2" y="7.5" width="17" height="2.5" fill="#E0A800"/>
+  <rect x="2" y="4" width="17" height="6" rx="1.5" fill="none" stroke="#0B2545" stroke-width="1.6"/>
+  <path d="M11 31V21Q13 16 22 15.5L31 13Q36 10.5 40 13L42 18H55Q59 18 63 20.5L89 24.5Q94 25.5 93.5 28.5L91 31Z" fill="#F2C94C" stroke="#0B2545" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M12 26H60L88 28.5L91 31H12Z" fill="#E0A800"/>
+  <path d="M33 14.6Q36.5 12.4 40 15L40.5 17H34Z" fill="#14181F"/>
+  <path d="M16 22H34" stroke="#14181F" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M63 20.5L89 24.5" stroke="#14181F" stroke-width="1.4" fill="none"/>
+  <path d="M11 31V21Q13 16 22 15.5L31 13Q36 10.5 40 13L42 18H55Q59 18 63 20.5L89 24.5Q94 25.5 93.5 28.5L91 31Z" fill="none" stroke="#0B2545" stroke-width="1.8" stroke-linejoin="round"/>
+  <rect x="10" y="30" width="80" height="3.2" rx="1.2" fill="#14181F"/>
+  <circle cx="47" cy="14" r="5.2" fill="#E5484D" stroke="#0B2545" stroke-width="1.6"/>
+  <path d="M43.4 11.4h7.6" stroke="#FFFFFF" stroke-width="1.4"/>
+  <path d="M47 13h5.4v3.2h-4.4a1.6 1.6 0 0 1-1-3.2z" fill="#14181F"/>
+  <path d="M41 18.6h15" stroke="#0B2545" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="51" cy="24.5" r="5.6" fill="#FFFFFF" stroke="#0B2545" stroke-width="1.5"/>
+  <text x="51" y="28" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="9.5" fill="#0B2545">2</text>
+  <path d="M81 33h14.5v3H81Z" fill="#14181F"/>
+  <path d="M89.5 28.5l5.5 1v6.5h-5.5z" fill="#F2C94C" stroke="#0B2545" stroke-width="1.4" stroke-linejoin="round"/>
+  <g class="roda">
+    <circle cx="23" cy="29" r="9.6" fill="#3A3F4A" stroke="#14181F" stroke-width="1.8"/>
+    <circle cx="23" cy="29" r="5.4" fill="#F2C94C" stroke="#14181F" stroke-width="1.4"/>
+    <path d="M23 29V23.8M23 29l4.5 2.6M23 29l-4.5 2.6" stroke="#14181F" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="23" cy="29" r="1.5" fill="#14181F"/>
+    <path d="M23 19.9v2.2" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+  <g class="roda">
+    <circle cx="73" cy="30" r="8.8" fill="#3A3F4A" stroke="#14181F" stroke-width="1.8"/>
+    <circle cx="73" cy="30" r="4.9" fill="#F2C94C" stroke="#14181F" stroke-width="1.4"/>
+    <path d="M73 30V25.3M73 30l4.1 2.4M73 30l-4.1 2.4" stroke="#14181F" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="73" cy="30" r="1.4" fill="#14181F"/>
+    <path d="M73 21.7v2" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+</svg>
+      <span class="balao">Vocês estão aqui</span>
+      <span class="prazo"><b><span class="longo">Entrega </span>15/12</b></span>
+    </div>
+    <ol class="paradas">
+      <li class="parada feita" data-ini="2026-11-05" data-fim="2026-11-06" data-rumo="Largada em 5 e 6 de novembro, no Mundo SENAI" data-aqui="Agora: Largada no Mundo SENAI"><span class="marco" aria-hidden="true">1</span>
+        <div class="step"><span class="when">5 e 6 de novembro</span><span class="status"><span aria-hidden="true">✓ </span>Concluída</span><h3>Largada no Mundo SENAI</h3><p>Conhecendo as empresas e os desafios, lançamento oficial, formação das equipes e regras do jogo — tudo nos dois dias.</p><span class="tag">Presencial</span></div></li>
+      <li class="parada atual" data-ini="2026-11-07" data-fim="2026-12-15" data-rumo="Etapa 1 · Classificatória começa em 07/11" data-aqui="Agora: Etapa 1 · Classificatória — entrega até 15/12" data-hoje="Agora: Etapa 1 · Classificatória — entrega até hoje, às 23h59"><span class="marco" aria-hidden="true">2</span>
+        <div class="step"><span class="when"><em>Etapa 1</em>nov e dez</span><span class="status">Vocês estão aqui</span><h3>Classificatória</h3><p>Inscrições encerradas em 27/11. Entender a dor, pesquisar e desenhar a solução. Na área da equipe, o líder dá ciência do Edital e envia o termo de imagem de cada integrante; com todos os termos validados pela Comissão, a entrega é liberada. Até 15/12, 23h59, entrega única: vídeo pitch de até 5 minutos, PM Canvas, resumo da solução e apresentação do protótipo.</p><span class="tag">Vídeo pitch</span></div></li>
+      <li class="parada" data-ini="2027-02-24" data-fim="2027-02-24" data-rumo="Entregas da Etapa 1 encerradas — anúncio dos semifinalistas em 24/02" data-aqui="Hoje: anúncio dos semifinalistas, à noite"><span class="marco" aria-hidden="true">3</span>
+        <div class="step"><span class="when">24 de fevereiro</span><span class="status"></span><h3>Anúncio dos semifinalistas</h3><p>Evento presencial, à noite, no SENAI Toledo ou na INSIDE Sistemas, com a divulgação das 20 equipes semifinalistas e a entrega do kit do semifinalista, com a camiseta oficial do Rali.</p><span class="tag">Kit do semifinalista</span></div></li>
+      <li class="parada" data-ini="2027-02-25" data-fim="2027-03-24" data-rumo="Etapa 2 · Semifinal começa em 25/02" data-aqui="Agora: Etapa 2 · Semifinal — entrega até 24/03" data-hoje="Agora: Etapa 2 · Semifinal — entrega até hoje, às 23h59"><span class="marco" aria-hidden="true">4</span>
+        <div class="step"><span class="when"><em>Etapa 2</em>25/02 a 24/03</span><span class="status"></span><h3>Semifinal</h3><p>No mínimo 3 mentorias online, uma por semana, com mentores do SENAI Toledo, do Biopark, das empresas da IguassuTec e convidados. Até 24/03, entrega única: novo vídeo pitch, vídeo do protótipo, Canvas de Mercado e Formulário de Avanço. Até 15 finalistas, divulgadas em 06/04.</p><span class="tag">Mentorias + protótipo</span></div></li>
+      <li class="parada" data-ini="2027-04-07" data-fim="2027-05-13" data-rumo="Entregas da Etapa 2 encerradas — finalistas divulgadas em 06/04" data-aqui="Agora: Etapa 3 · Grande final em 13/05" data-hoje="Hoje: Grande final, à noite, na INSIDE Sistemas"><span class="marco" aria-hidden="true">5</span>
+        <div class="step"><span class="when"><em>Etapa 3</em>abril e maio</span><span class="status"></span><h3>Grande final</h3><p>Workshops presenciais e mentorias a partir de 07/04. Em 13/05, à noite, na INSIDE Sistemas, as finalistas apresentam o pitch ao vivo, demonstram o protótipo e respondem à banca. Vencedores e premiação no mesmo dia.</p><span class="tag">Presencial na INSIDE Sistemas</span></div></li>
+    </ol>
   </div>
   <div class="entrega-box" id="entrega">
     <div><b>Entrega da classificatória: até 15/12/2026</b><span>Termo de imagem de cada integrante, vídeo pitch no YouTube, PM Canvas, resumo da solução e apresentação do protótipo — tudo pela área da equipe.</span></div>
@@ -1298,6 +1454,50 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   var t; window.addEventListener("resize",function(){ clearTimeout(t); t=setTimeout(ajustar,80); });
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(ajustar);
   window.addEventListener("load",ajustar); ajustar();
+})();
+</script>
+<script>
+/* etapas: põe o carrinho, os marcos e a linha de situação conforme a data de hoje (sem JS fica o padrão do HTML: Etapa 1)
+   e faz o carro sair da largada quando a pista aparece */
+(function(){
+  var c=document.querySelector(".corrida"); if(!c) return;
+  var lis=[].slice.call(c.querySelectorAll(".parada"));
+  function dia(s,fim){ var p=s.split("-"); return fim?new Date(+p[0],p[1]-1,+p[2],23,59,59):new Date(+p[0],p[1]-1,+p[2]); }
+  var hoje=new Date(), atual=lis.length, modo="fim";
+  for(var i=0;i<lis.length;i++){ if(hoje<=dia(lis[i].getAttribute("data-fim"),1)){ atual=i; modo=hoje>=dia(lis[i].getAttribute("data-ini"))?"aqui":"rumo"; break; } }
+  lis.forEach(function(li,k){
+    var st=li.querySelector(".status");
+    li.classList.toggle("feita",k<atual); li.classList.toggle("atual",k===atual);
+    st.innerHTML=k<atual?'<span aria-hidden="true">✓ </span>Concluída':(k===atual?(modo==="aqui"?"Vocês estão aqui":"Próxima parada"):"");
+    var s=li.querySelector(".step"); if(s) s.style.setProperty("--i",k);
+  });
+  // linha de situação: texto do marco atual (data-aqui / data-rumo; data-hoje no último dia do marco)
+  var sit=document.querySelector(".situacao .sit-txt");
+  if(sit){
+    var txt="Bandeirada! Obrigado a todas as equipes";
+    if(modo!=="fim"){ var li=lis[atual], fimDia=dia(li.getAttribute("data-fim"));
+      txt=(modo==="aqui" && li.getAttribute("data-hoje") && hoje>=fimDia)?li.getAttribute("data-hoje"):li.getAttribute("data-"+modo); }
+    if(txt) sit.textContent=txt;
+  }
+  // carro: encostado no marco atual (aqui), entre dois marcos (rumo) ou diante do último marco (fim)
+  c.style.setProperty("--a",modo==="fim"?lis.length-1:atual); c.setAttribute("data-modo",modo);
+  c.classList.toggle("reta-final",atual>=lis.length-1); // balão perto da chegada: esconde o rótulo "Chegada"
+  var b=c.querySelector(".balao"); if(b) b.textContent=modo==="fim"?"Bandeirada!":(modo==="aqui"?"Vocês estão aqui":"A caminho");
+  var prazo=c.querySelector(".prazo"); if(prazo) prazo.hidden=atual>1;
+  var motion=window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
+  if(motion && "IntersectionObserver" in window){
+    c.classList.add("prep");
+    var foi=false, viu=false;
+    function larga(direto){ if(foi) return; foi=true; io.disconnect(); window.removeEventListener("scroll",confere);
+      if(direto) c.classList.add("direto");
+      void c.offsetWidth; c.classList.remove("prep"); if(!direto) c.classList.add("andando"); }
+    function confere(){ var r=c.getBoundingClientRect(); if(r.top<window.innerHeight*.75 && r.bottom>0) larga(); }
+    var io=new IntersectionObserver(function(es){ viu=true; es.forEach(function(e){ if(e.isIntersecting) larga(); }); },{threshold:0,rootMargin:"0px 0px -25% 0px"});
+    setTimeout(function(){ io.observe(c); confere(); },120);
+    window.addEventListener("scroll",confere,{passive:true});
+    // aba em segundo plano: o observador não responde; o carro e o balão vão direto para o lugar final
+    setTimeout(function(){ if(!foi && (!viu || document.hidden)) larga(true); },1200);
+  }
 })();
 </script>
 </body>
