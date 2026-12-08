@@ -191,8 +191,42 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--blue-2);border-c
 .bloqueio{background:var(--off-2);border-radius:10px;padding:12px 14px;color:var(--ink);font-weight:600}
 .regra{background:var(--blue-2);border-radius:10px;padding:10px 13px;margin:8px 0 6px;font-size:15.5px;color:var(--ink)}
 .msg-entrar{color:var(--ink-2);font-weight:600;margin-top:8px}
+
+/* entrega única: destaque, tentativa aguardando a confirmação e janela de confirmação */
+.unica{background:var(--gold-2);border:2px solid var(--gold);border-radius:12px;padding:12px 14px;color:var(--ink);font-weight:600;margin:10px 0 4px}
+.unica b{font:800 19px var(--display);color:var(--gold)}
+.aguarda{border:2px solid var(--gold);border-radius:12px;padding:14px 16px;background:var(--gold-2);margin:0 0 12px;color:var(--ink)}
+.aguarda b{font:800 19px var(--display);display:block}
+.aguarda span{display:block;font-size:15.5px;margin-top:3px;overflow-wrap:anywhere}
+.aguarda .btn{margin-top:12px}
+.caixa-aviso{background:var(--blue-2);color:var(--ink);border:1px solid var(--blue);border-radius:12px;padding:12px 16px;margin:0 0 16px;font-weight:600}
+.alerta-video{background:var(--erro-2);color:var(--ink);border:1px solid var(--erro);border-left-width:6px;border-radius:12px;padding:12px 16px;margin-top:14px;font-weight:600}
+.alerta-video p + p{margin-top:8px}
+.alerta-video .confirma{color:var(--ink)}
+.faltam{margin:10px 0 0;padding-left:20px;color:var(--ink-2);font-size:15.5px}
+html.com-janela{overflow:hidden}
+.janela-fundo{position:fixed;top:0;right:0;bottom:0;left:0;z-index:50;background:rgba(7,26,51,.78);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:24px 12px}
+.janela{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:16px;width:100%;max-width:680px;margin:auto;padding:22px 20px 20px;box-shadow:0 18px 60px rgba(0,0,0,.4)}
+@media (max-width:560px){ .janela-fundo{padding:0} .janela{border-radius:0;border:0;min-height:100%;padding:18px 16px 28px} }
+.janela h2{font-size:28px;outline:none}
+.janela .frase{font-size:17px;color:var(--ink);font-weight:600;margin-top:8px}
+.janela .depois-prazo{background:var(--blue-2);border-radius:10px;padding:10px 13px;margin-top:10px;font-size:15.5px}
+.janela dl{margin:16px 0 0;display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 14px;font-size:16px}
+@media (max-width:560px){ .janela dl{grid-template-columns:1fr;gap:2px 0} .janela dd{margin-bottom:8px} }
+.janela dt{font:700 15px var(--display);color:var(--muted)}
+.janela dd{margin:0;color:var(--ink);overflow-wrap:anywhere}
+.janela dd ul{list-style:none;margin:0;padding:0}
+.janela dd li + li{margin-top:3px}
+.janela dd .tam{color:var(--ink-2);font-size:14px;white-space:nowrap}
+.janela legend{font:700 16px/1.25 var(--display);color:var(--ink);padding:0;margin-top:16px}
+.janela .confirma{color:var(--ink)}
+.janela .confirma input:focus-visible,.confirma input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.janela #j-codigo{letter-spacing:.1em;font-weight:600;text-transform:uppercase;max-width:260px}
+.janela .falta{color:var(--ink-2);font-size:15px;margin-top:12px;font-weight:600}
+.janela .andando{color:var(--ink);font-weight:700;margin-top:12px;outline:none}
+.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-@media print{ .top,.hero,#oque,#entrar,#termos,#edital,#passos,#pendencias,#form-entrega,#status-entrega,footer,.acoes,.aviso,.eqtopo{display:none !important} body{background:#fff} .comprovante{border-color:#000} }
+@media print{ .top,.hero,#oque,#entrar,#termos,#edital,#passos,#pendencias,#form-entrega,#status-entrega,#aviso-entrega,#erro,#cartao-entrega > h2,.janela-fundo,footer,.acoes,.aviso,.eqtopo{display:none !important} body{background:#fff} .card{border:0;padding:0} .comprovante{border-color:#000} }
 </style>
 </head>
 <body>
@@ -292,10 +326,12 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
 
     <div class="card" id="cartao-entrega">
       <h2>Passo 4 · Entrega única</h2>
+      <div class="caixa-aviso" id="aviso-entrega" role="status" tabindex="-1" hidden></div>
       <div id="status-entrega"></div>
       <div class="caixa-erro" id="erro" role="alert" hidden></div>
 
       <form id="form-entrega" novalidate>
+        <p class="unica" id="aviso-unica"><b>Atenção: a entrega é ÚNICA.</b> Depois de concluída, não dá para alterar, completar nem enviar de novo (Edital, item 5.3). Preencham tudo, confiram os arquivos e só então enviem.</p>
         <div class="campo" id="desafio-fixo" hidden><span class="rotulo">Desafio da equipe</span>
           <p class="fixo" id="desafio-fixo-texto"></p>
           <span class="dica">Definido na inscrição. Para trocar de desafio, fale com o comitê do Rali.</span></div>
@@ -343,15 +379,16 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
               <option value="Transformar relatórios em previsões e planos de ação automáticos">Transformar relatórios em previsões e planos de ação automáticos (Apetit · restaurantes corporativos)</option>
             </optgroup>
             <option value="Desafio próprio">Desafio próprio (validado pelo comitê)</option>
-          </select><span class="msg-erro"></span></div>
+          </select><span class="msg-erro"></span>
+          <p class="regra" id="aviso-27" hidden></p></div>
         <div class="campo" data-campo="titulo"><label for="titulo">Nome da solução</label>
           <input id="titulo" type="text" maxlength="120" autocomplete="off" placeholder="Ex.: Kit de Troca Rápida">
           <span class="dica">Vai para a Comissão e para os avaliadores.</span><span class="msg-erro"></span></div>
         <div class="campo" data-campo="video"><label for="video">Link do vídeo pitch no YouTube</label>
           <input id="video" type="url" inputmode="url" maxlength="300" placeholder="https://youtu.be/..." autocomplete="off">
           <span class="dica">No YouTube: Compartilhar › Copiar link. Em “Visibilidade”, escolha <strong>Não listado</strong> (com “Privado” a banca não consegue assistir).</span>
+          <span class="dica">Até 5 minutos, na <strong>horizontal</strong>, vídeo comum (<strong>não é Shorts</strong>). Antes de enviar, abra o link numa janela anônima: ele precisa abrir sem login.</span>
           <span class="msg-erro"></span></div>
-        <div data-campo="confirmaVideo"><label class="confirma"><input id="confirmaVideo" type="checkbox"><span>Confirmo que o vídeo tem até 5 minutos, está na <strong>horizontal</strong>, <strong>não é Shorts</strong> e está como <strong>Não listado</strong>.</span></label><span class="msg-erro"></span></div>
 
         <div class="campo" data-campo="canvas"><span class="rotulo">PM Canvas preenchido</span>
           <label class="solta"><input type="file" data-item="canvas" accept=".pdf,.docx,.png,.jpg,.jpeg,.webp"><b>Escolher arquivo</b> · PDF, DOCX ou imagem</label>
@@ -366,9 +403,19 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
         <div class="campo"><label for="obs">Observações para o comitê (opcional)</label><textarea id="obs" maxlength="1000"></textarea></div>
         <div class="isca" aria-hidden="true"><label for="site2">Não preencha este campo</label><input id="site2" type="text" tabindex="-1" autocomplete="off"></div>
 
-        <div class="andamento" id="andamento" hidden aria-live="polite"><b>Enviando a entrega…</b><div class="barra"><i id="and-barra"></i></div><p id="and-texto"></p><p class="nota">Não feche nem recarregue esta página até aparecer o comprovante.</p></div>
-        <div class="acoes"><button class="btn" id="enviar" type="submit">Enviar a entrega</button></div>
-        <p class="nota">Pode enviar de novo até o prazo: vale a <strong>última entrega completa</strong>. Os arquivos ficam em pasta restrita à Comissão Organizadora e aos avaliadores.</p>
+        <div class="alerta-video" id="aviso-antes" role="alert" tabindex="-1" hidden>
+          <p id="aviso-antes-texto"></p>
+          <p id="aviso-antes-27" hidden></p>
+          <p id="aviso-antes-nota"></p>
+          <div class="acoes">
+            <button class="btn" type="button" id="aviso-antes-seguir">Continuar e enviar os arquivos</button>
+            <button class="btn ghost" type="button" id="aviso-antes-corrigir">Corrigir antes de enviar</button>
+          </div>
+        </div>
+        <div class="andamento" id="andamento" hidden aria-live="polite"><b>Enviando os arquivos…</b><div class="barra"><i id="and-barra"></i></div><p id="and-texto"></p><p class="nota">Não feche nem recarregue esta página. Nada é entregue nesta etapa: quando os arquivos chegarem, a página pede a confirmação.</p></div>
+        <div class="acoes"><button class="btn" id="enviar" type="submit">Enviar os arquivos e revisar</button></div>
+        <p class="nota" id="nota-reenvio" role="status" hidden></p>
+        <p class="nota">Este botão só envia os arquivos (o prazo vale para a chegada deles). <strong>Nada é entregue ainda:</strong> depois, uma janela mostra o que chegou e pede a confirmação da entrega única. Os arquivos ficam em pasta restrita à Comissão Organizadora e aos avaliadores.</p>
       </form>
 
       <div id="pronto" hidden>
@@ -385,16 +432,58 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
             <dt>Vídeo</dt><dd id="c-video"></dd>
           </dl>
           <dl id="c-arquivos"></dl>
-          <p class="nota">Guarde este comprovante: tire um print ou salve em PDF. O protocolo identifica a entrega junto ao comitê.</p>
+          <p class="nota">A entrega é única e está concluída: não pode ser alterada, completada nem enviada de novo (Edital, item 5.3).</p>
+          <p class="nota">Guarde este comprovante (print ou PDF). Ele também fica aqui, na área da equipe.</p>
         </div>
         <div class="acoes">
           <button class="btn" type="button" id="imprimir">Salvar / imprimir comprovante</button>
-          <button class="btn ghost" type="button" id="voltar-area">Voltar para a área da equipe</button>
         </div>
       </div>
     </div>
   </section>
 </main>
+
+<!-- janela de confirmação da entrega única: só abre depois que os arquivos chegaram -->
+<div class="janela-fundo" id="janela" hidden>
+  <div class="janela" role="dialog" aria-modal="true" aria-labelledby="j-titulo" aria-describedby="j-frase">
+    <form id="f-janela" novalidate>
+      <h2 id="j-titulo" tabindex="-1">Confirme a entrega única</h2>
+      <p class="frase" id="j-frase">Os arquivos chegaram a tempo e estão guardados. Nada foi entregue ainda: confira e confirme.</p>
+      <p class="depois-prazo" id="j-prazo" hidden></p>
+      <p class="depois-prazo" id="j-parcial" hidden></p>
+      <dl>
+        <dt>Equipe</dt><dd id="j-equipe"></dd>
+        <dt>Desafio</dt><dd id="j-desafio"></dd>
+        <dt>Solução</dt><dd id="j-solucao"></dd>
+        <dt>Vídeo</dt><dd id="j-video"></dd>
+        <dt>Arquivos que chegaram</dt><dd><ul id="j-arquivos"></ul></dd>
+      </dl>
+      <div class="alerta-video" id="j-aviso-video" hidden>
+        <p id="j-aviso-video-texto"></p>
+        <div data-campo="confirmaAnonimo" id="j-anonimo"><label class="confirma"><input id="confirmaAnonimo" type="checkbox"><span>Abri o link numa janela anônima e o vídeo está certo.</span></label><span class="msg-erro"></span></div>
+      </div>
+      <div class="alerta-video" id="j-aviso27" hidden></div>
+      <p class="unica"><b>Atenção: a entrega é ÚNICA.</b> Depois de confirmada, não dá para alterar, completar nem enviar de novo (Edital, item 5.3).</p>
+      <fieldset>
+        <legend>Marque as três confirmações</legend>
+        <div data-campo="confirmaConferi"><label class="confirma"><input id="confirmaConferi" type="checkbox"><span>Conferimos o vídeo, o PM Canvas, o resumo e o protótipo: são os arquivos certos e abrem sem erro.</span></label><span class="msg-erro"></span></div>
+        <div data-campo="confirmaVideo"><label class="confirma"><input id="confirmaVideo" type="checkbox"><span>O vídeo tem até 5 minutos, está na horizontal, não é Shorts e está como "Não listado" no YouTube (abre sem login).</span></label><span class="msg-erro"></span></div>
+        <div data-campo="confirmaUnico"><label class="confirma"><input id="confirmaUnico" type="checkbox"><span>Sabemos que a entrega é única: depois de concluída, não dá para alterar, completar nem enviar de novo.</span></label><span class="msg-erro"></span></div>
+      </fieldset>
+      <div class="campo" data-campo="codigo"><label for="j-codigo">Para confirmar, digite o código da equipe: <span id="j-codigo-eq"></span></label>
+        <input id="j-codigo" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="done">
+        <span class="msg-erro"></span></div>
+      <div class="caixa-erro" id="j-erro" role="alert" tabindex="-1" hidden style="margin:14px 0 0"></div>
+      <p class="andando" id="j-andando" role="status" tabindex="-1" hidden></p>
+      <p class="falta" id="j-falta" role="status" aria-live="polite"></p>
+      <div class="acoes">
+        <button class="btn" type="submit" id="j-confirmar" disabled>Confirmar a entrega única</button>
+        <button class="btn ghost" type="button" id="j-voltar">Voltar e corrigir</button>
+      </div>
+      <p class="nota">“Voltar e corrigir” não entrega nada: os arquivos continuam guardados e a entrega só é concluída quando alguém da equipe confirmar aqui.</p>
+    </form>
+  </div>
+</div>
 
 <footer><div class="wrap">Rali de Inovação · 2ª Edição · SENAI Toledo · IguassuTec · Biopark · INSIDE Sistemas</div></footer>
 
@@ -435,6 +524,8 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
     prototipo: { rotulo: 'Protótipo',         max: 5, ext: ['pdf', 'png', 'jpg', 'jpeg', 'webp'] }
   };
   var ORDEM = ['canvas', 'resumo', 'prototipo'];
+  // as três confirmações da janela (vão no finalizar com estes nomes)
+  var CAIXAS = ['confirmaConferi', 'confirmaVideo', 'confirmaUnico'];
   var EXT_TERMO = ['pdf', 'png', 'jpg', 'jpeg', 'webp'];
   var MAX_MB = 20, MAX_TOTAL_MB = 100, TERMO_MB = 20;
   var MODELO = {
@@ -447,12 +538,28 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
   var TEMPO = { entrar: 30000, equipe: 30000, ciencia: 30000, sair: 30000, iniciar: 75000, finalizar: 75000, termo: 180000, arquivo: 180000 };
   // pedidos que podem ser repetidos sozinhos em qualquer falha (os outros só quando o servidor responde "temporario")
   var REPETE = { entrar: true, equipe: true, ciencia: true, sair: true, termo: true, arquivo: true };
+  // quantas vezes um pedido é tentado, no máximo (uploads perto do prazo: 5, com espera de 2 s, 4 s, 8 s e 16 s ± 30%)
+  var TENTATIVAS = { arquivo: 5 }, ESPERA_BASE = { arquivo: 2000 };
+  // só nos testes (localhost): ?tempos=finalizar:4000,iniciar:4000 encurta o tempo-limite para o roteiro do tempo esgotado
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+    String(new URLSearchParams(location.search).get('tempos') || '').split(',').forEach(function (par) {
+      var m = par.match(/^([a-z]+):(\d{3,6})$/);
+      if (m && TEMPO[m[1]]) TEMPO[m[1]] = Number(m[2]);
+    });
+  }
 
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, texto) { var e = document.createElement(tag); if (cls) e.className = cls; if (texto !== undefined) e.textContent = texto; return e; }
   var token = '', equipe = null, estado = null;
   var escolhidos = { canvas: [], resumo: [], prototipo: [] };
-  var enviando = false, sessao = null, enviandoTermo = 0, envioId = null;
+  var enviando = false, enviandoTermo = 0;
+  // Entrega única (v5.1). "sessao" é a tentativa desta página (linha EM ENVIO no servidor): enquanto ela não for confirmada
+  // na janela, nada foi entregue. "reserva" é a tentativa anterior com todos os arquivos, guardada até a nova ter os dela.
+  // "pedido" é o iniciar que ainda não teve resposta (o mesmo clique repete com o mesmo envioId).
+  // "concluida" é o comprovante que o finalizar devolveu nesta página.
+  var sessao = null, reserva = null, pedido = null, concluida = null;
+  var janelaAberta = false, concluindo = false, janelaDe = '', focoAntes = null;
+  var avisoAceito = ''; // o aviso (vídeo / item 2.7) que a equipe já leu e mandou seguir: não para de novo pelo mesmo
   var termosEmEnvio = {}, termosErro = {}; // por integrante: envio em andamento e último erro
 
   /* ---------- prazo ---------- */
@@ -467,7 +574,13 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
     hora.hidden = !(aberto && falta < 2 * 3600000);
     if (!hora.hidden) $('aviso-hora-t').textContent = 'Faltam ' + (min >= 60 ? Math.floor(min / 60) + ' h ' + (min % 60) + ' min' : min + (min === 1 ? ' minuto' : ' minutos')) + ' para o prazo';
   }
-  contagem(); setInterval(contagem, 20000);
+  // a janela de confirmação pode ficar aberta passando do prazo: o que contou foi a chegada dos arquivos
+  function prazoNaJanela() {
+    var p = $('j-prazo'), passou = prazoMs - (Date.now() + desvio) <= 0;
+    p.hidden = !passou;
+    if (passou) p.textContent = 'O prazo já passou, mas estes arquivos chegaram a tempo: ainda dá para confirmar. Não deixe para depois: a tentativa fica guardada por até 6 horas depois do último arquivo.';
+  }
+  contagem(); setInterval(function () { contagem(); if (janelaAberta) prazoNaJanela(); }, 20000);
 
   function aplicarEstado(e) {
     estado = e;
@@ -486,7 +599,7 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
   /* ---------- conversa com o servidor ---------- */
   function esperar(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
   // espera crescente e sorteada (± 30%), para as páginas abertas não baterem juntas
-  function espera(n) { return Math.round(2500 * Math.pow(2, n - 1) * (0.7 + Math.random() * 0.6)); }
+  function espera(n, base) { return Math.round((base || 2500) * Math.pow(2, n - 1) * (0.7 + Math.random() * 0.6)); }
   // fetch com tempo-limite (AbortController); tempo esgotado vira erro com .tempo
   function pedir(url, opcoes, ms) {
     var ctl = window.AbortController ? new AbortController() : null, relogio = null;
@@ -507,10 +620,15 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
         return j;
       });
   }
-  function chamar(obj, tentativa) {
+  // aoRepetir(n, max, erro): avisa a tela de que a tentativa n vai começar, e por quê (opcional)
+  function chamar(obj, tentativa, aoRepetir) {
     tentativa = tentativa || 1;
-    var acao = obj.acao;
-    return pedir(API, { method: 'POST', body: JSON.stringify(obj), redirect: 'follow' }, TEMPO[acao] || 30000)
+    var acao = obj.acao, corpo = JSON.stringify(obj);
+    // termo e arquivo: o relógio do navegador conta também a SUBIDA do corpo. O tempo-limite cresce 1 s a cada 25 KB
+    // (20 MB viram ~27 MB em base64: uns 18 min a mais), para a conexão lenta não desistir antes de o pedido chegar.
+    // Arquivo pequeno continua em ~3 min; a regra 11 continua valendo (o navegador nunca desiste antes do servidor).
+    var limite = (TEMPO[acao] || 30000) + (acao === 'arquivo' || acao === 'termo' ? Math.round(corpo.length / 25) : 0);
+    return pedir(API, { method: 'POST', body: corpo, redirect: 'follow' }, limite)
       .then(function (j) {
         if (j && !j.ok && j.temporario) { var t = new Error(j.erro || 'Servidor ocupado.'); t.aviso = j.erro; t.temporario = true; throw t; }
         return j;
@@ -518,8 +636,12 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
       .catch(function (e) {
         // repete sozinho: o servidor disse que nada foi feito (temporario), ou o pedido é seguro de repetir.
         // iniciar e finalizar sem resposta nunca são repetidos às cegas (quem decide é a página, depois de perguntar)
-        if (tentativa >= 3 || !(e.temporario || REPETE[acao])) throw e;
-        return esperar(espera(tentativa)).then(function () { return chamar(obj, tentativa + 1); });
+        var max = e.tempo ? 3 : (TENTATIVAS[acao] || 3); // tempo esgotado já esperou muito: no máximo 3
+        if (tentativa >= max || !(e.temporario || REPETE[acao])) throw e;
+        return esperar(espera(tentativa, ESPERA_BASE[acao])).then(function () {
+          if (aoRepetir) aoRepetir(tentativa + 1, max, e);
+          return chamar(obj, tentativa + 1, aoRepetir);
+        });
       })
       .then(function (j) {
         if (j && j.ok) { if (token) guardarSessao(); return j; }
@@ -552,47 +674,71 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
   var guardado = null; // o que já estava preenchido na entrega quando a sessão venceu
   function semSessao(e) {
     if (!e || !e.sair) return false;
-    if (equipe && !$('form-entrega').hidden) {
+    if (equipe && (sessao || reserva || !$('form-entrega').hidden)) {
+      // as três caixas e o código digitado na janela não são guardados: são do momento da decisão
       guardado = { equipe: equipe.id, titulo: $('titulo').value, video: $('video').value, obs: $('obs').value, desafio: $('desafio').value,
-        confirma: $('confirmaVideo').checked, arquivos: { canvas: escolhidos.canvas.slice(), resumo: escolhidos.resumo.slice(), prototipo: escolhidos.prototipo.slice() } };
+        arquivos: { canvas: escolhidos.canvas.slice(), resumo: escolhidos.resumo.slice(), prototipo: escolhidos.prototipo.slice() },
+        tentativa: sessao, reserva: reserva, pedido: pedido };
     }
     token = ''; esquecerSessao();
     limparArea();
     $('area').hidden = true; $('entrar').hidden = false;
-    erroEm('erro-entrar', e.message + (guardado ? ' O que você já tinha preenchido na entrega continua guardado nesta página: entre de novo para enviar.' : ''));
+    erroEm('erro-entrar', e.message + (guardado ? (guardado.tentativa && guardado.tentativa.completa
+      ? ' Os arquivos que já chegaram continuam guardados: entre de novo para confirmar a entrega.'
+      : ' O que você já tinha preenchido na entrega continua guardado nesta página: entre de novo para enviar.') : ''));
     return true;
   }
   // mesma equipe entrou de novo: devolve o que estava preenchido (outra equipe: descarta)
   function restaurarGuardado() {
     var g = guardado; guardado = null;
-    if (!g || !equipe || g.equipe !== equipe.id || (estado && !estado.aberto)) return;
-    if ($('form-entrega').hidden) {
-      $('form-entrega').hidden = false;
-      var b = document.querySelector('#status-entrega button'); if (b) b.hidden = true;
-      prepararForm();
+    // quem entrou foi OUTRA equipe: a tentativa da anterior (com o token dela) sai também da aba, não só da memória da página
+    if (g && equipe && g.equipe !== equipe.id) esquecerTentativa();
+    if (!g || !equipe || g.equipe !== equipe.id) return;
+    if (estadoEntrega() === 'entregue') {
+      // a sessão venceu com a confirmação sem resposta e a entrega já estava concluída: a pessoa precisa saber disso
+      // (o comprovante sozinho não diz que o que ela mudou no formulário depois não entrou)
+      if (g.tentativa && g.tentativa.incerta) {
+        var c = comprovanteAtual();
+        avisoEntrega(c && c.protocolo === g.tentativa.protocolo
+          ? 'A confirmação anterior tinha chegado: a entrega já estava concluída (comprovante abaixo). Se algo foi mudado depois, não entrou: a entrega é única (Edital, item 5.3).'
+          : 'A entrega da equipe já estava concluída por outra tentativa (comprovante abaixo). Esta tentativa não entrou: a entrega é única (Edital, item 5.3).');
+        focarEntrega();
+      }
+      return;
     }
     $('titulo').value = g.titulo; $('video').value = g.video; $('obs').value = g.obs;
     if (!equipe.desafioTravado) $('desafio').value = g.desafio;
-    $('confirmaVideo').checked = g.confirma;
     ORDEM.forEach(function (k) { escolhidos[k] = g.arquivos[k]; desenhar(k); });
-    // o envio começa de novo (a senha pode ter sido trocada); os arquivos já estão escolhidos
-    sessao = null; envioId = null;
-    $('enviar').textContent = 'Enviar a entrega';
+    // a tentativa em andamento volta uma vez (os arquivos que já chegaram valem, mesmo depois do prazo);
+    // se o servidor pedir a senha de novo com ela, é porque a senha foi trocada: aí só começando outra
+    var t = g.tentativa;
+    if (t) { t.retomadas = (t.retomadas || 0) + 1; if (t.retomadas <= 1) { sessao = t; reserva = g.reserva || null; pedido = g.pedido || null; } }
+    else pedido = g.pedido || null;
+    guardarTentativa();
+    desenharPassos(); desenharEntrega();
   }
   // ao sair, nada da equipe anterior fica na tela (computador compartilhado do laboratório)
   function limparArea() {
-    equipe = null; sessao = null; envioId = null; termosEmEnvio = {}; termosErro = {};
+    fecharJanela(true);
+    equipe = null; sessao = null; reserva = null; pedido = null; concluida = null; janelaDe = ''; concluindo = false; avisoAceito = '';
+    termosEmEnvio = {}; termosErro = {};
     ['eq-id', 'eq-nome', 'eq-desafio', 'resumo-termos', 'pessoas', 'status-entrega', 'todos-estado', 'desafio-fixo-texto',
-      'c-proto', 'c-quando', 'c-equipe', 'c-titulo', 'c-desafio', 'c-video', 'c-alerta', 'c-arquivos', 'and-texto'].forEach(function (id) { $(id).textContent = ''; });
-    ['titulo', 'video', 'obs', 'desafio', 'usuario', 'senha'].forEach(function (id) { $(id).value = ''; });
+      'c-proto', 'c-quando', 'c-equipe', 'c-titulo', 'c-desafio', 'c-video', 'c-alerta', 'c-arquivos', 'and-texto',
+      'aviso-entrega', 'aviso-27', 'aviso-antes-texto', 'aviso-antes-27', 'aviso-antes-nota',
+      'j-equipe', 'j-desafio', 'j-solucao', 'j-video', 'j-arquivos', 'j-aviso-video-texto', 'j-aviso27', 'j-codigo-eq', 'j-erro', 'j-falta', 'j-andando',
+      'j-parcial', 'nota-reenvio'].forEach(function (id) { $(id).textContent = ''; });
+    ['titulo', 'video', 'obs', 'desafio', 'usuario', 'senha', 'j-codigo'].forEach(function (id) { $(id).value = ''; });
     $('usuario').value = CODIGO_URL; // o código que veio do endereço continua
     ['passos', 'pendencias-lista', 'edital-corpo', 'termo-versao'].forEach(function (id) { $(id).textContent = ''; });
     $('pendencias').hidden = true; $('erro-edital').hidden = true;
-    $('confirmaVideo').checked = false; $('and-barra').style.width = '0';
+    CAIXAS.concat('confirmaAnonimo').forEach(function (id) { $(id).checked = false; });
+    $('and-barra').style.width = '0';
     ORDEM.forEach(function (k) { escolhidos[k] = []; desenhar(k); });
     limparErros(); $('erro').hidden = true; $('pronto').hidden = true; $('status-entrega').hidden = false;
+    $('aviso-entrega').hidden = true; $('aviso-antes').hidden = true; $('aviso-27').hidden = true; $('andamento').hidden = true;
+    enviando = false; travar(false); $('enviar').disabled = false;
     $('todos').hidden = true; $('todos-estado').classList.remove('erro'); $('todos-botao').classList.remove('ocupado');
-    $('enviar').textContent = 'Enviar a entrega';
+    $('enviar').textContent = 'Enviar os arquivos e revisar'; $('nota-reenvio').hidden = true; $('j-parcial').hidden = true;
   }
 
   /* ---------- arquivos ---------- */
@@ -666,10 +812,23 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
     }).then(function () { b.disabled = false; b.textContent = 'Entrar'; });
   });
   $('sair').addEventListener('click', function () {
-    if (enviando || enviandoTermo) { window.alert('Aguarde terminar o envio em andamento antes de sair.'); return; }
+    if (enviando || enviandoTermo || concluindo) { window.alert('Aguarde terminar o envio em andamento antes de sair.'); return; }
+    // Ao sair, a tentativa guardada nesta aba é apagada: num computador compartilhado, o token dela não pode ficar legível
+    // depois do "Sair" (ele bastaria para concluir a entrega única sem a senha). Por isso a pergunta diz a verdade.
+    if ((sessao && (sessao.completa || bastaOQueChegou(sessao))) || reserva) {
+      var passou = prazoMs - (Date.now() + desvio) <= 0;
+      var pergunta = sessao && sessao.incerta
+        // o concluir ficou sem resposta: pode ser que a entrega já esteja concluída
+        ? TEXTO_INCERTA + ' Antes de sair, toque em “Revisar e confirmar a entrega única” para conferir. Se sair agora e ela não tiver sido concluída, ' +
+          (passou ? 'NÃO será mais possível confirmar esta entrega.' : 'será preciso enviar tudo de novo, e só vale o que chegar dentro do prazo.')
+        : ((sessao && sessao.completa) || reserva ? 'Os arquivos chegaram' : 'Parte dos arquivos já chegou') + ', mas a entrega NÃO foi confirmada. ' + (passou
+          ? 'O prazo já passou: se sair agora, NÃO será mais possível confirmar esta entrega.'
+          : 'Se sair agora, será preciso enviar tudo de novo, e só vale o que chegar dentro do prazo.');
+      if (!window.confirm(pergunta + ' Sair mesmo assim?')) return;
+    }
     revogar(token); // a sessão deixa de valer no servidor, não só neste navegador
     token = ''; guardado = null;
-    esquecerSessao();
+    esquecerSessao(); esquecerTentativa();
     limparArea();
     $('area').hidden = true; $('entrar').hidden = false; $('erro-entrar').hidden = true;
     window.scrollTo(0, 0);
@@ -683,20 +842,42 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
     $('eq-id').textContent = equipe.id;
     $('eq-nome').textContent = equipe.nome || 'Equipe sem nome';
     $('eq-desafio').textContent = equipe.desafio ? 'Desafio: ' + equipe.desafio + (equipe.titulo ? ' · Solução: ' + equipe.titulo : '') : '';
+    var interrompido = envioInterrompido(); // lê (e apaga) a marca antes de retomar a tentativa guardada
+    retomarTentativa();
     desenharPassos();
     desenharEdital();
     desenharTermos();
     desenharEntrega();
+    avisarInterrompido(interrompido);
+  }
+  // Marca (sem token) deixada por um envio que estava pela metade quando a página recarregou (F5, ou puxar a tela no celular).
+  // A tentativa incompleta não volta (o token dela não é guardado): a página só AVISA, em vez de abrir como se nada tivesse acontecido.
+  function envioInterrompido() {
+    var m = null;
+    try { m = JSON.parse(sessionStorage.getItem('rali_envio') || 'null'); sessionStorage.removeItem('rali_envio'); } catch (x) { m = null; }
+    // tentativa ainda na memória da página (a sessão venceu e a equipe entrou de novo): nada se perdeu
+    if (!m || sessao || (guardado && guardado.tentativa)) return null;
+    return m.equipe === equipe.id && Date.now() - (m.quando || 0) < 6 * 3600000 ? m : null;
+  }
+  function avisarInterrompido(m) {
+    var qual = m ? estadoEntrega() : '';
+    if (!m || qual === 'entregue' || qual === 'conferencia') return;
+    avisoEntrega('O envio anterior foi interrompido quando a página recarregou. ' +
+      (sessao ? 'A tentativa de antes dele, com os arquivos que já tinham chegado, continua guardada (abaixo).'
+        : !$('form-entrega').hidden ? 'Escolham os arquivos e enviem de novo: os que já tinham subido precisam subir outra vez, e só vale o que chegar dentro do prazo.'
+        : qual === 'encerrado' ? 'Não dá mais para enviar por aqui: se parte dos arquivos chegou antes do prazo, procurem o comitê do Rali.'
+        : 'Os arquivos que já tinham subido não ficaram guardados nesta página.'));
   }
   // depois de um termo, de uma ciência ou de um "recarregar": redesenha tudo com a equipe nova
   function redesenhar(r) {
     if (r.estado) aplicarEstado(r.estado);
     equipe = r.equipe;
+    $('eq-desafio').textContent = equipe.desafio ? 'Desafio: ' + equipe.desafio + (equipe.titulo ? ' · Solução: ' + equipe.titulo : '') : '';
     desenharPassos(); desenharEdital(); desenharTermos(); desenharEntrega();
   }
   function recarregarEquipe(depois) {
     return chamar({ acao: 'equipe', token: token }).then(function (r) { if (token) { redesenhar(r); if (depois) depois(); } })
-      .catch(function (e) { semSessao(e); });
+      .catch(function (e) { if (!semSessao(e) && token && depois) depois(); }); // sem a equipe nova, a mensagem aparece mesmo assim
   }
 
   /* ---------- passos e pendências ---------- */
@@ -712,7 +893,10 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
         else { classe = 'atual'; st = atual === 'conferencia' ? 'em conferência' : 'encerrado'; }
       }
       else if (i < n) { classe = 'feito'; st = '✓ feito'; }
+      else if (i === n && i === 3 && sessao && sessao.completa) { classe = 'atual'; st = 'falta confirmar'; }
       else if (i === n) { classe = 'atual'; st = (i === 3 && !equipe.entregaLiberada) ? '🔒 ' + (equipe.entregaAberta ? 'bloqueada' : 'abre em breve') : 'agora'; }
+      // LIBERAR ENTREGA (exceção da Comissão): a entrega está aberta mesmo com os termos ainda pendentes
+      else if (i === 3 && equipe.entregaLiberada) { classe = ''; st = sessao && sessao.completa ? 'falta confirmar' : 'liberada'; }
       else { classe = ''; st = '🔒'; }
       var li = el('li', classe, x[1]);
       li.appendChild(el('span', 'st', st));
@@ -763,6 +947,8 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
     chamar({ acao: 'ciencia', token: token, versao: versao, aceito: true }).then(function (r) {
       if (!token) return;
       redesenhar(r);
+      // o Edital mudou com a janela de confirmação aberta: de volta à janela, com os mesmos arquivos
+      if (sessao && sessao.completa && sessao.aguardaEdital && estadoEntrega() !== 'entregue') { delete sessao.aguardaEdital; abrirJanela(true); return; }
       $('termos').scrollIntoView({ block: 'start' });
     }).catch(function (e) {
       if (semSessao(e) || !token) return;
@@ -913,32 +1099,146 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
     if (f) enviarTermo('TODOS', '', f);
   });
 
-  /* ---------- entrega ---------- */
+  /* ---------- Passo 4 · Entrega única (v5.1) ---------- */
+  // Primeiro os arquivos sobem (o prazo vale para a chegada deles; nada é entregue ainda). Depois a janela de confirmação
+  // mostra o que chegou e pede as 3 caixas e o código da equipe. Só o "Confirmar a entrega única" conclui (finalizar).
+  var TEXTO_EXPIROU = 'Esta tentativa de envio expirou ou foi encerrada e não pode mais ser concluída. Comece de novo: valem os arquivos que chegarem dentro do prazo.';
+  var AVISO_NAO_CONFERIDO = 'Não conseguimos conferir o vídeo no YouTube agora. Antes de confirmar, abra o link numa janela anônima e confira: ele precisa abrir sem login, ter até 5 minutos, estar na horizontal e como "Não listado". Depois da entrega, não dá para trocar o link.';
+
+  // Etapa 10 do servidor (estado.trocaArquivo): arquivo trocado substitui na mesma tentativa. Sem ela, trocar um arquivo abre outra.
+  function trocaNaVaga() { return !!(estado && estado.trocaArquivo); }
+  function reabertaValendo() { return !!(equipe.reaberta && equipe.entregaLiberada); }
+  // qual dos estados do cartão vale agora
+  function estadoEntrega() {
+    var e = equipe.entrega;
+    if (concluida && concluida.equipe === equipe.id) return 'entregue';
+    if (equipe.passo === 'conferencia' || (e && e.emConferencia)) return 'conferencia';
+    if (e && !reabertaValendo()) return 'entregue';
+    if (reabertaValendo()) return 'reaberta';
+    if (equipe.entregaLiberada) return 'liberada';
+    // tentativa aberta nesta página: os arquivos que chegaram no prazo valem, mesmo com o envio já fechado
+    if (sessao || reserva) return 'andamento';
+    if (equipe.passo === 'encerrado') return 'encerrado';
+    return 'bloqueada';
+  }
+  // o comprovante vem da planilha (equipe.entrega); logo depois de concluir, vale o que o finalizar devolveu
+  function comprovanteAtual() {
+    var e = equipe.entrega, c = concluida && concluida.equipe === equipe.id ? concluida.c : null;
+    if (e && c && e.protocolo === c.protocolo) return Object.assign({}, c, e);
+    return e || c;
+  }
+  function avisoEntrega(msg) { var a = $('aviso-entrega'); a.textContent = msg || ''; a.hidden = !msg; }
+  function focarEntrega() {
+    var a = $('aviso-entrega'), alvo = !a.hidden ? a : (!$('pronto').hidden ? $('comprovante') : $('cartao-entrega'));
+    try { alvo.focus({ preventScroll: true }); } catch (x) {}
+    alvo.scrollIntoView({ block: 'start' });
+  }
+
   function desenharEntrega() {
-    var s = $('status-entrega');
-    s.textContent = '';
-    var aberto = !estado || estado.aberto;
-    if (equipe.entrega) {
-      var box = el('div', 'entregue');
-      box.appendChild(el('b', '', '✓ Entrega recebida em ' + equipe.entrega.quando));
-      box.appendChild(el('span', '', 'Protocolo ' + equipe.entrega.protocolo + (equipe.entrega.titulo ? ' · ' + equipe.entrega.titulo : '')));
-      s.appendChild(box);
-      if (aberto && equipe.entregaLiberada) {
-        var b = el('button', 'btn ghost pequeno', 'Enviar uma nova versão'); b.type = 'button';
-        b.addEventListener('click', function () { $('form-entrega').hidden = false; b.hidden = true; prepararForm(); $('form-entrega').scrollIntoView({ block: 'start' }); });
-        s.appendChild(b);
-      }
-      $('form-entrega').hidden = true;
-    } else if (!equipe.entregaLiberada) {
-      // v5.0: a entrega fica fechada (entregaAberta = false); depois, bloqueada até os termos (D8)
+    var s = $('status-entrega'), qual = estadoEntrega(), mostraForm = false;
+    s.textContent = ''; s.hidden = false; $('pronto').hidden = true;
+    if (qual === 'entregue') {
+      // a entrega é única: a tentativa que esta página ainda tivesse deixa de valer
+      sessao = null; reserva = null; pedido = null; esquecerTentativa();
+      if (janelaAberta && !concluindo) fecharJanela(true);
+      mostrarComprovante(comprovanteAtual());
+    } else if (qual === 'conferencia') {
+      // o texto é sempre este: o "bloqueio" do servidor pode estar falando de outra coisa (termos, prazo), que aqui não vem ao caso
+      s.appendChild(el('p', 'bloqueio', 'A entrega da equipe está em conferência pela Comissão. Procure o comitê do Rali.'));
+      if (equipe.entrega && equipe.entrega.protocolo) s.appendChild(el('p', 'nota', 'Protocolo: ' + equipe.entrega.protocolo));
+    } else if (qual === 'encerrado') {
+      s.appendChild(el('p', 'bloqueio', 'A equipe não enviou a entrega no prazo.'));
+      if (equipe.bloqueio) s.appendChild(el('p', 'nota', equipe.bloqueio));
+    } else if (qual === 'bloqueada') {
       s.appendChild(el('p', 'bloqueio', equipe.bloqueio || 'A entrega ainda não está liberada para a equipe.'));
-      $('form-entrega').hidden = true;
+      var falta = (equipe.pendencias || []).filter(function (t) { return !/^Fazer a entrega/.test(t); });
+      if (falta.length) {
+        var ul = el('ul', 'faltam');
+        falta.forEach(function (t) { ul.appendChild(el('li', '', t)); });
+        s.appendChild(el('p', 'nota', 'Antes da entrega, falta:')); s.appendChild(ul);
+      }
     } else {
-      s.appendChild(el('p', 'sub', aberto ? 'Ainda não enviada. Preencha tudo abaixo e envie de uma vez.' : 'A equipe não enviou a entrega.'));
-      $('form-entrega').hidden = !aberto;
-      if (aberto) prepararForm();
+      if (qual === 'reaberta') {
+        s.appendChild(el('p', 'regra', 'A Comissão reabriu a entrega da equipe até ' + equipe.reaberta.ate + '. A nova entrega substitui a anterior quando for concluída; até lá, a anterior continua valendo.'));
+        if (equipe.entrega) s.appendChild(el('p', 'nota', 'Entrega anterior: protocolo ' + equipe.entrega.protocolo + ', recebida em ' + (equipe.entrega.quando || equipe.entrega.recebidoEm || '') + '.'));
+      } else if (qual === 'liberada' && equipe.liberadaPorExcecao) {
+        s.appendChild(el('p', 'regra', 'A Comissão liberou a entrega desta equipe mesmo com termos pendentes. Os termos continuam obrigatórios para a habilitação (Edital, item 5.5).'));
+      } else if (qual === 'andamento') {
+        s.appendChild(el('p', 'regra', (equipe.bloqueio ? equipe.bloqueio + ' ' : '') + 'Vale o que chegou dentro do prazo: a tentativa aberta nesta página ainda pode ser concluída.'));
+      }
+      desenharTentativa(s);
+      if (!sessao && !reserva) s.appendChild(el('p', 'sub', 'Ainda não enviada. Preencham tudo abaixo e enviem os arquivos; no fim, uma janela pede a confirmação da entrega única.'));
+      // com o envio fechado, o formulário só serve para continuar uma tentativa que ainda não tem todos os arquivos
+      mostraForm = qual !== 'andamento' || !!(sessao && !sessao.completa);
     }
-    $('pronto').hidden = true;
+    $('form-entrega').hidden = !mostraForm;
+    if (!mostraForm) $('aviso-antes').hidden = true;
+    else { prepararForm(); if (!enviando) rotuloBotao(); }
+  }
+  // a tentativa desta página que já tem todos os arquivos (e a anterior, de reserva)
+  function desenharTentativa(s) {
+    if (sessao && sessao.completa) {
+      var box = el('div', 'aguarda');
+      var qual = '(tentativa ' + sessao.protocolo + ', ' + sessao.lista.length + (sessao.lista.length === 1 ? ' arquivo' : ' arquivos') + ')';
+      if (sessao.incerta) {
+        // o concluir ficou sem resposta e nem a consulta respondeu: a entrega PODE já estar concluída
+        box.appendChild(el('b', '', TEXTO_INCERTA));
+        box.appendChild(el('span', '', 'Toque em “Revisar e confirmar a entrega única” para conferir ' + qual + '.'));
+      } else {
+        box.appendChild(el('b', '', 'Os arquivos chegaram e estão guardados. Nada foi entregue ainda.'));
+        box.appendChild(el('span', '', 'Falta confirmar a entrega única ' + qual + '.'));
+      }
+      if (sessao.soOQueChegou) box.appendChild(el('span', '', 'Esta tentativa não tem todos os arquivos escolhidos: só os que chegaram. A janela de confirmação mostra quais são.'));
+      if (sessao.restaurada) box.appendChild(el('span', '', 'Esta tentativa foi recuperada depois que a página recarregou. Para trocar algum arquivo, é preciso escolher todos de novo e enviar outra vez (só vale o que chegar dentro do prazo).'));
+      var b = el('button', 'btn', 'Revisar e confirmar a entrega única'); b.type = 'button'; b.id = 'revisar';
+      b.addEventListener('click', function () { if (!enviando) conferirIncerta(function () { abrirJanela(); }); });
+      box.appendChild(b); s.appendChild(box);
+    }
+    if (reserva) {
+      var bx = el('div', 'aguarda');
+      bx.appendChild(el('b', '', 'A tentativa anterior continua guardada.'));
+      bx.appendChild(el('span', '', (reserva.soOQueChegou
+        ? 'Nela (' + reserva.protocolo + ') chegaram ' + reserva.lista.length + ' arquivos, com pelo menos um de cada item.'
+        : 'Os arquivos dela (' + reserva.protocolo + ') já tinham chegado.') + ' Se o envio novo não der certo, ainda dá para confirmar a entrega com eles.'));
+      var b2 = el('button', 'btn ghost pequeno', 'Voltar à tentativa anterior e confirmar'); b2.type = 'button'; b2.id = 'usar-reserva';
+      b2.addEventListener('click', function () {
+        if (enviando || !reserva) return;
+        sessao = reserva; reserva = null; pedido = null;
+        guardarTentativa(); $('erro').hidden = true;
+        desenharPassos(); desenharEntrega(); abrirJanela();
+      });
+      bx.appendChild(b2); s.appendChild(bx);
+    }
+  }
+
+  // A tentativa com todos os arquivos (aguardando a confirmação) fica guardada nesta aba para aguentar um "recarregar":
+  // depois do prazo, é só ela que ainda pode ser confirmada. Só volta para a mesma equipe, depois de entrar com a senha.
+  // As caixas e o código digitado nunca são guardados.
+  function guardarTentativa() {
+    var t = sessao && sessao.completa ? sessao : reserva;
+    try {
+      if (t && t.completa) sessionStorage.setItem('rali_tentativa', JSON.stringify(t));
+      else sessionStorage.removeItem('rali_tentativa');
+      // envio pela metade: só uma marca SEM o token, para a página avisar depois de um recarregar (envioInterrompido)
+      if (sessao && !sessao.completa && sessao.comecou) sessionStorage.setItem('rali_envio', JSON.stringify({ equipe: sessao.equipe, protocolo: sessao.protocolo, quando: Date.now() }));
+      else sessionStorage.removeItem('rali_envio');
+    } catch (x) {}
+  }
+  function esquecerTentativa() { try { sessionStorage.removeItem('rali_tentativa'); sessionStorage.removeItem('rali_envio'); } catch (x) {} }
+  function retomarTentativa() {
+    if (sessao || reserva || (guardado && guardado.tentativa)) return;
+    var t = null;
+    try { t = JSON.parse(sessionStorage.getItem('rali_tentativa') || 'null'); } catch (x) { t = null; }
+    if (!t) return;
+    var serve = t.protocolo && t.token && t.completa && t.dados && t.lista && t.quantos && t.equipe === equipe.id &&
+      Date.now() - (t.u || 0) < 6 * 3600000 && !(equipe.entrega && !reabertaValendo());
+    if (!serve) return esquecerTentativa();
+    t.restaurada = true; delete t.aguardaEdital;
+    sessao = t;
+    if (!$('titulo').value) $('titulo').value = t.dados.titulo || '';
+    if (!$('video').value) $('video').value = t.dados.video || '';
+    if (!$('obs').value) $('obs').value = t.dados.obs || '';
+    if (!equipe.desafioTravado && !$('desafio').value) $('desafio').value = t.dados.desafio || '';
   }
 
   // o desafio vem da inscrição; só quem está "A definir" escolhe aqui (troca: com o comitê)
@@ -951,6 +1251,14 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
       for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === equipe.desafio) { sel.value = equipe.desafio; break; }
     }
     if (!$('titulo').value && equipe.titulo) $('titulo').value = equipe.titulo;
+    // item 2.7: desafios em que já está outra equipe com um integrante de mesmo nome (o servidor só manda os títulos)
+    var d27 = (!travado && equipe.desafios27) || [], a27 = $('aviso-27');
+    a27.hidden = !d27.length;
+    if (d27.length) {
+      a27.textContent = 'Atenção (item 2.7 do Edital): um integrante desta equipe tem o mesmo nome de um integrante de outra equipe que já está ' +
+        (d27.length === 1 ? 'no desafio ' : 'nos desafios ') + d27.map(function (t) { return '“' + t + '”'; }).join(', ') +
+        '. Se for a mesma pessoa, esta equipe não pode ficar com ' + (d27.length === 1 ? 'esse desafio' : 'esses desafios') + '. Na dúvida, fale com o comitê do Rali antes de enviar.';
+    }
   }
 
   function desenhar(item) {
@@ -960,12 +1268,10 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
       var li = el('li'), b = el('button', '', 'Remover');
       li.appendChild(el('span', 'nome', f.name)); li.appendChild(el('span', 'tam', tamanho(f.size)));
       b.type = 'button'; b.setAttribute('aria-label', 'Remover ' + f.name);
-      b.addEventListener('click', function () { if (enviando) return; escolhidos[item].splice(i, 1); recomecar(); desenhar(item); });
+      b.addEventListener('click', function () { if (enviando) return; escolhidos[item].splice(i, 1); $('erro').hidden = true; desenhar(item); rotuloBotao(); });
       li.appendChild(b); ul.appendChild(li);
     });
   }
-  // mudou o conteúdo da entrega: o próximo envio é um envio novo (novo protocolo)
-  function recomecar() { sessao = null; envioId = null; $('enviar').textContent = 'Enviar a entrega'; $('erro').hidden = true; }
   function travar(sim) { [].forEach.call($('form-entrega').querySelectorAll('input,select,textarea,button'), function (x) { if (x.id !== 'enviar') x.disabled = sim; }); }
   function adicionar(item, arquivos) {
     if (enviando) return;
@@ -987,8 +1293,8 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
         if (escolhidos[item].length >= def.max) { problemas.push('Máximo de ' + def.max + ' arquivos em “' + def.rotulo + '”: “' + f.name + '” ficou de fora.'); return; }
         escolhidos[item].push(f);
       });
-      recomecar();
-      desenhar(item);
+      $('erro').hidden = true;
+      desenhar(item); rotuloBotao();
       if (problemas.length) erroCampo(item, problemas.join(' '));
     });
   }
@@ -1002,8 +1308,7 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
   function mexeu(e) {
     var c = e.target && e.target.closest && e.target.closest('[data-campo]');
     if (c && e.target.type !== 'file') c.classList.remove('invalido');
-    // mudou um dado da entrega: o próximo clique é outro envio (não a repetição do anterior)
-    if (!enviando && e.target && e.target.type !== 'file') { envioId = null; if (sessao) recomecar(); }
+    if (!enviando && equipe) rotuloBotao();
   }
   $('form-entrega').addEventListener('input', mexeu);
   $('form-entrega').addEventListener('change', mexeu);
@@ -1026,17 +1331,30 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
     if (!/^[\w-]{11}$/.test(id)) return { erro: 'Não reconhecemos esse link. Abra o vídeo no YouTube, toque em Compartilhar › Copiar link e cole aqui.' };
     return { id: id };
   }
+  // só link do YouTube vira link clicável (o resto aparece como texto)
+  function linkVideo(url) {
+    var u = String(url || '').trim();
+    if (u && !/^https?:\/\//i.test(u)) u = 'https://' + u;
+    if (!/^https?:\/\/(?:[\w-]+\.)*(?:youtube\.com|youtu\.be|youtube-nocookie\.com)\//i.test(u)) return el('span', '', String(url || ''));
+    var a = el('a', '', u); a.href = u; a.target = '_blank'; a.rel = 'noopener';
+    return a;
+  }
 
+  // os dados da entrega como estão no formulário (o desafio da equipe vale; só "A definir" escolhe)
+  function lerDados() {
+    return { desafio: equipe.desafioTravado ? equipe.desafio : $('desafio').value, titulo: $('titulo').value.trim(), video: $('video').value.trim(), obs: $('obs').value.trim() };
+  }
+  function chaveDados(d) { return JSON.stringify([d.desafio, d.titulo, d.video, d.obs]); }
+  function assinatura(f) { return f.name + '|' + f.size + '|' + (f.lastModified || 0); }
   function conferir() {
     limparErros($('form-entrega')); $('erro').hidden = true;
     var primeiro = null;
     function falha(campo, msg) { var c = erroCampo(campo, msg); if (!primeiro) primeiro = c; }
-    var v = { desafio: equipe.desafioTravado ? equipe.desafio : $('desafio').value, titulo: $('titulo').value.trim(), video: $('video').value.trim(), obs: $('obs').value.trim() };
+    var v = lerDados();
     if (!v.desafio) falha('desafio', 'Escolha o desafio da equipe.');
     if (v.titulo.length < 3) falha('titulo', 'Dê um nome para a solução da equipe.');
     var yt = youtube(v.video);
     if (yt.erro) falha('video', yt.erro);
-    if (!$('confirmaVideo').checked) falha('confirmaVideo', 'Marque a confirmação sobre o vídeo.');
     var total = 0;
     ORDEM.forEach(function (k) {
       if (!escolhidos[k].length) falha(k, 'Falta anexar: ' + ITENS[k].rotulo + '.');
@@ -1044,131 +1362,663 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
     });
     if (!primeiro && total > MAX_TOTAL_MB * 1048576) { erroEm('erro', 'A soma dos arquivos passa de ' + MAX_TOTAL_MB + ' MB. Reduza os arquivos maiores.'); return null; }
     if (primeiro) { primeiro.scrollIntoView({ block: 'center' }); var foco = primeiro.querySelector('input,select'); if (foco) foco.focus({ preventScroll: true }); return null; }
-    v.confirmaVideo = true; v.site = $('site2').value;
     return v;
   }
-  function andamento(feitos, total, texto) { $('and-barra').style.width = Math.round(100 * feitos / total) + '%'; $('and-texto').textContent = texto; }
-
-  function enviar(dados) {
-    var fila = [];
-    ORDEM.forEach(function (k) { escolhidos[k].forEach(function (f, i) { fila.push({ item: k, indice: i, arquivo: f }); }); });
-    var total = fila.length + 2, feitos = 0;
-    // o mesmo clique leva sempre o mesmo envioId: se a resposta se perder, a repetição não cria outro protocolo
-    if (!sessao && !envioId) envioId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
-    var inicio = sessao ? Promise.resolve(sessao) : (andamento(0, total, 'Conferindo os dados e o link do vídeo…'),
-      chamar(Object.assign({ acao: 'iniciar', token: token, envioId: envioId }, dados)).then(function (s) { sessao = { protocolo: s.protocolo, token: s.token, prontos: {} }; return sessao; }));
-    return inicio.then(function (s) {
-      feitos = 1;
-      return fila.reduce(function (antes, x, n) {
-        return antes.then(function () {
-          var chave = x.item + '#' + x.indice;
-          if (s.prontos[chave]) { feitos++; return; }
-          andamento(feitos, total, 'Enviando arquivo ' + (n + 1) + ' de ' + fila.length + ': ' + x.arquivo.name + ' (' + tamanho(x.arquivo.size) + ')…');
-          return ler(x.arquivo, x.item).then(function (b64) {
-            return chamar({ acao: 'arquivo', protocolo: s.protocolo, token: s.token, item: x.item, indice: x.indice, nome: x.arquivo.name, dados: b64 });
-          }).then(function () { s.prontos[chave] = true; feitos++; });
-        });
-      }, Promise.resolve()).then(function () {
-        andamento(feitos, total, 'Concluindo a entrega…');
-        return chamar({ acao: 'finalizar', protocolo: s.protocolo, token: s.token }).catch(function (e) { e.etapa = 'finalizar'; throw e; });
-      });
-    });
+  function andamento(feitos, total, texto) { $('and-barra').style.width = Math.round(100 * feitos / Math.max(1, total)) + '%'; $('and-texto').textContent = texto; }
+  function ocupar() {
+    var btn = $('enviar');
+    enviando = true; btn.disabled = true; btn.textContent = 'Enviando…'; travar(true);
+    if ($('andamento').hidden) { $('andamento').hidden = false; $('andamento').scrollIntoView({ block: 'center' }); }
+  }
+  function desocupar() {
+    enviando = false; $('enviar').disabled = false; travar(false); $('andamento').hidden = true;
+    if (equipe) rotuloBotao();
+  }
+  // "Continuar o envio" só quando o próximo toque continua a tentativa aberta (mesmos dados e nenhum arquivo já mandado trocado
+  // ou tirado). Se já há arquivo desta tentativa no servidor e o toque vai abrir OUTRA, o botão e a nota dizem isso antes do toque.
+  function rotuloBotao() {
+    var s = sessao, dados = lerDados(), nota = $('nota-reenvio');
+    var mesma = !!s && continuaTentativa(dados);
+    var denovo = !!s && !mesma && Object.keys(s.arquivos).length > 0;
+    $('enviar').textContent = denovo ? 'Enviar tudo de novo' : (mesma && !s.completa ? 'Continuar o envio' : 'Enviar os arquivos e revisar');
+    nota.hidden = !denovo;
+    if (denovo) {
+      nota.textContent = (s.chave !== chaveDados(dados) ? 'Como os dados da entrega mudaram' : 'Como um arquivo foi trocado ou removido') +
+        ', o envio recomeça: todos os arquivos serão enviados de novo, e só vale o que chegar dentro do prazo.' +
+        (!trocaNaVaga() && (s.completa || bastaOQueChegou(s)) ? ' A tentativa já enviada fica guardada até a nova ter os arquivos dela.' : '');
+    }
   }
 
-  function mostrarComprovante(c) {
-    $('c-proto').textContent = c.protocolo;
-    $('c-quando').textContent = c.recebidoEm + ' (horário de Brasília)';
-    $('c-equipe').textContent = c.equipe || equipe.nome || equipe.id;
-    $('c-titulo').textContent = c.titulo || '';
-    $('c-desafio').textContent = c.desafio || '';
-    var v = $('c-video'); v.textContent = '';
-    if (c.tituloVideo) { v.appendChild(document.createTextNode(c.tituloVideo)); v.appendChild(document.createElement('br')); }
-    var a = el('a', '', c.video); a.href = c.video; a.target = '_blank'; a.rel = 'noopener'; v.appendChild(a);
-    var al = $('c-alerta'); al.hidden = !c.avisoVideo; al.textContent = c.avisoVideo ? 'Atenção: ' + c.avisoVideo : '';
-    var dl = $('c-arquivos'); dl.textContent = '';
-    c.arquivos.forEach(function (g) { dl.appendChild(el('dt', '', g.item)); dl.appendChild(el('dd', '', g.nomes.join(' · '))); });
-    $('form-entrega').hidden = true; $('status-entrega').hidden = true; $('pronto').hidden = false;
-    $('comprovante').focus(); $('comprovante').scrollIntoView({ block: 'start' });
+  // A tentativa aberta serve para o que está no formulário agora? Dados iguais e nenhum arquivo já mandado foi trocado ou tirado.
+  // Uma vaga cujo envio já começou só serve para aquele arquivo: a resposta pode ter se perdido com ele registrado no servidor,
+  // e sem a troca na mesma vaga o servidor responderia "repetido" guardando o arquivo antigo.
+  function vagasMudadas(s) {
+    return Object.keys(s.arquivos).filter(function (ch) {
+      var p = ch.split('#'), f = escolhidos[p[0]] && escolhidos[p[0]][+p[1]];
+      return !(f && assinatura(f) === s.arquivos[ch].sig);
+    });
+  }
+  // só a conta, sem alterar nada (é o que o rótulo do botão mostra)
+  function continuaTentativa(dados) {
+    var s = sessao;
+    return !!s && s.chave === chaveDados(dados) && (trocaNaVaga() || !vagasMudadas(s).length);
+  }
+  function mesmaTentativa(dados) {
+    var s = sessao;
+    if (!continuaTentativa(dados)) return false;
+    var mudou = vagasMudadas(s);
+    if (!mudou.length) return true;
+    // Etapa 10: a vaga volta a "não enviada" e o envio novo substitui; a que saiu é descartada pelo "quantos" do finalizar
+    mudou.forEach(function (ch) { delete s.arquivos[ch]; });
+    s.completa = false;
+    return true;
+  }
+  // Tentativa em que nem todos os arquivos escolhidos chegaram, mas chegou pelo menos um de cada item (PM Canvas, resumo e protótipo):
+  // dá para concluir só com o que chegou (o servidor conclui com o que tem registrado). Ela fica de reserva quando a página abre
+  // outra tentativa, e é a saída quando o prazo fecha.
+  function bastaOQueChegou(s) {
+    return !!s && ORDEM.every(function (k) { var a = s.arquivos[k + '#0']; return !!(a && a.pronto); });
+  }
+  // Fecha a lista da tentativa com as vagas que chegaram. A vaga cujo envio começou e ficou sem resposta continua marcada
+  // (só serve para aquele arquivo) e o nome vai em "duvida": se o arquivo chegou ao servidor, ele consta na entrega.
+  function fecharComOQueChegou(s) {
+    var lista = [], quantos = {}, duvida = [];
+    ORDEM.forEach(function (k) {
+      quantos[k] = 0;
+      Object.keys(s.arquivos).map(function (ch) { return s.arquivos[ch]; }).filter(function (a) { return a.item === k; })
+        .sort(function (a, b) { return a.indice - b.indice; }).forEach(function (a) {
+          if (!a.pronto) { duvida.push(a.nome); return; }
+          quantos[k]++;
+          lista.push({ item: k, rotulo: ITENS[k].rotulo + (ITENS[k].max > 1 ? ' ' + (a.indice + 1) : ''), nome: a.nome, tamanho: a.tamanho });
+        });
+    });
+    s.lista = lista; s.quantos = quantos; s.duvida = duvida; s.soOQueChegou = true; s.completa = true;
+    return s;
+  }
+  function pendentes(s) {
+    var fila = [];
+    ORDEM.forEach(function (k) {
+      escolhidos[k].forEach(function (f, i) { var a = s.arquivos[k + '#' + i]; if (!(a && a.pronto)) fila.push({ item: k, indice: i, arquivo: f }); });
+    });
+    return fila;
+  }
+  function videoConferido(v) {
+    v = v || {};
+    if (v.conferido !== undefined) return v.conferido === true;
+    if (v.situacao !== undefined) return v.situacao === 'ok';
+    return !v.aviso;
+  }
+  function avisoVideo(v) { v = v || {}; return String(v.aviso || (videoConferido(v) ? '' : AVISO_NAO_CONFERIDO)); }
+  function novoId() { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 12); }
+
+  // 1) iniciar: confere os dados e o vídeo e abre a tentativa (nada é "queimado": ela não conta nem impede outra)
+  function abrirTentativa(dados) {
+    var ch = chaveDados(dados), eq = equipe.id;
+    // o mesmo clique leva sempre o mesmo envioId: se a resposta se perder, a repetição não cria outro protocolo
+    if (!pedido || pedido.chave !== ch) pedido = { id: novoId(), chave: ch };
+    var corpo = { acao: 'iniciar', token: token, envioId: pedido.id, desafio: dados.desafio, titulo: dados.titulo, video: dados.video, obs: dados.obs, site: $('site2').value };
+    // Etapa 10: o servidor encerra a tentativa que esta página está abandonando (e devolve o espaço dela)
+    if (sessao && trocaNaVaga()) corpo.anterior = { protocolo: sessao.protocolo, token: sessao.token };
+    ocupar(); andamento(0, 1, 'Conferindo os dados e o link do vídeo…');
+    chamar(corpo).then(function (r) {
+      if (!token || !equipe || equipe.id !== eq) return;
+      var nova = { protocolo: r.protocolo, token: r.token, equipe: eq, chave: ch,
+        dados: { desafio: dados.desafio, titulo: dados.titulo, video: dados.video, obs: dados.obs },
+        video: r.video || {}, aviso27: String(r.aviso27 || ''), avisoVisto: false, arquivos: {}, completa: false, u: Date.now() };
+      // sem a troca na mesma vaga, a tentativa anterior que já tinha todos os arquivos fica de reserva até a nova ter os dela;
+      // a que não tinha todos, mas tinha pelo menos um de cada item, também (se não houver uma completa guardada)
+      var velha = sessao;
+      if (trocaNaVaga()) reserva = null;
+      else if (velha && velha.completa) reserva = velha;
+      else if (!reserva && bastaOQueChegou(velha)) reserva = fecharComOQueChegou(velha);
+      sessao = nova; pedido = null;
+      guardarTentativa();
+      desenharPassos(); desenharEntrega();
+      seguir(nova);
+    }, function (e) { falhou(e, 'iniciar', null, ''); });
+  }
+  // 2) o aviso do vídeo (ou do item 2.7), se houver, aparece ANTES de subir os arquivos; depois, os arquivos; no fim, a janela
+  function seguir(s) {
+    var av = avisoVideo(s.video);
+    // o mesmo aviso, do mesmo vídeo e desafio, já lido e aceito nesta visita: não para de novo (ele continua na janela de confirmação)
+    if (!s.avisoVisto && (av || s.aviso27) && chaveAviso(s) !== avisoAceito) return mostrarAvisoAntes(s, av);
+    var fila = pendentes(s);
+    if (!fila.length) return arquivosChegaram(s);
+    subir(s, fila);
+  }
+  function chaveAviso(s) { return JSON.stringify([s.dados.video, s.dados.desafio, avisoVideo(s.video), s.aviso27]); }
+  function mostrarAvisoAntes(s, av) {
+    desocupar();
+    $('aviso-antes-texto').textContent = av; $('aviso-antes-texto').hidden = !av;
+    $('aviso-antes-27').textContent = s.aviso27; $('aviso-antes-27').hidden = !s.aviso27;
+    var min = Math.ceil((prazoMs - (Date.now() + desvio)) / 60000);
+    $('aviso-antes-nota').textContent = 'Nenhum arquivo foi enviado ainda: dá para corrigir agora, sem reenviar nada.' +
+      (min > 0 && min <= 60 ? ' Faltam ' + min + (min === 1 ? ' minuto' : ' minutos') + ' para o prazo, e ele vale para a chegada dos arquivos.' : '');
+    var a = $('aviso-antes'); a.hidden = false;
+    try { a.focus({ preventScroll: true }); } catch (x) {}
+    a.scrollIntoView({ block: 'center' });
+  }
+  $('aviso-antes-seguir').addEventListener('click', function () {
+    if (enviando || concluindo || !sessao || !equipe) return;
+    // o formulário pode ter mudado enquanto o aviso estava na tela
+    var dados = conferir();
+    if (!dados) return;
+    $('aviso-antes').hidden = true;
+    if (!mesmaTentativa(dados)) return abrirTentativa(dados);
+    sessao.avisoVisto = true; avisoAceito = chaveAviso(sessao);
+    seguir(sessao);
+  });
+  $('aviso-antes-corrigir').addEventListener('click', function () {
+    var so27 = $('aviso-antes-texto').hidden && !equipe.desafioTravado;
+    $('aviso-antes').hidden = true;
+    var campo = $(so27 ? 'desafio' : 'video');
+    campo.scrollIntoView({ block: 'center' }); campo.focus({ preventScroll: true });
+  });
+  function cancelado() { var c = new Error('cancelado'); c.cancelado = true; return c; }
+  function subir(s, fila) {
+    var todos = 0, atual = '';
+    ORDEM.forEach(function (k) { todos += escolhidos[k].length; });
+    var feitos = todos - fila.length;
+    s.completa = false; s.comecou = true; delete s.soOQueChegou; delete s.duvida;
+    guardarTentativa();
+    ocupar();
+    fila.reduce(function (antes, x) {
+      return antes.then(function () {
+        if (sessao !== s || !token) throw cancelado();
+        var texto = 'Enviando arquivo ' + (feitos + 1) + ' de ' + todos + ': ' + x.arquivo.name + ' (' + tamanho(x.arquivo.size) + ')…';
+        andamento(feitos, todos, texto);
+        return ler(x.arquivo, x.item).then(function (b64) {
+          if (sessao !== s || !token) throw cancelado();
+          atual = x.item + '#' + x.indice;
+          s.arquivos[atual] = { item: x.item, indice: x.indice, nome: x.arquivo.name, tamanho: x.arquivo.size, sig: assinatura(x.arquivo), pronto: false };
+          return chamar({ acao: 'arquivo', protocolo: s.protocolo, token: s.token, equipe: s.equipe, item: x.item, indice: x.indice, nome: x.arquivo.name, dados: b64 }, 1,
+            // só diz "ocupado" quando foi o servidor que disse; queda de rede ou envio que não terminou: "tentando de novo"
+            function (n, max, e) { andamento(feitos, todos, texto + (e && e.temporario ? ' O sistema está ocupado: tentativa ' : ' Tentando de novo: tentativa ') + n + ' de ' + max + '.'); });
+        }).then(function () { s.arquivos[atual].pronto = true; s.u = Date.now(); atual = ''; feitos++; });
+      });
+    }, Promise.resolve()).then(function () {
+      if (sessao !== s || !token) throw cancelado();
+      andamento(todos, todos, 'Todos os arquivos chegaram.');
+      desocupar();
+      arquivosChegaram(s);
+    }).catch(function (e) { falhou(e, 'arquivo', s, atual); });
+  }
+  // 3) todos os arquivos chegaram: retrato do que está no servidor nesta tentativa (é ele que a janela mostra e que o finalizar conclui)
+  function arquivosChegaram(s) {
+    var lista = [], quantos = {};
+    ORDEM.forEach(function (k) {
+      quantos[k] = escolhidos[k].length;
+      escolhidos[k].forEach(function (f, i) {
+        var a = s.arquivos[k + '#' + i];
+        lista.push({ item: k, rotulo: ITENS[k].rotulo + (ITENS[k].max > 1 ? ' ' + (i + 1) : ''), nome: a.nome, tamanho: a.tamanho });
+      });
+    });
+    s.lista = lista; s.quantos = quantos; s.completa = true; s.u = Date.now();
+    delete s.restaurada; delete s.soOQueChegou; delete s.duvida;
+    reserva = null;
+    guardarTentativa();
+    $('erro').hidden = true;
+    desenharPassos(); desenharEntrega();
+    abrirJanela();
+  }
+  // falha no iniciar ou num arquivo
+  function falhou(e, etapa, s, ch) {
+    desocupar();
+    if (!e || e.cancelado || !token || !equipe) return;
+    if (semSessao(e)) return;
+    var btn = $('enviar');
+    if (e.leitura) {
+      var cx = erroCampo(e.item, e.message);
+      if (cx) cx.scrollIntoView({ block: 'center' }); else erroEm('erro', e.message);
+      return;
+    }
+    if (e.servidor) {
+      // recusa definitiva: o servidor não registrou este arquivo, e a vaga volta a aceitar outro
+      if (s && ch && s.arquivos[ch] && !s.arquivos[ch].pronto) delete s.arquivos[ch];
+      if (etapa === 'iniciar') pedido = null; // dado recusado: o próximo clique é outro pedido
+      // o estado mudou (entrega já recebida, Edital, portão dos termos): recarrega a equipe e redesenha
+      if (e.entregue) return recarregarEquipe(function () { avisoEntrega(e.message); focarEntrega(); });
+      if (e.edital) return recarregarEquipe(function () { erroEm('erro-edital', e.message); });
+      if (e.recarregar) return recarregarEquipe(function () { erroEm('erro', e.message); });
+      if (e.reiniciar && s) return tentativaEncerrada(s, e);
+      // o prazo fechou no meio do envio: o que chegou antes continua valendo
+      if (s && etapa === 'arquivo' && !e.campo && /^O prazo terminou/.test(e.message)) return prazoNoMeio(s, e);
+      // o prazo fechou e o toque pedia OUTRA tentativa: aponta a que ainda pode ser confirmada
+      if (etapa === 'iniciar' && !e.campo && /^O prazo terminou/.test(e.message)) return prazoNoIniciar(e);
+      rotuloBotao();
+      var c = e.campo && erroCampo(e.campo, e.message);
+      if (c) c.scrollIntoView({ block: 'center' });
+      else erroEm('erro', e.message + (s && etapa === 'arquivo' ? ' O que já foi enviado não se perde.' : ''));
+      // o comitê pode ter trocado o desafio da equipe com a página aberta: atualiza
+      if (e.campo === 'desafio') chamar({ acao: 'equipe', token: token }).then(function (r) { if (token && equipe) { equipe = r.equipe; prepararForm(); } }).catch(function () {});
+      return;
+    }
+    if (etapa === 'iniciar') {
+      // iniciar sem resposta: não repete sozinho; o mesmo envioId volta no toque (não abre outra tentativa)
+      btn.textContent = 'Tentar de novo';
+      erroEm('erro', (e.aviso || 'Não tivemos resposta do sistema.') + ' Toque em "Tentar de novo" (é seguro: não abre outra tentativa).');
+      return;
+    }
+    // o envio do arquivo não terminou dentro do tempo-limite (que já cresce com o tamanho): a conexão não dá conta dele
+    var parado = s && ch && s.arquivos[ch];
+    if (e.tempo && parado) {
+      erroEm('erro', 'O arquivo “' + parado.nome + '” (' + tamanho(parado.tamanho) + ') não terminou de subir nesta conexão. Use outra rede e toque em “' + btn.textContent +
+        '”: o que já chegou continua guardado. Se não der, troque por um arquivo menor.');
+      return;
+    }
+    // envio em andamento: continua de onde parou (o que já chegou vale, mesmo perto do prazo)
+    erroEm('erro', e.aviso ? e.aviso + ' O que já foi enviado não se perde: aguarde alguns minutos e toque em “' + btn.textContent + '”.'
+      : 'A conexão falhou no meio do envio. Confira a internet e toque em “' + btn.textContent + '”: o que já foi enviado não se perde.');
+  }
+  // O prazo fechou com arquivos ainda por subir (o servidor recusa só o que chega depois; o concluir não confere o prazo).
+  // Diz quais ficaram de fora e, se o que chegou basta (um arquivo de cada item), como confirmar a entrega com eles.
+  function prazoNoMeio(s, e) {
+    var fora = pendentes(s).map(function (x) { return '“' + x.arquivo.name + '”'; });
+    var basta = ORDEM.every(function (k) {
+      var a = s.arquivos[k + '#0'], f = escolhidos[k][0];
+      return !!(a && a.pronto && f && assinatura(f) === a.sig);
+    });
+    rotuloBotao();
+    erroEm('erro', e.message + ' Não chegou a tempo: ' + fora.join(', ') + '. ' + (basta
+      ? 'Os outros arquivos chegaram antes do prazo e continuam guardados: toque em “Remover” ' + (fora.length === 1 ? 'nesse arquivo' : 'nesses arquivos') +
+        ' e depois em “' + $('enviar').textContent + '” para confirmar a entrega com os que chegaram.'
+      // a tentativa anterior, que já tinha os arquivos dela, continua valendo: é com ela que a entrega ainda pode ser confirmada
+      : reserva ? 'A tentativa anterior, com ' + (reserva.soOQueChegou ? 'os arquivos que já tinham chegado' : 'todos os arquivos') +
+        ', continua guardada: toque em “Voltar à tentativa anterior e confirmar”.'
+      : 'Sem ' + (fora.length === 1 ? 'esse arquivo' : 'esses arquivos') + ', a entrega não pode ser concluída. Procure o comitê do Rali.'));
+    if (!basta && reserva) focarBotao('usar-reserva');
+  }
+  // O prazo fechou e o toque pedia OUTRA tentativa (dados ou arquivo mudados): o servidor não abre mais nenhuma.
+  // O que chegou a tempo continua valendo; a página aponta a tentativa que ainda pode ser confirmada.
+  function prazoNoIniciar(e) {
+    var s = sessao;
+    rotuloBotao();
+    if (s && s.completa) {
+      erroEm('erro', e.message + ' Os arquivos da tentativa já enviada continuam guardados: toque em “Revisar e confirmar a entrega única”.');
+      return focarBotao('revisar');
+    }
+    if (s && bastaOQueChegou(s)) {
+      // chegou pelo menos um arquivo de cada item: a entrega pode ser confirmada com o que chegou
+      fecharComOQueChegou(s);
+      guardarTentativa();
+      desenharPassos(); desenharEntrega();
+      erroEm('erro', e.message + ' Não dá mais para enviar nem trocar arquivos, mas os que chegaram a tempo continuam guardados: confira na janela de confirmação e confirme a entrega com eles.');
+      return abrirJanela();
+    }
+    if (reserva) {
+      erroEm('erro', e.message + ' A tentativa anterior, com ' + (reserva.soOQueChegou ? 'os arquivos que já tinham chegado' : 'todos os arquivos') +
+        ', continua guardada: toque em “Voltar à tentativa anterior e confirmar”.');
+      return focarBotao('usar-reserva');
+    }
+    erroEm('erro', e.message);
+  }
+  // leva o foco ao botão do quadro da tentativa (o quadro fica logo acima da mensagem de erro)
+  function focarBotao(id) {
+    var b = $(id);
+    if (!b) return;
+    try { b.focus({ preventScroll: true }); } catch (x) {}
+    (b.parentNode || b).scrollIntoView({ block: 'start' });
+  }
+  // "reiniciar" num arquivo ou no concluir: antes de dizer que acabou, pergunta à equipe (a entrega pode ter sido concluída)
+  function tentativaEncerrada(s, e) {
+    return chamar({ acao: 'equipe', token: token }).then(function (r) {
+      if (!token) return;
+      var ent = r.equipe && r.equipe.entrega;
+      if (!(ent && ent.protocolo === s.protocolo) && sessao === s) { sessao = null; guardarTentativa(); }
+      redesenhar(r);
+      if (estadoEntrega() === 'entregue') return focarEntrega();
+      // sem a Etapa 10 o servidor não remonta a tentativa: depois do prazo, só a Comissão resolve
+      erroEm('erro', TEXTO_EXPIROU + (trocaNaVaga() ? '' : ' Se o prazo já passou, procure o comitê do Rali.'));
+    }).catch(function (e2) {
+      if (semSessao(e2) || !token) return;
+      erroEm('erro', e.message + ' Não conseguimos conferir agora a situação da entrega: confira a internet e tente de novo.');
+    });
   }
 
   $('form-entrega').addEventListener('submit', function (ev) {
     ev.preventDefault();
-    if (enviando) return;
+    if (enviando || concluindo || !equipe) return;
+    conferirIncerta(enviarFormulario, true);
+  });
+  function enviarFormulario() {
+    if (enviando || concluindo || !equipe) return;
     var dados = conferir();
     if (!dados) return;
-    var btn = $('enviar');
-    enviando = true; btn.disabled = true; btn.textContent = 'Enviando…'; travar(true);
-    $('andamento').hidden = false; $('andamento').scrollIntoView({ block: 'center' });
-    enviar(dados).then(function (c) {
-      enviando = false; sessao = null; envioId = null; travar(false);
-      btn.disabled = false; btn.textContent = 'Enviar a entrega'; $('andamento').hidden = true;
-      ORDEM.forEach(function (k) { escolhidos[k] = []; desenhar(k); });
-      $('confirmaVideo').checked = false;
-      mostrarComprovante(c);
-      chamar({ acao: 'equipe', token: token }).then(function (r) { equipe = r.equipe; desenharTermos(); }).catch(function () {});
+    $('aviso-antes').hidden = true; avisoEntrega('');
+    if (mesmaTentativa(dados)) return seguir(sessao);
+    abrirTentativa(dados);
+  }
+  // A última confirmação ficou sem resposta e nem a consulta respondeu (naoConcluiu): a entrega PODE já estar concluída.
+  // Antes de reabrir a janela ou de enviar qualquer coisa, a página pergunta "equipe"; se a entrega está lá, mostra o comprovante.
+  var TEXTO_INCERTA = 'Não sabemos ainda se a entrega foi concluída: a última confirmação ficou sem resposta.';
+  var FRASE_JANELA = 'Os arquivos chegaram a tempo e estão guardados. Nada foi entregue ainda: confira e confirme.';
+  var conferindo = false;
+  // doEnvio: o toque foi no envio do formulário (a pessoa pode ter mudado algo depois da confirmação); sem ele, foi no "Revisar"
+  function conferirIncerta(depois, doEnvio) {
+    var s = sessao;
+    if (!s || !s.incerta) return depois();
+    if (conferindo) return;
+    conferindo = true;
+    chamar({ acao: 'equipe', token: token }).then(function (r) {
+      conferindo = false;
+      if (!token || !equipe) return;
+      delete s.incerta;
+      if (sessao === s) guardarTentativa();
+      redesenhar(r); // com a entrega na planilha, o cartão vira o comprovante
+      if (estadoEntrega() === 'entregue') {
+        // a pessoa precisa saber que a entrega já estava concluída antes deste toque (e que o que mudou depois não entrou)
+        var c = comprovanteAtual();
+        $('erro').hidden = true;
+        avisoEntrega(c && c.protocolo === s.protocolo
+          ? 'A confirmação anterior tinha chegado: a entrega já estava concluída (comprovante abaixo).' +
+            (doEnvio ? ' O que foi mudado depois não entrou: a entrega é única (Edital, item 5.3).' : '')
+          // a entrega que vale é de OUTRA tentativa (outra pessoa da equipe concluiu antes): a desta página não entrou
+          : 'A entrega da equipe já estava concluída por outra tentativa (comprovante abaixo). Esta tentativa não entrou: a entrega é única (Edital, item 5.3).');
+        return focarEntrega();
+      }
+      if (sessao === s) depois();
     }).catch(function (e) {
-      enviando = false; btn.disabled = false; $('andamento').hidden = true; travar(false);
-      if (semSessao(e)) return;
-      // o estado mudou (entrega já recebida, Edital, portão dos termos): recarrega a equipe e redesenha
-      if (e.servidor && (e.entregue || e.edital || e.recarregar)) {
-        sessao = null; envioId = null; btn.textContent = 'Enviar a entrega';
-        return recarregarEquipe(function () { erroEm(e.edital ? 'erro-edital' : 'erro', e.message); });
-      }
-      // o concluir pode ter dado certo sem a resposta chegar: pergunta à equipe antes de qualquer repetição
-      if (!e.servidor && !e.leitura && sessao && e.etapa === 'finalizar') {
-        var proto = sessao.protocolo;
-        btn.textContent = 'Continuar o envio';
-        return chamar({ acao: 'equipe', token: token }).then(function (r) {
-          equipe = r.equipe;
-          if (equipe.entrega && equipe.entrega.protocolo === proto) {
-            sessao = null; envioId = null; btn.textContent = 'Enviar a entrega';
-            redesenhar(r);
-            return;
-          }
-          erroEm('erro', 'Não tivemos resposta do sistema e a entrega ainda não aparece como concluída. Os arquivos continuam guardados: toque em “' + btn.textContent + '” de novo.');
-        }).catch(function (e2) { if (!semSessao(e2)) erroEm('erro', 'Não tivemos resposta do sistema. Confira a internet e toque em “' + btn.textContent + '”: o que já foi enviado não se perde.'); });
-      }
-      if (e.leitura) {
-        var cx = erroCampo(e.item, e.message);
-        btn.textContent = sessao ? 'Continuar o envio' : 'Enviar a entrega';
-        if (cx) cx.scrollIntoView({ block: 'center' }); else erroEm('erro', e.message);
-      } else if (e.servidor) {
-        // envio em andamento: continua de onde parou (o que já chegou vale, mesmo perto do prazo);
-        // só recomeça do zero se o servidor disser que esta entrega não existe mais
-        if (e.reiniciar || !sessao) { sessao = null; envioId = null; btn.textContent = 'Enviar a entrega'; }
-        else btn.textContent = 'Continuar o envio';
-        if (!sessao && e.campo) envioId = null; // dado recusado: o próximo clique é outro pedido
-        var c = e.campo && erroCampo(e.campo, e.message);
-        if (c) c.scrollIntoView({ block: 'center' }); else erroEm('erro', e.message + (sessao ? ' O que já foi enviado não se perde.' : ''));
-        // o comitê pode ter trocado o desafio da equipe com a página aberta: atualiza
-        if (e.campo === 'desafio') chamar({ acao: 'equipe', token: token }).then(function (r) { equipe = r.equipe; prepararForm(); }).catch(function () {});
-      } else if (e.tempo && !sessao) {
-        // iniciar sem resposta: não repete sozinho; o mesmo envioId volta no toque (não abre outra tentativa)
-        btn.textContent = 'Tentar de novo';
-        erroEm('erro', 'Não tivemos resposta do sistema. Toque em "Tentar de novo" (é seguro: não abre outra tentativa).');
-      } else {
-        btn.textContent = sessao ? 'Continuar o envio' : 'Enviar a entrega';
-        erroEm('erro', e.aviso ? e.aviso + ' O que já foi enviado não se perde: aguarde alguns minutos e toque em “' + btn.textContent + '”.'
-          : 'A conexão falhou no meio do envio. Confira a internet e toque em “' + btn.textContent + '”: o que já foi enviado não se perde.');
-      }
+      conferindo = false;
+      if (semSessao(e) || !token) return;
+      erroEm('erro', 'Não conseguimos conferir agora se a entrega foi concluída. Confira a internet e toque de novo.');
     });
+  }
+  function fraseJanela(s) {
+    $('j-frase').textContent = s.incerta ? TEXTO_INCERTA + ' Confira e confirme de novo: é seguro repetir, a entrega não é feita duas vezes.' : FRASE_JANELA;
+    var p = $('j-parcial'), d = s.duvida || [], t = '';
+    if (s.soOQueChegou) {
+      t = 'Atenção: esta tentativa não tem todos os arquivos escolhidos, só os que chegaram (lista abaixo). A entrega única será concluída com eles.' +
+        (d.length ? ' O envio de ' + d.map(function (n) { return '“' + n + '”'; }).join(', ') + ' começou e ficou sem resposta: se ' +
+          (d.length === 1 ? 'esse arquivo chegou ao sistema, ele também vai' : 'esses arquivos chegaram ao sistema, eles também vão') + ' constar na entrega.' : '');
+    }
+    p.textContent = t; p.hidden = !t;
+  }
+
+  /* ---------- janela de confirmação (as 3 caixas e o código da equipe) ---------- */
+  // mesma regra do servidor (idDoUsuario_ com o código da própria equipe): EQ-07, eq07, 7, "Equipe 7"… ou o código exato
+  function codigoConfere(v) {
+    var s = String(v || '').trim().toUpperCase(), id = String(sessao ? sessao.equipe : '').toUpperCase();
+    if (!s || !id) return false;
+    if (s === id) return true;
+    var m = s.match(/^(?:EQUIPE|EQ)?[\s.\-:#]*0*(\d{1,6})$/);
+    return !!m && 'EQ-' + (m[1].length < 2 ? '0' + m[1] : m[1]) === id;
+  }
+  function fundoInerte(sim) {
+    [document.querySelector('header.top'), document.querySelector('main'), document.querySelector('footer')].forEach(function (x) {
+      if (!x) return;
+      if (sim) x.setAttribute('aria-hidden', 'true'); else x.removeAttribute('aria-hidden');
+      x.inert = sim;
+    });
+  }
+  // manter = volta à janela depois da confirmação do Edital (as caixas e o código ficam como estavam)
+  function abrirJanela(manter) {
+    var s = sessao;
+    if (!s || !s.completa || !equipe || concluindo) return;
+    var v = s.video || {}, conferido = videoConferido(v), av = avisoVideo(v);
+    $('j-equipe').textContent = s.equipe + (equipe.nome ? ' · ' + equipe.nome : '');
+    $('j-desafio').textContent = s.dados.desafio;
+    $('j-solucao').textContent = s.dados.titulo;
+    var dv = $('j-video'); dv.textContent = '';
+    dv.appendChild(linkVideo(s.dados.video));
+    if (conferido || v.titulo) {
+      dv.appendChild(document.createElement('br'));
+      dv.appendChild(document.createTextNode(conferido ? 'Encontrado no YouTube' + (v.titulo ? ': "' + v.titulo + '"' : '') + ' (horizontal)' : 'Título no YouTube: "' + v.titulo + '"'));
+    }
+    // vídeo não conferido (ou com aviso): aviso forte e uma caixa a mais, obrigatória
+    $('j-aviso-video').hidden = !av;
+    $('j-aviso-video-texto').textContent = av;
+    $('j-anonimo').hidden = conferido;
+    $('j-aviso27').hidden = !s.aviso27; $('j-aviso27').textContent = s.aviso27 || '';
+    var ul = $('j-arquivos'); ul.textContent = '';
+    s.lista.forEach(function (a) {
+      var li = el('li', '', a.rotulo + ': ' + a.nome + ' ');
+      li.appendChild(el('span', 'tam', '(' + tamanho(a.tamanho) + ')'));
+      ul.appendChild(li);
+    });
+    $('j-codigo-eq').textContent = s.equipe;
+    fraseJanela(s);
+    if (!manter || janelaDe !== s.protocolo) {
+      CAIXAS.concat('confirmaAnonimo').forEach(function (id) { $(id).checked = false; });
+      $('j-codigo').value = '';
+    }
+    janelaDe = s.protocolo;
+    limparErros($('janela')); $('j-erro').hidden = true;
+    if (!janelaAberta) focoAntes = document.activeElement;
+    janelaAberta = true;
+    $('janela').hidden = false; $('janela').scrollTop = 0;
+    document.documentElement.classList.add('com-janela');
+    fundoInerte(true);
+    liberarJanela(); prazoNaJanela();
+    $('j-titulo').focus();
+  }
+  function fecharJanela(semFoco) {
+    if (!janelaAberta) return;
+    janelaAberta = false;
+    $('janela').hidden = true;
+    document.documentElement.classList.remove('com-janela');
+    fundoInerte(false);
+    var f = focoAntes; focoAntes = null;
+    if (!semFoco && f && f.focus && document.contains(f)) { try { f.focus(); } catch (x) {} }
+  }
+  // "Voltar e corrigir": nada foi entregue; a tentativa continua aberta, com os arquivos guardados
+  function voltarECorrigir() {
+    if (concluindo) return;
+    fecharJanela(true);
+    desenharEntrega();
+    var r = $('revisar');
+    if (r) { try { r.focus({ preventScroll: true }); } catch (x) {} }
+    $('cartao-entrega').scrollIntoView({ block: 'start' });
+  }
+  function faltaNaJanela() {
+    var caixas = $('j-anonimo').hidden ? CAIXAS : CAIXAS.concat('confirmaAnonimo');
+    var n = caixas.filter(function (id) { return !$(id).checked; }).length, f = [];
+    if (n) f.push(n === 1 ? 'marcar 1 caixa' : 'marcar ' + n + ' caixas');
+    if (!codigoConfere($('j-codigo').value)) f.push('digitar o código da equipe');
+    return f;
+  }
+  // o botão só habilita com as caixas marcadas e o código certo; a frase diz o que falta
+  function atualizarJanela() {
+    if (concluindo || !sessao) return;
+    var f = faltaNaJanela();
+    $('j-confirmar').disabled = !!f.length;
+    $('j-falta').textContent = f.length ? 'Para liberar o botão, falta ' + f.join(' e ') + '.' : 'Tudo certo. Ao confirmar, a entrega é concluída e não pode mais ser alterada.';
+  }
+  function travarJanela() {
+    [].forEach.call($('janela').querySelectorAll('input,button'), function (x) { x.disabled = true; });
+    $('j-confirmar').textContent = 'Confirmando…';
+    $('j-erro').hidden = true; $('j-falta').textContent = '';
+    var a = $('j-andando');
+    a.textContent = 'Confirmando a entrega… Pode levar até um minuto. Não feche nem recarregue esta página.';
+    a.hidden = false; a.focus();
+  }
+  function liberarJanela() {
+    [].forEach.call($('janela').querySelectorAll('input,button'), function (x) { x.disabled = false; });
+    $('j-confirmar').textContent = 'Confirmar a entrega única';
+    $('j-andando').hidden = true;
+    atualizarJanela();
+  }
+  function erroJanela(msg) {
+    var e = $('j-erro'); e.textContent = msg; e.hidden = false;
+    try { e.focus({ preventScroll: true }); } catch (x) {}
+    e.scrollIntoView({ block: 'center' });
+  }
+  $('f-janela').addEventListener('input', function (e) { var c = e.target.closest && e.target.closest('[data-campo]'); if (c) c.classList.remove('invalido'); atualizarJanela(); });
+  $('f-janela').addEventListener('change', function (e) { var c = e.target.closest && e.target.closest('[data-campo]'); if (c) c.classList.remove('invalido'); atualizarJanela(); });
+  $('j-voltar').addEventListener('click', voltarECorrigir);
+  // foco preso na janela (Tab dá a volta) e Esc = "Voltar e corrigir"
+  $('janela').addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' || ev.key === 'Esc') { ev.preventDefault(); voltarECorrigir(); return; }
+    if (ev.key !== 'Tab') return;
+    var f = [].filter.call($('janela').querySelectorAll('a[href],button,input,select,textarea'), function (x) { return !x.disabled && x.offsetParent !== null; });
+    if (!f.length) { ev.preventDefault(); return; }
+    var pri = f[0], ult = f[f.length - 1], at = document.activeElement;
+    if (ev.shiftKey && (at === pri || f.indexOf(at) < 0)) { ev.preventDefault(); ult.focus(); }
+    else if (!ev.shiftKey && (at === ult || (f.indexOf(at) < 0 && !$('janela').contains(at)))) { ev.preventDefault(); pri.focus(); }
   });
-  window.addEventListener('beforeunload', function (e) { if (enviando || enviandoTermo) { e.preventDefault(); e.returnValue = ''; } });
+  document.addEventListener('focusin', function (ev) {
+    if (janelaAberta && !$('janela').contains(ev.target)) $('j-titulo').focus();
+  });
+  // Enter (no celular: "Ir"/"Concluído" do teclado) no campo do código NÃO conclui a entrega única: só fecha o teclado e leva
+  // ao botão, que continua precisando de um toque (ou de outro Enter, já com o foco nele). O foco só muda quando a tecla é
+  // SOLTA: se mudasse antes, o resto do mesmo toque poderia cair no botão e concluir.
+  var enterNoCodigo = false;
+  $('j-codigo').addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Enter' || ev.isComposing) return;
+    ev.preventDefault(); enterNoCodigo = true;
+  });
+  $('j-codigo').addEventListener('keypress', function (ev) { if (ev.key === 'Enter') ev.preventDefault(); });
+  $('j-codigo').addEventListener('keyup', function (ev) {
+    if (ev.key !== 'Enter' || !enterNoCodigo) return;
+    enterNoCodigo = false;
+    var b = $('j-confirmar');
+    $('j-codigo').blur();
+    if (!b.disabled) { try { b.focus({ preventScroll: true }); } catch (x) {} b.scrollIntoView({ block: 'center' }); }
+  });
+
+  // 4) finalizar: só aqui a entrega é concluída (o servidor confere de novo as caixas, o código, a ciência e a unicidade)
+  $('f-janela').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var s = sessao;
+    if (concluindo || !s || !s.completa || !janelaAberta) return;
+    if (faltaNaJanela().length) return atualizarJanela();
+    concluindo = true;
+    var corpo = { acao: 'finalizar', protocolo: s.protocolo, token: s.token, equipe: s.equipe,
+      confirmaConferi: $('confirmaConferi').checked, confirmaVideo: $('confirmaVideo').checked, confirmaUnico: $('confirmaUnico').checked,
+      codigo: $('j-codigo').value.trim(), quantos: s.quantos };
+    travarJanela();
+    chamar(corpo).then(function (c) { entregaConcluida(s, c); }, function (e) { naoConcluiu(s, e); });
+  });
+  function entregaConcluida(s, c) {
+    concluindo = false;
+    if (!equipe || equipe.id !== s.equipe) return;
+    concluida = { equipe: s.equipe, c: c };
+    sessao = null; reserva = null; pedido = null; esquecerTentativa();
+    liberarJanela(); fecharJanela(true);
+    // nada mais pode ser enviado: o formulário fica vazio
+    ['titulo', 'video', 'obs'].forEach(function (id) { $(id).value = ''; });
+    ORDEM.forEach(function (k) { escolhidos[k] = []; desenhar(k); });
+    avisoEntrega(''); $('erro').hidden = true;
+    equipe.passo = 'entregue';
+    equipe.pendencias = (equipe.pendencias || []).filter(function (t) { return !/^Fazer a entrega/.test(t); });
+    desenharPassos(); desenharEntrega(); focarEntrega();
+    // passos, pendências e o comprovante da planilha; se a consulta falhar, o comprovante do finalizar continua na tela
+    chamar({ acao: 'equipe', token: token }).then(function (r) {
+      if (!token || !equipe) return;
+      redesenhar(r);
+      if (document.activeElement === $('comprovante')) $('comprovante').scrollIntoView({ block: 'start' });
+    }).catch(function () {});
+  }
+  // Depois de QUALQUER erro ou tempo esgotado no concluir, a página pergunta "equipe" antes de mostrar o erro ou de repetir:
+  // o finalizar pode ter concluído sem a resposta chegar. Nunca repete sozinha.
+  function naoConcluiu(s, e) {
+    if (e && e.sair) { concluindo = false; liberarJanela(); semSessao(e); return; }
+    chamar({ acao: 'equipe', token: token }).then(function (r) {
+      concluindo = false;
+      if (!token || !equipe) return;
+      // o servidor respondeu sobre a equipe: a dúvida de antes (se havia) acabou
+      if (s.incerta) { delete s.incerta; if (sessao === s) guardarTentativa(); fraseJanela(s); }
+      var ent = r.equipe && r.equipe.entrega;
+      if (ent && ent.protocolo === s.protocolo) {
+        // concluiu: o comprovante vem da planilha
+        liberarJanela(); fecharJanela(true);
+        avisoEntrega(''); $('erro').hidden = true;
+        redesenhar(r); focarEntrega();
+        return;
+      }
+      if (e.servidor && e.entregue) {
+        // a equipe já tinha entregue (outra tentativa concluiu antes): esta não foi aceita
+        liberarJanela(); fecharJanela(true);
+        if (sessao === s) sessao = null;
+        reserva = null; pedido = null; guardarTentativa();
+        redesenhar(r); avisoEntrega(e.message); focarEntrega();
+        return;
+      }
+      if (e.servidor && e.edital) {
+        // o Edital mudou: a janela fica guardada; depois da confirmação do Edital, a página volta a ela com os mesmos arquivos
+        s.aguardaEdital = true;
+        liberarJanela(); fecharJanela(true);
+        redesenhar(r);
+        erroEm('erro-edital', e.message);
+        return;
+      }
+      if (e.servidor && e.reiniciar) {
+        liberarJanela(); fecharJanela(true);
+        if (sessao === s) sessao = null;
+        guardarTentativa();
+        redesenhar(r);
+        erroEm('erro', TEXTO_EXPIROU + (trocaNaVaga() ? '' : ' Se o prazo já passou, procure o comitê do Rali.'));
+        return;
+      }
+      if (e.servidor && e.recarregar) {
+        liberarJanela(); fecharJanela(true);
+        redesenhar(r);
+        erroEm('erro', e.message);
+        return;
+      }
+      if (e.servidor && e.campo && ITENS[e.campo]) {
+        // falta um arquivo no servidor (a gravação dele não terminou): a vaga volta a "não enviada" e o envio continua
+        Object.keys(s.arquivos).forEach(function (ch) { if (s.arquivos[ch].item === e.campo) delete s.arquivos[ch]; });
+        s.completa = false; guardarTentativa();
+        liberarJanela(); fecharJanela(true);
+        redesenhar(r);
+        var cx = erroCampo(e.campo, e.message + ' Toque em “Continuar o envio” para mandar esse arquivo de novo.');
+        if (cx) cx.scrollIntoView({ block: 'center' }); else erroEm('erro', e.message);
+        return;
+      }
+      // continua na janela: nada foi entregue e os arquivos continuam guardados
+      redesenhar(r);
+      if (sessao !== s) { liberarJanela(); fecharJanela(true); return; }
+      liberarJanela();
+      if (e.servidor) {
+        var c = e.campo && erroCampo(e.campo, e.message);
+        if (c) { c.scrollIntoView({ block: 'center' }); var foco = c.querySelector('input'); if (foco) foco.focus({ preventScroll: true }); }
+        else erroJanela(e.message);
+        return;
+      }
+      erroJanela(e.aviso ? e.aviso + ' Nada foi entregue ainda e os arquivos continuam guardados: toque em "Confirmar a entrega única" de novo.'
+        : 'Não tivemos resposta do sistema e a entrega ainda não aparece como concluída. Os arquivos continuam guardados: toque em "Confirmar a entrega única" de novo.');
+    }).catch(function (e2) {
+      concluindo = false;
+      liberarJanela();
+      if (semSessao(e2) || !token) return;
+      // nem o concluir nem a consulta responderam: a entrega PODE ter sido concluída. A página deixa de afirmar "nada foi entregue".
+      if (!e.servidor) { s.incerta = true; if (sessao === s) guardarTentativa(); fraseJanela(s); }
+      erroJanela((e.servidor ? e.message + ' ' : '') + 'Não conseguimos conferir agora se a entrega foi concluída. Confira a internet e toque em "Confirmar a entrega única" de novo (é seguro repetir: a entrega não é feita duas vezes).');
+    });
+  }
+
+  // comprovante: dados de equipe.entrega (planilha) ou da resposta do finalizar
+  function mostrarComprovante(c) {
+    c = c || {};
+    $('c-proto').textContent = c.protocolo || '';
+    $('c-quando').textContent = (c.recebidoEm || c.quando || '') + ' (horário de Brasília)';
+    $('c-equipe').textContent = equipe.id + (equipe.nome ? ' · ' + equipe.nome : '');
+    $('c-titulo').textContent = c.titulo || '';
+    $('c-desafio').textContent = c.desafio || '';
+    var v = $('c-video'); v.textContent = '';
+    if (c.tituloVideo) { v.appendChild(document.createTextNode(c.tituloVideo)); v.appendChild(document.createElement('br')); }
+    v.appendChild(linkVideo(c.video));
+    if (c.conferenciaVideo) { v.appendChild(document.createElement('br')); v.appendChild(document.createTextNode(c.conferenciaVideo)); }
+    var al = $('c-alerta'); al.hidden = !c.avisoVideo; al.textContent = c.avisoVideo ? 'Atenção: ' + c.avisoVideo : '';
+    var dl = $('c-arquivos'); dl.textContent = '';
+    (c.arquivos || []).forEach(function (g) { dl.appendChild(el('dt', '', g.item)); dl.appendChild(el('dd', '', (g.nomes || []).join(' · '))); });
+    $('form-entrega').hidden = true; $('pronto').hidden = false;
+  }
+
+  window.addEventListener('beforeunload', function (e) {
+    if (enviando || enviandoTermo || concluindo || (sessao && sessao.completa)) { e.preventDefault(); e.returnValue = ''; }
+  });
   // Voltar/avançar do navegador pode trazer a página de volta da memória, com a equipe aberta.
   // Ao sair da página por um link, a sessão é encerrada: no laboratório, quem chega depois não entra pela seta Voltar.
   window.addEventListener('pagehide', function (ev) {
     if (!ev.persisted || !token) return;
-    revogar(token); token = ''; guardado = null; esquecerSessao();
+    revogar(token); token = ''; guardado = null; esquecerSessao(); esquecerTentativa();
     limparArea(); $('area').hidden = true; $('entrar').hidden = false;
   });
   window.addEventListener('pageshow', function (ev) {
     if (ev.persisted && !token) { $('area').hidden = true; if (API) $('entrar').hidden = false; }
   });
   $('imprimir').addEventListener('click', function () { window.print(); });
-  $('voltar-area').addEventListener('click', function () {
-    $('pronto').hidden = true; $('status-entrega').hidden = false;
-    chamar({ acao: 'equipe', token: token }).then(mostrarArea).catch(function (e) { if (!semSessao(e)) desenharEntrega(); });
-  });
 
   /* ---------- início ---------- */
   if (!API) {
