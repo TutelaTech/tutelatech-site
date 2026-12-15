@@ -85,7 +85,7 @@ footer{margin-top:40px;padding:24px 0 34px;border-top:1px solid var(--line);colo
 <main class="wrap">
   <p class="eyebrow">Rali de Inovação · 2ª edição</p>
   <h1>Confira a sua equipe</h1>
-  <p class="lead">Estas são as inscrições recebidas até 27/11/2026, do jeito que chegaram pelo formulário. Procure a sua equipe pelo nome, pelo código ou pelo primeiro nome de um integrante.</p>
+  <p class="lead">Estas são as inscrições do Rali, atualizadas em 15/12/2026 com as mudanças aceitas pela Comissão Organizadora. Procure a sua equipe pelo nome, pelo código ou pelo primeiro nome de um integrante.</p>
 
   <div class="aviso" role="note">
     <b>Confira e avise se algo estiver errado</b>
@@ -93,7 +93,7 @@ footer{margin-top:40px;padding:24px 0 34px;border-top:1px solid var(--line);colo
     <br><a class="mail" href="mailto:andrea.biavatti@sistemafiep.org.br?subject=Rali%20-%20confer%C3%AAncia%20da%20equipe">andrea.biavatti@sistemafiep.org.br</a>
     <ul>
       <li>Se estiver tudo certo, não precisa fazer nada.</li>
-      <li>Troca ou inclusão de integrantes: até 15/12/2026 (Edital, 3.5).</li>
+      <li>Troca ou inclusão de integrantes: até 18/12/2026 (Edital, 3.5).</li>
     </ul>
   </div>
 
@@ -112,15 +112,15 @@ footer{margin-top:40px;padding:24px 0 34px;border-top:1px solid var(--line);colo
 </main>
 <footer><div class="wrap">Rali de Inovação · 2ª Edição · SENAI Toledo · IguassuTec · Biopark · INSIDE Sistemas</div></footer>
 
-<script src="equipes.js?v=20261215-1"></script>
+<script src="equipes.js?v=20261215-2"></script>
 <script>
 (function(){
   var L = window.EQUIPES || [], filtro = 'todas', busca = '';
   /* avisos da Comissão por equipe (ficam aqui, não no equipes.js, para não sumirem quando a lista for gerada de novo) */
   var MAIL = 'andrea.biavatti@sistemafiep.org.br';
   var AVISO_EMAIL = '<b>⚠ E-mail do líder inválido</b>O e-mail informado na inscrição não existe, e a senha da área da equipe não pode ser enviada. O líder deve mandar o e-mail correto para <a href="mailto:' + MAIL + '?subject=Rali%20-%20e-mail%20correto%20do%20l%C3%ADder">' + MAIL + '</a>.';
-  var AVISOS = { 'EQ-12': AVISO_EMAIL };
-  var NOTAS = { 'EQ-126': '<b>Inscrição aceita pela Comissão (07/12)</b>Equipe incluída depois do encerramento das inscrições.', 'EQ-125': '<b>Inscrição aceita pela Comissão (04/12)</b>Equipe incluída depois do encerramento das inscrições.', 'EQ-124': '<b>Inscrição aceita pela Comissão (02/12)</b>Grupo do Técnico em Qualidade enviado pela coordenação do curso.', 'EQ-79': '<b>Inscrição enviada mais de uma vez</b>Vale esta. As cópias EQ-77, EQ-78 foram retiradas da lista.', 'EQ-121': '<b>Inscrição enviada mais de uma vez</b>Vale esta. A cópia EQ-120 foi retirada da lista (sem o Josimar).', 'EQ-116': '<b>Inscrição enviada mais de uma vez</b>Vale esta. A cópia EQ-115 foi retirada da lista (sem a Simone).', 'EQ-41': '<b>Inscrição enviada mais de uma vez</b>Vale esta. A cópia EQ-119 foi retirada da lista.', 'EQ-74': '<b>Integrante novo e inscrição repetida (02/12)</b>O Leyber entrou na equipe; ele vinha da EQ-73, que se desfez. A cópia EQ-114 (os mesmos 4, enviada em 25/11) foi retirada da lista: vale esta.', 'EQ-92': '<b>Inscrição individual (09/12)</b>Aguardando equipe. A outra inscrição individual do Cefas (EQ-05) foi retirada da lista: vale esta.', 'EQ-100': '<b>Inscrição individual (09/12)</b>Aguardando equipe. As outras inscrições individuais do André (EQ-98 e EQ-99) foram retiradas da lista: vale esta.', 'EQ-95': '<b>Inscrição repetida (09/12)</b>O Emanuel entrou nesta equipe. A inscrição EQ-96 (Emanuel e Luan) foi retirada da lista: vale esta.' };
+  var AVISOS = {};
+  var NOTAS = { 'EQ-126': '<b>Inscrição aceita pela Comissão (07/12)</b>Equipe incluída depois do encerramento das inscrições.', 'EQ-125': '<b>Inscrição aceita pela Comissão (04/12)</b>Equipe incluída depois do encerramento das inscrições.', 'EQ-124': '<b>Inscrição aceita pela Comissão (02/12)</b>Grupo do Técnico em Qualidade enviado pela coordenação do curso.', 'EQ-79': '<b>Inscrição enviada mais de uma vez</b>Vale esta. As cópias EQ-77, EQ-78 foram retiradas da lista.', 'EQ-121': '<b>Inscrição enviada mais de uma vez</b>Vale esta. A cópia EQ-120 foi retirada da lista (sem o Josimar).', 'EQ-116': '<b>Inscrição enviada mais de uma vez</b>Vale esta. A cópia EQ-115 foi retirada da lista (sem a Simone).', 'EQ-41': '<b>Inscrição enviada mais de uma vez</b>Vale esta. A cópia EQ-119 foi retirada da lista.', 'EQ-74': '<b>Integrante novo e inscrição repetida (02/12)</b>O Leyber entrou na equipe; ele vinha da EQ-73, que se desfez. A cópia EQ-114 (os mesmos 4, enviada em 25/11) foi retirada da lista: vale esta.', 'EQ-92': '<b>Equipe formada (15/12)</b>O Guilherme entrou na equipe, e o desafio foi trocado.', 'EQ-05': '<b>Inscrição aceita pela Comissão (15/12)</b>Segunda equipe dos integrantes da EQ-92, em outro desafio.', 'EQ-100': '<b>Inscrição individual (09/12)</b>Aguardando equipe. As outras inscrições individuais do André (EQ-98 e EQ-99) foram retiradas da lista: vale esta.', 'EQ-95': '<b>Inscrição repetida (09/12)</b>O Emanuel entrou nesta equipe. A inscrição EQ-96 (Emanuel e Luan) foi retirada da lista: vale esta.' };
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
   function limpa(s){ s = String(s || ''); if (s.normalize) s = s.normalize('NFD').replace(/[̀-ͯ]/g, ''); return s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
