@@ -223,6 +223,8 @@ html.com-janela{overflow:hidden}
 .janela .confirma input:focus-visible,.confirma input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .janela #j-codigo{letter-spacing:.1em;font-weight:600;text-transform:uppercase;max-width:260px}
 .janela .falta{color:var(--ink-2);font-size:15px;margin-top:12px;font-weight:600}
+.janela .falta.bloqueada{background:var(--gold-2);border:2px solid var(--gold);border-radius:12px;padding:12px 14px;color:var(--ink);font-size:16px}
+.janela .como{color:var(--ink-2);font-size:15.5px;margin-top:6px}
 .janela .andando{color:var(--ink);font-weight:700;margin-top:12px;outline:none}
 .btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
@@ -449,6 +451,7 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
     <form id="f-janela" novalidate>
       <h2 id="j-titulo" tabindex="-1">Confirme a entrega única</h2>
       <p class="frase" id="j-frase">Os arquivos chegaram a tempo e estão guardados. Nada foi entregue ainda: confira e confirme.</p>
+      <p class="como" id="j-como">Para concluir: role até o fim desta janela, marque todas as caixas de confirmação, digite o código da equipe e toque em “Confirmar a entrega única”. Enquanto faltar algo, o botão fica apagado.</p>
       <p class="depois-prazo" id="j-prazo" hidden></p>
       <p class="depois-prazo" id="j-parcial" hidden></p>
       <dl>
@@ -727,6 +730,7 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
       'aviso-entrega', 'aviso-27', 'aviso-antes-texto', 'aviso-antes-27', 'aviso-antes-nota',
       'j-equipe', 'j-desafio', 'j-solucao', 'j-video', 'j-arquivos', 'j-aviso-video-texto', 'j-aviso27', 'j-codigo-eq', 'j-erro', 'j-falta', 'j-andando',
       'j-parcial', 'nota-reenvio'].forEach(function (id) { $(id).textContent = ''; });
+    $('j-falta').classList.remove('bloqueada');
     ['titulo', 'video', 'obs', 'desafio', 'usuario', 'senha', 'j-codigo'].forEach(function (id) { $(id).value = ''; });
     $('usuario').value = CODIGO_URL; // o código que veio do endereço continua
     ['passos', 'pendencias-lista', 'edital-corpo', 'termo-versao'].forEach(function (id) { $(id).textContent = ''; });
@@ -1810,23 +1814,29 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
     $('cartao-entrega').scrollIntoView({ block: 'start' });
   }
   function faltaNaJanela() {
-    var caixas = $('j-anonimo').hidden ? CAIXAS : CAIXAS.concat('confirmaAnonimo');
-    var n = caixas.filter(function (id) { return !$(id).checked; }).length, f = [];
+    var n = CAIXAS.filter(function (id) { return !$(id).checked; }).length, f = [], digitado = $('j-codigo').value.trim();
+    // a caixa a mais (vídeo não conferido) fica no aviso do vídeo, longe das outras três: a frase diz onde ela está
+    if (!$('j-anonimo').hidden && !$('confirmaAnonimo').checked) f.push('marcar a caixa do aviso do vídeo (mais acima nesta janela)');
     if (n) f.push(n === 1 ? 'marcar 1 caixa' : 'marcar ' + n + ' caixas');
-    if (!codigoConfere($('j-codigo').value)) f.push('digitar o código da equipe');
+    if (!codigoConfere(digitado)) f.push('digitar o código da equipe' + (digitado || !sessao ? '' : ' (' + sessao.equipe + ')'));
     return f;
   }
   // o botão só habilita com as caixas marcadas e o código certo; a frase diz o que falta
   function atualizarJanela() {
     if (concluindo || !sessao) return;
-    var f = faltaNaJanela();
+    var f = faltaNaJanela(), digitado = $('j-codigo').value.trim(), p = $('j-falta');
     $('j-confirmar').disabled = !!f.length;
-    $('j-falta').textContent = f.length ? 'Para liberar o botão, falta ' + f.join(' e ') + '.' : 'Tudo certo. Ao confirmar, a entrega é concluída e não pode mais ser alterada.';
+    p.classList.toggle('bloqueada', !!f.length);
+    var texto = f.length ? 'O botão ainda está bloqueado: falta ' + (f.length > 1 ? f.slice(0, -1).join(', ') + ' e ' + f[f.length - 1] : f[0]) + '.' +
+      (digitado && !codigoConfere(digitado) ? ' O que está no campo ainda não é o código: digite ' + sessao.equipe + ' (não é a senha).' : '')
+      : 'Tudo certo. Ao confirmar, a entrega é concluída e não pode mais ser alterada.';
+    // só regrava quando muda (o leitor de tela não repete a mesma frase a cada tecla)
+    if (p.textContent !== texto) p.textContent = texto;
   }
   function travarJanela() {
     [].forEach.call($('janela').querySelectorAll('input,button'), function (x) { x.disabled = true; });
     $('j-confirmar').textContent = 'Confirmando…';
-    $('j-erro').hidden = true; $('j-falta').textContent = '';
+    $('j-erro').hidden = true; $('j-falta').textContent = ''; $('j-falta').classList.remove('bloqueada');
     var a = $('j-andando');
     a.textContent = 'Confirmando a entrega… Pode levar até um minuto. Não feche nem recarregue esta página.';
     a.hidden = false; a.focus();
