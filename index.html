@@ -563,9 +563,9 @@
   <div class="wrap">
     <div class="radar-card rali">
       <div>
-        <span class="badge gold">📤 Entrega da classificatória até 18/12/2026</span>
+        <span class="badge gold" data-depois="🏁 Classificatória: entregas encerradas em 18/12/2026">📤 Entrega da classificatória até 18/12/2026, 23h59</span>
         <h2>Rali de Inovação — 2ª edição</h2>
-        <p>Maratona de inovação do SENAI Toledo e IguassuTec, com apoio da Tutela Tech: equipes de alunos e da comunidade resolvem dores reais da indústria do Oeste do Paraná, de novembro/2026 a março/2027. R$ 8 mil em prêmios.</p>
+        <p>Maratona de inovação do SENAI Toledo e IguassuTec, com apoio da Tutela Tech: equipes de alunos e da comunidade resolvem dores reais da indústria do Oeste do Paraná, de novembro/2026 a maio/2027. R$ 8 mil em prêmios.</p>
       </div>
       <a class="btn primary big" href="/rali/">Conhecer o Rali →</a>
     </div>
@@ -639,5 +639,10 @@
   }
 </script>
 
+<script>
+/* depois do prazo da Classificatória (18/12/2026, 23h59, horário de Brasília), os textos de "entrega até" passam a "encerradas" */
+(function(){ if(Date.now()<=Date.UTC(2026,11,19,2,59,59)) return;
+  [].forEach.call(document.querySelectorAll("[data-depois]"),function(e){ e.textContent=e.getAttribute("data-depois"); }); })();
+</script>
 </body>
 </html>
