@@ -85,7 +85,7 @@ footer{margin-top:40px;padding:24px 0 34px;border-top:1px solid var(--line);colo
 <main class="wrap">
   <p class="eyebrow">Rali de Inovação · 2ª edição</p>
   <h1>Confira a sua equipe</h1>
-  <p class="lead">Estas são as inscrições do Rali, atualizadas em 18/12/2026 com as mudanças aceitas pela Comissão Organizadora. Procure a sua equipe pelo nome, pelo código ou pelo primeiro nome de um integrante.</p>
+  <p class="lead">Estas são as inscrições do Rali, atualizadas em 22/12/2026, dia da publicação da lista das submissões habilitadas e do Complemento nº 1 ao Edital: os integrantes sem termo de uso de imagem validado saíram das equipes (Complemento, item 5.4.1). <a href="/rali/edital/#habilitadas">Veja a lista das 66 submissões habilitadas.</a> Procure a sua equipe pelo nome, pelo código ou pelo primeiro nome de um integrante.</p>
 
   <div class="aviso" role="note">
     <b>Confira e avise se algo estiver errado</b>
@@ -93,7 +93,7 @@ footer{margin-top:40px;padding:24px 0 34px;border-top:1px solid var(--line);colo
     <br><a class="mail" href="mailto:andrea.biavatti@sistemafiep.org.br?subject=Rali%20-%20confer%C3%AAncia%20da%20equipe">andrea.biavatti@sistemafiep.org.br</a>
     <ul>
       <li>Se estiver tudo certo, não precisa fazer nada.</li>
-      <li>Troca ou inclusão de integrantes: até 21/12/2026, 23h59 (prazo prorrogado pela Comissão em 20/12/2026; Edital, 3.5). O termo de imagem de quem entrar também precisa ser enviado até esse prazo: peçam com antecedência.</li>
+      <li>Troca ou inclusão de integrantes: prazo encerrado em 21/12/2026, 23h59 (Edital, 3.5; Complemento nº 1).</li>
     </ul>
   </div>
 
@@ -141,7 +141,7 @@ footer{margin-top:40px;padding:24px 0 34px;border-top:1px solid var(--line);colo
     $('conta').textContent = vis.length === L.length ? plural(L.length, 'inscrição', 'inscrições') : vis.length + ' de ' + L.length + ' inscrições';
     $('grade').innerHTML = vis.length ? vis.map(function(e){
       var titulo = e.nome || (e.ind ? 'Inscrição individual' : 'Equipe ' + e.id);
-      var sub = e.ind ? 'aguardando equipe' : plural(e.n, 'participante', 'participantes') + (e.nome ? '' : ' · nome da equipe não divulgado');
+      var sub = e.ind ? 'aguardando equipe' : plural(e.n, 'participante', 'participantes') + (e.nome ? '' : ' · nome da equipe não informado ou não divulgado');
       var ps = e.p.map(function(p){ return '<li' + (p.i ? ' class="ini" title="Nome não autorizado para divulgação: só as iniciais"' : '') + '>' + esc(p.n) + (p.l ? '<small>líder</small>' : '') + '</li>'; }).join('');
       return '<li class="eq' + (e.ind ? ' ind' : '') + '"><div class="id">' + esc(e.id) + '</div><h3>' + esc(titulo) + '</h3><div class="sub">' + sub + '</div>' +
         '<p class="des">' + (e.ind ? 'Interesse' : 'Desafio') + ': <b>' + esc(e.des) + '</b></p><ul class="pessoas" aria-label="Integrantes">' + ps + '</ul>' + (AVISOS[e.id] ? '<p class="alerta" role="note">' + AVISOS[e.id] + '</p>' : '') + (NOTAS[e.id] ? '<p class="alerta nota-eq" role="note">' + NOTAS[e.id] + '</p>' : '') + (e.q ? '<p class="quando">Inscrição enviada em ' + esc(e.q) + '</p>' : '') + '</li>';
