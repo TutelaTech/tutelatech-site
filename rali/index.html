@@ -122,7 +122,10 @@ html{scroll-padding-top:76px}
 .hero .links-menores a:hover{border-bottom-color:currentColor}
 .insc-fim{margin:12px 0 0;text-align:center;font:700 15px var(--display);letter-spacing:.02em;color:var(--ink-2)}
 .edital-breve{display:inline-flex;align-items:center;gap:6px;color:var(--muted);border:1px dashed var(--line);border-radius:999px;padding:4px 10px;font:700 14px var(--display)}
-.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:22px}
+.docs{display:grid;grid-template-columns:1fr;gap:14px;margin-top:22px}
+.doc.edital{grid-column:1/-1}
+@media (min-width:600px){ .docs{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (min-width:760px){ .doc.edital{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:28px;align-items:center;padding:22px 26px} .doc.edital b{grid-column:1;font-size:24px} .doc.edital p{grid-column:1;margin:8px 0 0;font-size:16.5px;max-width:72ch} .doc.edital .baixar{grid-column:2;grid-row:1/span 2;margin-top:0;flex-direction:column;align-items:stretch;align-self:center} .doc.edital .baixar .btn{justify-content:center} }
 .fase-crit{font:800 22px/1.2 var(--display);margin:26px 0 4px}
 .fase-crit span{display:block;font:600 15px/1.3 var(--body);color:var(--ink-2);margin-top:3px}
 .doc{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column}
@@ -130,7 +133,7 @@ html{scroll-padding-top:76px}
 .doc p{color:var(--ink-2);font-size:15.5px;margin:6px 0 12px}
 .doc .baixar{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
 .doc .baixar .btn{min-height:42px;font-size:16px;padding:0 14px}
-@media (min-width:1000px){ .docs{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px} .doc{padding:16px 14px} .doc b{font-size:18px} .doc p{font-size:15px} .doc .baixar .btn{padding:0 12px;font-size:15px} }
+@media (min-width:1000px){ .docs{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px} .doc .baixar .btn{padding:0 12px;font-size:15px} }
 .doc.breve{border-style:dashed}
 .doc.breve .selo-breve{align-self:flex-start;font:700 12px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--amarelo-forte);background:var(--gold-2);border-radius:999px;padding:6px 10px;margin-bottom:8px}
 .entrega-box .botoes{display:flex;flex-wrap:wrap;gap:10px}
@@ -600,7 +603,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <h2>Edital e modelos para a entrega</h2>
   <p class="lead" data-depois="Estes são o Edital e os modelos usados na entrega da Classificatória, encerrada em 21/12/2026, às 23h59.">Baixem os modelos, preencham e enviem pela área da equipe até 21/12/2026. Os modelos e o PDF do Edital ainda citam 15/12: vale o prazo novo, 21/12/2026, às 23h59.</p>
   <div class="docs">
-    <div class="doc"><b>Edital nº 01/2026 e Complemento nº 1 — as regras completas do Rali</b><p>Fases, prazos, avaliação, premiação e anexos (o modelo do termo é o Anexo II). O Complemento nº 1 (22/12/2026) atualiza o cronograma, define a situação do integrante sem termo validado e cria o recurso da Classificatória.</p><div class="baixar"><a class="btn primary" href="/rali/edital/">Abrir</a><a class="btn ghost" href="/rali/edital/edital-rali-2a-edicao.pdf" download>Edital (PDF)</a><a class="btn ghost" href="/rali/edital/complemento-1-edital-rali-2a-edicao.pdf" target="_blank" rel="noopener">Complemento (PDF)</a></div></div>
+    <div class="doc edital"><b>Edital nº 01/2026 e Complemento nº 1 — as regras completas do Rali</b><p>Fases, prazos, avaliação, premiação e anexos (o modelo do termo é o Anexo II). O Complemento nº 1 (22/12/2026) atualiza o cronograma, define a situação do integrante sem termo validado e cria o recurso da Classificatória.</p><div class="baixar"><a class="btn primary" href="/rali/edital/">Abrir</a><a class="btn ghost" href="/rali/edital/edital-rali-2a-edicao.pdf" download>Edital (PDF)</a><a class="btn ghost" href="/rali/edital/complemento-1-edital-rali-2a-edicao.pdf" target="_blank" rel="noopener">Complemento (PDF)</a></div></div>
     <div class="doc"><b>PM Canvas</b><p>O projeto inteiro em uma página, com dicas e um exemplo preenchido.</p><div class="baixar"><a class="btn primary" href="/rali/modelos/Rali-2a-Edicao-PM-Canvas.docx" download>Word</a><a class="btn ghost" href="/rali/modelos/Rali-2a-Edicao-PM-Canvas.pdf" target="_blank" rel="noopener">PDF</a></div></div>
     <div class="doc"><b>Resumo da solução</b><p>Roteiro com as 6 partes do resumo, em até 3 páginas.</p><div class="baixar"><a class="btn primary" href="/rali/modelos/Rali-2a-Edicao-Resumo-da-Solucao.docx" download>Word</a><a class="btn ghost" href="/rali/modelos/Rali-2a-Edicao-Resumo-da-Solucao.pdf" target="_blank" rel="noopener">PDF</a></div></div>
     <div class="doc"><b>Termo de imagem · 18 anos ou mais</b><p>Modelo do Anexo II do Edital. Um por integrante: imprimir, preencher, assinar e enviar a foto ou o PDF.</p><div class="baixar"><a class="btn primary" href="/rali/modelos/Rali-2a-Edicao-Termo-de-Imagem-Maior-de-18.pdf" target="_blank" rel="noopener">PDF</a><a class="btn ghost" href="/rali/modelos/Rali-2a-Edicao-Termo-de-Imagem-Maior-de-18.docx" download>Word</a></div></div>
