@@ -34,6 +34,7 @@ a{color:var(--blue)}
 .tutela .t1{display:block;font:400 14px/1 Michroma,var(--display);letter-spacing:.12em;color:var(--ink)}
 .tutela .t2{display:block;font:400 8px/1 Michroma,var(--display);letter-spacing:.5em;color:var(--blue);margin-top:4px}
 .toplink{font:700 15px var(--display);text-decoration:none;color:var(--ink-2);padding:12px;border-radius:8px;border:1px solid var(--line);margin-left:8px;white-space:nowrap}
+@media (max-width:640px){ .top{position:static} .top .wrap{flex-wrap:wrap;justify-content:flex-end;row-gap:6px;min-height:0;padding-top:8px;padding-bottom:8px} .toplink{padding:10px;font-size:14px} }
 .eyebrow{font:700 13px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:30px 0 10px}
 h1{font-size:44px;font-weight:800}
 @media (max-width:560px){h1{font-size:31px}}
@@ -73,6 +74,7 @@ footer{margin-top:40px;padding:24px 0 34px;border-top:1px solid var(--line);colo
 <body>
 <header class="top"><div class="wrap">
   <a class="tutela" href="/" title="Tutela Tech"><img src="/assets/emblema.png" alt="" width="42" height="42"><span><span class="t1">TUTELA</span><span class="t2">TECH</span></span></a>
+  <a class="toplink" href="/rali/ranking/">🏁 A corrida</a>
   <a class="toplink" href="/rali/entrega/">Área da equipe</a>
   <a class="toplink" href="/rali/">← Rali</a>
 </div></header>
