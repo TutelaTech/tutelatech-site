@@ -15,9 +15,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=Michroma&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
-:root{--bg:#F6F8FB;--paper:#FFFFFF;--ink:#0B2545;--ink-2:#3F5473;--muted:#5F6F88;--line:#D9E1EC;--blue:#1A5E8E;--blue-2:#DCEBF5;--gold:#866008;--gold-2:#F6ECD6;--foco:#0B2545;
+:root{--bg:#F6F8FB;--paper:#FFFFFF;--ink:#0B2545;--ink-2:#3F5473;--muted:#5F6F88;--line:#D9E1EC;--blue:#1A5E8E;--blue-2:#DCEBF5;--gold:#866008;--gold-2:#FFF4B8;--amarelo-ink:#0B2545;--amarelo-link:#164E78;--foco:#0B2545;
   --display:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;--body:'Source Sans 3','Segoe UI',Arial,sans-serif}
-@media (prefers-color-scheme: dark){:root{--bg:#071A33;--paper:#0F2748;--ink:#F2F6FB;--ink-2:#C7D3E3;--muted:#93A4BC;--line:#24406A;--blue:#7CC4F2;--blue-2:#143A61;--gold:#E2B55B;--gold-2:#3A2E12;--foco:#E2B55B;color-scheme:dark}}
+@media (prefers-color-scheme: dark){:root{--bg:#071A33;--paper:#0F2748;--ink:#F2F6FB;--ink-2:#C7D3E3;--muted:#93A4BC;--line:#24406A;--blue:#7CC4F2;--blue-2:#143A61;--gold:#E2B55B;--gold-2:#FFF4B8;--foco:#E2B55B;color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--body)}
 h1,h2{font-family:var(--display);line-height:1.1;margin:0}
@@ -47,7 +47,9 @@ h1{font-size:44px;font-weight:800}
 .item b{display:block;font:800 19px var(--display)}
 .item span{display:block;color:var(--ink-2);font-size:15.5px;margin-top:3px}
 .quadro{margin-top:18px;background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:14px;padding:14px 16px;font-size:16px}
-.aviso{margin-top:14px;background:var(--gold-2);border:1.5px solid var(--gold);border-radius:14px;padding:14px 16px;font-size:16px}
+.aviso{margin-top:14px;background:var(--gold-2);border:1.5px solid var(--gold);border-radius:14px;padding:14px 16px;font-size:16px;color:var(--amarelo-ink)}
+.aviso a{color:var(--amarelo-link)}
+.aviso :focus-visible{outline-color:var(--amarelo-ink)}
 .aviso b,.quadro b{font-family:var(--display);font-size:18px}
 .hab{width:100%;border-collapse:collapse;margin-top:12px;font-size:15.5px;background:var(--paper)}
 .hab th,.hab td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
