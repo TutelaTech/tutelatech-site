@@ -1,0 +1,1156 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="A corrida das equipes do Rali de Inovação 2ª Edição: a rota do Rali, as submissões habilitadas na Etapa 1, os indicadores da competição e, nas etapas seguintes, os resultados. Ranking informativo.">
+<title>A corrida das equipes · Rali de Inovação</title>
+<link rel="icon" href="/rali/icone/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/rali/icone/rali-icone-32.png?v=2">
+<link rel="apple-touch-icon" href="/rali/icone/rali-icone-180.png?v=2">
+<meta property="og:title" content="A corrida das equipes · Rali de Inovação 2ª Edição">
+<meta property="og:description" content="Ranking informativo do Rali de Inovação 2ª Edição: a rota, as equipes habilitadas e os indicadores.">
+<meta property="og:image" content="https://tutelatech.com.br/rali/icone/rali-icone-512.png?v=2">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=Michroma&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+:root{
+  --bg:#F6F8FB; --paper:#FFFFFF; --ink:#0B2545; --ink-2:#3F5473; --muted:#5F6F88; --line:#D9E1EC;
+  --blue:#1A5E8E; --blue-2:#DCEBF5; --gold:#866008; --gold-2:#F6ECD6; --ouro:#E2B55B;
+  --ok:#1E7A4C; --ok-2:#E3F3EA; --wait:#8A5A00; --wait-2:#FFF1C2; --erro:#B3261E; --erro-2:#FBE9E7; --off:#8592A3; --off-2:#E1E6EC;
+  --foco:#0B2545; --topo:64px;
+  /* caixas de destaque em amarelo-claro, como nas outras páginas do Rali (a mesma cor nos dois temas) */
+  --amarelo:#FFF4B8; --amarelo-ink:#0B2545; --amarelo-ink-2:#3F5473; --amarelo-forte:#8A5A00;
+  /* a pista é escura nos dois temas; a bandeira quadriculada e a zebra têm cores fixas, para aparecerem igual no tema escuro */
+  --asfalto:#25344E; --faixa:rgba(255,255,255,.3); --bandeira:#F2F6FB; --bandeira-escuro:#0B1220; --zebra:#E5484D;
+  --t1:#3987e5; --t2:#d95926; --t3:#199e70; --t4:#c98500;
+  /* partes da nota nas barras sobre o fundo da página (conferidas para daltonismo) */
+  --c1:#2a78d6; --c2:#eb6834; --c3:#1baf7a; --c4:#eda100;
+  --display:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif; --body:'Source Sans 3','Segoe UI',Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#071A33; --paper:#0F2748; --ink:#F2F6FB; --ink-2:#C7D3E3; --muted:#93A4BC; --line:#24406A;
+  --blue:#7CC4F2; --blue-2:#143A61; --gold:#E2B55B; --gold-2:#3A2E12; --ouro:#E2B55B;
+  --ok:#8EE0B0; --ok-2:#113A26; --wait:#F2C94C; --wait-2:#3A2E12; --erro:#FFB4AB; --erro-2:#4A1512; --off:#8A99AE; --off-2:#2B4A75;
+  --foco:#E2B55B; --asfalto:#16233B; --faixa:rgba(255,255,255,.22);
+  --c1:#3987e5; --c2:#d95926; --c3:#199e70; --c4:#c98500; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#071A33; --paper:#0F2748; --ink:#F2F6FB; --ink-2:#C7D3E3; --muted:#93A4BC; --line:#24406A;
+  --blue:#7CC4F2; --blue-2:#143A61; --gold:#E2B55B; --gold-2:#3A2E12; --ouro:#E2B55B;
+  --ok:#8EE0B0; --ok-2:#113A26; --wait:#F2C94C; --wait-2:#3A2E12; --erro:#FFB4AB; --erro-2:#4A1512; --off:#8A99AE; --off-2:#2B4A75;
+  --foco:#E2B55B; --asfalto:#16233B; --faixa:rgba(255,255,255,.22);
+  --c1:#3987e5; --c2:#d95926; --c3:#199e70; --c4:#c98500; color-scheme:dark }
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--topo) + 90px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--body)}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.1;margin:0}
+p{margin:0}
+a{color:var(--blue)}
+button{font:inherit;color:inherit}
+[hidden]{display:none !important}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+:focus-visible{outline:3px solid var(--foco);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+/* texto só para leitor de tela */
+.sr{position:absolute !important;width:1px !important;height:1px !important;margin:0 !important;padding:0 !important;overflow:hidden !important;clip-path:inset(50%) !important;white-space:nowrap !important;border:0 !important}
+
+.top{position:sticky;top:0;z-index:9;background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;flex-wrap:wrap;min-height:64px;padding-top:6px;padding-bottom:6px}
+.tutela{display:flex;align-items:center;text-decoration:none;margin-right:auto}
+.tutela img{width:42px;height:42px;border-radius:50%;display:block;margin-right:11px}
+.tutela .t1{display:block;font:400 14px/1 Michroma,var(--display);letter-spacing:.12em;color:var(--ink)}
+.tutela .t2{display:block;font:400 8px/1 Michroma,var(--display);letter-spacing:.5em;color:var(--blue);margin-top:4px}
+.toplink{font:700 15px var(--display);text-decoration:none;color:var(--ink-2);padding:12px;border-radius:8px;border:1px solid var(--line);margin-left:8px;white-space:nowrap}
+.toplink.forte{background:var(--blue);color:var(--paper);border-color:var(--blue)}
+@media (max-width:640px){ .toplink.voltar{display:none} }
+@media (max-width:540px){
+  /* no celular o cabeçalho rola com a página: só os marcos da pista ficam presos no topo (ver medirTopo) */
+  .top{position:static}
+  .top .wrap{padding-top:8px;padding-bottom:8px}
+  .tutela{flex-basis:100%;margin:0 0 8px}
+  .toplink{margin:0 8px 0 0;padding:10px;font-size:14px}
+  .toplink:last-child{margin-right:0}
+}
+
+.hero{padding:30px 0 4px}
+.eyebrow{font:700 13px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+h1{font-size:44px;font-weight:800}
+@media (max-width:560px){ h1{font-size:33px} }
+.lead{font-size:18px;color:var(--ink-2);margin-top:8px;max-width:820px}
+.fonte{display:inline-block;margin-top:14px;font:700 14px/1.3 var(--display);letter-spacing:.03em;color:var(--ink-2);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+.fonte b{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+
+.aviso{border-radius:12px;padding:16px;margin-top:22px;border:1px solid var(--line);background:var(--paper);border-left:6px solid var(--gold)}
+.aviso b{font-family:var(--display);font-size:20px;display:block;margin-bottom:2px}
+.aviso.erro{border-left-color:var(--erro)}
+
+/* a rota do Rali (o calendário) */
+.rota{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;margin-top:20px}
+.rota-topo{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px}
+.rota h2{font-size:24px;margin-right:auto}
+.prox{display:flex;align-items:center;background:var(--amarelo);color:var(--amarelo-ink);border-radius:12px;padding:8px 14px;font:700 15px/1.25 var(--display)}
+.prox b{font-size:28px;line-height:1;color:var(--amarelo-forte);margin-right:10px;font-variant-numeric:tabular-nums}
+.prox small{display:block;font:400 14px/1.2 var(--body);color:var(--amarelo-ink-2)}
+.rota-rol{overflow-x:auto;margin:6px -18px 0;padding:0 18px;scrollbar-width:thin}
+.rota-in{position:relative;min-width:1000px;height:214px}
+.marcos{list-style:none;margin:0;padding:0;position:absolute;inset:0}
+.asfalto,.feito{position:absolute;left:7%;top:52px;height:14px;border-radius:7px}
+.asfalto{right:7%;background:var(--off-2)}
+.asfalto::after{content:"";position:absolute;left:8px;right:8px;top:6px;height:2px;background:repeating-linear-gradient(90deg,var(--off) 0 10px,transparent 10px 20px);opacity:.65}
+.feito{background:linear-gradient(90deg,#C2922A,#F2C94C);width:0;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.pc{position:absolute;top:0;width:108px;margin-left:-54px;text-align:center}
+.pc i{display:block;width:28px;height:28px;border-radius:50%;margin:45px auto 0;border:3px solid var(--off);background:var(--paper);position:relative}
+.pc.ok i{background:#E2B55B;border-color:#E2B55B}
+.pc.ok i::after{content:"";position:absolute;left:8px;top:4px;width:6px;height:11px;border:solid #0B2545;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.pc.alvo i{border-color:var(--gold)}
+@media (prefers-reduced-motion: no-preference){ .pc.alvo i{animation:alvo 1.9s ease-out infinite} }
+@keyframes alvo{0%{box-shadow:0 0 0 0 rgba(226,181,91,.6)}100%{box-shadow:0 0 0 12px rgba(226,181,91,0)}}
+.pc b{display:block;font:800 17px/1 var(--display);margin-top:9px;font-variant-numeric:tabular-nums}
+.pc > span{display:block;font:700 14px/1.15 var(--display);color:var(--ink);margin-top:3px;padding:0 2px}
+.pc small{display:block;font-size:12.5px;line-height:1.15;color:var(--muted);padding:0 3px}
+/* o que ainda não aconteceu fica em cinza */
+.pc.fut b,.pc.fut > span,.pc.fut small{color:var(--muted)}
+.pc.fut b,.pc.fut > span{font-weight:600}
+.pc.fut i{border:3px dashed var(--off);background:var(--paper)}
+.hoje{position:absolute;top:14px;margin-left:-24px;width:48px;text-align:center;font:800 11px/1 var(--display);letter-spacing:.1em;background:var(--ink);color:var(--paper);padding:5px 0;border-radius:5px;transition:left .9s cubic-bezier(.2,.7,.2,1);z-index:2}
+.hoje::after{content:"";position:absolute;left:50%;top:100%;margin-left:-5px;border:5px solid transparent;border-top-color:var(--ink)}
+.trechos{position:absolute;left:7%;right:7%;bottom:0;display:flex}
+.trecho{position:relative;min-width:0;border-top:3px solid var(--off);padding:6px 6px 0 0;margin-right:6px}
+.trecho:last-child{margin-right:0;padding-right:0}
+.trecho b,.trecho span{display:block;font:700 12px/1.1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trecho span{letter-spacing:.04em;color:var(--muted);margin-top:2px}
+.trecho.atual{border-top-color:#E2B55B}
+.trecho.atual b{color:var(--gold)}
+.trecho.fut{border-top-style:dashed}
+.trecho.fut b{color:var(--muted)}
+@media (prefers-reduced-motion: reduce){ .feito,.hoje{transition:none} }
+
+/* etapas */
+.fases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+@media (max-width:720px){ .fases{grid-template-columns:1fr} }
+.fase{display:flex;flex-direction:column;justify-content:flex-start;text-align:left;border:1.5px solid var(--line);background:var(--paper);border-radius:14px;padding:12px 44px 14px 16px;cursor:pointer;position:relative;overflow:hidden}
+.fase small{display:block;font:700 12px/1.1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.fase b{display:block;font:800 24px/1.1 var(--display);margin-top:5px}
+.fase span{display:block;font-size:14.5px;color:var(--ink-2);margin-top:3px}
+.fase[aria-pressed="true"]{border-color:var(--ink)}
+.fase[aria-pressed="true"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,#C2922A,#F2C94C)}
+/* etapa que ainda não começou: cinza, tracejada e com cadeado */
+.fase.fechada{background:transparent;border-style:dashed;border-color:var(--off)}
+.fase.fechada b,.fase.fechada small,.fase.fechada span{color:var(--muted)}
+.fase.fechada b{font-weight:700}
+.fase.fechada[aria-pressed="true"]{border-color:var(--muted)}
+.fase.fechada[aria-pressed="true"]::after{background:var(--off)}
+.fase .cad{position:absolute;right:14px;top:13px;width:18px;height:18px;color:var(--off)}
+.fase .feito-ic{position:absolute;right:13px;top:12px;width:21px;height:21px;border-radius:50%;background:var(--ok-2);color:var(--ok);font:800 13px/21px var(--display);text-align:center;font-style:normal}
+
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
+@media (max-width:900px){ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 18px 16px;min-width:0}
+.kpi .rot{font:700 13px/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kpi .num{font:800 44px/1 var(--display);margin-top:8px;overflow-wrap:anywhere}
+.kpi .num small{font-size:21px;color:var(--muted);font-weight:700}
+.kpi .num.nome{font-size:30px;line-height:1.1}
+.kpi .det{color:var(--ink-2);font-size:15px;margin-top:5px}
+.medidor{height:8px;border-radius:4px;background:var(--off-2);overflow:hidden;margin-top:10px}
+.medidor i{display:block;height:100%;border-radius:4px;background:var(--c1);transition:width .7s ease}
+
+/* indicadores: listas com barras (CSS puro, uma cor só) */
+.indic-det{margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:0 18px}
+.indic-det summary{font:700 22px var(--display);padding:13px 0;cursor:pointer;list-style:none;display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px}
+.indic-det summary::-webkit-details-marker{display:none}
+.indic-det summary::before{content:"";width:9px;height:9px;border:solid var(--ink-2);border-width:0 2.5px 2.5px 0;transform:rotate(-45deg);margin:0 4px 0 2px;flex:none;transition:transform .2s}
+.indic-det[open] summary::before{transform:rotate(45deg);margin-top:-4px}
+.indic-det summary small{font:400 14.5px var(--body);color:var(--muted)}
+.indic-det[open] summary{border-bottom:1px solid var(--line)}
+.indic{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0 28px;padding:2px 0 12px}
+@media (max-width:900px){ .indic{grid-template-columns:1fr} }
+.indic .col{min-width:0}
+.painel{padding:12px 0 6px}
+.painel h3{font-size:19px}
+.painel .sub{font-size:14px;color:var(--muted);margin:2px 0 4px}
+.barras{list-style:none;margin:0;padding:0}
+.barras li{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 36px;align-items:center;gap:4px 10px;padding:6px 0;border-top:1px solid var(--line)}
+.barras li:first-child{border-top:0}
+.barras .rot{font-size:14.5px;line-height:1.2;color:var(--ink-2);min-width:0}
+.barras .rot b{color:var(--ink);font-weight:600}
+.barras .rot em{font-style:normal;color:var(--muted);font-size:13px}
+.barras .barra{display:block;height:12px;border-radius:0 6px 6px 0;background:var(--off-2);overflow:hidden}
+.barras .barra i{display:block;height:100%;background:var(--c1);border-radius:0 6px 6px 0}
+.barras .qtd{font:800 18px/1 var(--display);text-align:right;font-variant-numeric:tabular-nums}
+.barras li.zero .qtd{color:var(--muted);font-weight:600}
+@media (max-width:560px){
+  .barras li{grid-template-columns:minmax(0,1fr) 36px}
+  .barras .rot{grid-column:1/-1}
+  .barras .barra{grid-row:2;grid-column:1}
+  .barras .qtd{grid-row:2;grid-column:2}
+}
+
+.secao{margin-top:30px;display:flex;align-items:flex-end;flex-wrap:wrap;gap:8px 14px}
+.secao h2{font-size:30px;margin-right:auto}
+.secao.menor{margin-top:22px}
+.secao.menor h3{font-size:22px;margin-right:auto;color:var(--ink-2)}
+.conta{color:var(--muted);font-size:15px}
+.lembrete{margin-top:10px;background:var(--amarelo);color:var(--amarelo-ink);border-left:6px solid var(--gold);border-radius:0 12px 12px 0;padding:11px 14px;font-size:15.5px}
+.lembrete b{font-family:var(--display);font-size:16.5px}
+.filtros{display:flex;flex-wrap:wrap;align-items:center;margin-top:12px}
+.filtros input{flex:1;min-width:180px;font:400 16px var(--body);color:var(--ink);background:var(--paper);border:1.5px solid var(--off);border-radius:10px;padding:10px 12px;min-height:44px;margin:0 10px 8px 0}
+.filtros input::placeholder{color:var(--muted);opacity:1}
+.fchip{font:700 15px var(--display);border:1.5px solid var(--line);background:var(--paper);color:var(--ink-2);border-radius:999px;padding:9px 14px;min-height:44px;margin:0 8px 8px 0;cursor:pointer}
+.fchip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.filtros select{font:700 15px var(--display);color:var(--ink-2);background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:0 34px 0 14px;min-height:44px;margin:0 8px 8px 0;cursor:pointer;max-width:100%;min-width:0;text-overflow:ellipsis;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%235F6F88' stroke-width='2' d='M3 6l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:14px}
+.filtros select.ativo{background-color:var(--ink);color:var(--paper);border-color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23ffffff' stroke-width='2' d='M3 6l5 5 5-5'/%3E%3C/svg%3E")}
+/* no tema escuro o fundo do select ativo (--ink) é quase branco: a seta precisa ser escura (var() não funciona dentro do data-URI) */
+:root[data-theme="dark"] .filtros select.ativo{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%230B2545' stroke-width='2' d='M3 6l5 5 5-5'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .filtros select.ativo{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%230B2545' stroke-width='2' d='M3 6l5 5 5-5'/%3E%3C/svg%3E")} }
+@media (max-width:560px){ .filtros select{flex-basis:100%;margin-right:0} }
+.modo{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--paper)}
+.modo button{border:0;background:transparent;padding:9px 16px;min-height:44px;font:700 15px var(--display);cursor:pointer;color:var(--ink-2)}
+.modo button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.modo button:focus-visible{outline-offset:-3px;box-shadow:inset 0 0 0 6px var(--paper)}
+.nota-selos{font-size:14px;color:var(--muted);margin:0 0 6px}
+.postos{display:none;font-size:12px;line-height:1.3;color:var(--ink-2);margin:0;padding:6px 12px 4px}
+
+/* a pista: uma raia por equipe, cada uma com o seu carro */
+.corrida{margin-top:8px;border-radius:14px;overflow:hidden;overflow:clip;border:1px solid var(--line);background:var(--paper)}
+.corrida-topo{position:sticky;top:var(--topo);z-index:3;background:var(--paper)}
+.corrida-cab,.raia{display:grid;grid-template-columns:290px minmax(0,1fr)}
+.corrida.com-valor .corrida-cab,.corrida.com-valor .raia{grid-template-columns:290px minmax(0,1fr) 104px}
+.corrida-cab{align-items:end;padding:10px 0 7px}
+.marcas{position:relative;height:16px;margin:0 36px}
+.marcas span{position:absolute;bottom:0;transform:translateX(-50%);font:700 12px/1.1 var(--display);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.marcas span.ini{transform:none}
+.marcas span.fim{transform:translateX(-100%);color:var(--gold)}
+.marcas b{font:inherit}
+.marcas .c,.marcas .n{display:none}
+.zebra{height:6px;margin-left:290px;background:repeating-linear-gradient(90deg,var(--zebra) 0 12px,var(--bandeira) 12px 24px)}
+.corrida.com-valor .zebra{margin-right:104px}
+.raia{position:relative;width:100%;border:0;background:transparent;padding:0;text-align:left;cursor:pointer;align-items:stretch;text-decoration:none;color:inherit}
+.raia:focus-visible{outline:none}
+.raia:focus-visible::after{content:"";position:absolute;inset:0;border:3px solid var(--foco);box-shadow:inset 0 0 0 2px var(--paper);pointer-events:none;z-index:4}
+.raia-nome{padding:6px 12px 6px 16px;min-width:0;display:flex;align-items:center;border-top:1px solid var(--line)}
+.raia:hover .raia-nome,.raia:hover .raia-valor{background:var(--bg)}
+.raia-pos{flex:none;width:36px;font:800 20px/1 var(--display);font-style:normal;font-variant-numeric:tabular-nums}
+.raia-txt{display:block;min-width:0}
+.raia-txt b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font:700 17px/1.15 var(--display);overflow:hidden;text-overflow:ellipsis}
+.raia-txt small{display:block;font-size:13px;line-height:1.25;color:var(--muted)}
+.raia.fora .raia-txt b{color:var(--muted);font-weight:600}
+.raia-pista{display:block;position:relative;background:var(--asfalto);min-height:46px;border-top:1px dashed var(--faixa)}
+.raias > .item:first-child .raia-pista,.raias > .item:first-child .raia-nome,.raias > .item:first-child .raia-valor{border-top:0}
+/* a bandeira quadriculada da chegada: cores fixas, iguais nos dois temas */
+.raia-pista::after{content:"";position:absolute;right:0;top:0;bottom:0;width:12px;background:var(--bandeira);background:conic-gradient(var(--bandeira) 25%,var(--bandeira-escuro) 0 50%,var(--bandeira) 0 75%,var(--bandeira-escuro) 0) 0 0/8px 8px}
+.raia-eixo{display:block;position:absolute;left:36px;right:36px;top:0;bottom:0}
+.raia-eixo > i{position:absolute;top:0;bottom:0;width:0;border-left:2px dotted var(--faixa)}
+.raia-eixo > i.largada{border-left-style:solid}
+.rastro{position:absolute;left:0;top:50%;height:8px;margin-top:-4px;display:flex;gap:2px;width:0;overflow:hidden;transition:width 1.1s cubic-bezier(.3,.8,.3,1)}
+.rastro i{display:block;height:100%;min-width:0}
+.raia-carro{position:absolute;top:50%;left:calc(var(--p,0) * 100%);transform:translate(-50%,-50%);transition:left 1.1s cubic-bezier(.3,.8,.3,1);line-height:0;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+.raia-carro svg{display:block}
+/* na Final o carro vai à frente do rastro, para não cobrir o último trecho */
+.com-rastro .raia-carro{transform:translate(2px,-50%)}
+.com-rastro .raia-eixo{right:84px}
+.com-rastro .marcas{margin-right:84px}
+@media (prefers-reduced-motion: reduce){ .raia-carro,.rastro,.medidor i{transition:none} }
+.raia-valor{display:flex;flex-direction:column;justify-content:center;align-items:flex-end;padding:0 14px 0 8px;border-top:1px solid var(--line);font:800 23px/1 var(--display);font-variant-numeric:tabular-nums}
+.raia-valor small{font:700 11px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.selo-mini{font-size:13px;margin-left:2px}
+@media (min-width:861px) and (max-width:1020px){
+  .corrida-cab,.raia{grid-template-columns:230px minmax(0,1fr)}
+  .corrida.com-valor .corrida-cab,.corrida.com-valor .raia{grid-template-columns:230px minmax(0,1fr) 92px}
+  .zebra{margin-left:230px} .corrida.com-valor .zebra{margin-right:92px}
+}
+@media (max-width:1020px){ .marcas.duas{height:33px} .marcas.duas span:nth-child(odd){bottom:17px} }
+@media (max-width:940px){ .marcas .l{display:none} .marcas .c{display:inline} }
+@media (max-width:860px){
+  .corrida-cab,.corrida.com-valor .corrida-cab{display:block;padding:8px 0 6px}
+  .corrida-cab > span{display:none}
+  .marcas{margin:0 34px 0 30px}
+  .com-rastro .marcas{margin-right:76px}
+  .zebra,.corrida.com-valor .zebra{margin-left:0;margin-right:0}
+  .raia,.corrida.com-valor .raia{grid-template-columns:minmax(0,1fr) auto}
+  .raia-nome{grid-row:1;grid-column:1/-1;padding:8px 12px 5px}
+  .corrida.com-valor .raia-nome{grid-column:1}
+  .raia-valor{grid-row:1;grid-column:2;flex-direction:row;align-items:baseline;padding:8px 12px 5px 6px}
+  .raia-valor small{margin:0 0 0 5px}
+  .raia-pista{grid-row:2;grid-column:1/-1;border-top:0;min-height:40px}
+  .raia-eixo{left:30px;right:34px}
+  .com-rastro .raia-eixo{right:76px}
+  .raia-carro svg{width:40px;height:20px}
+}
+@media (max-width:380px){ .marcas.numerar .c{display:none} .marcas.numerar .n{display:inline} .postos{display:block} }
+
+/* cards das equipes */
+.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:6px}
+@media (max-width:1000px){ .grade{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:640px){ .grade{grid-template-columns:1fr} }
+.grade > .item{display:flex}
+.eq{width:100%;background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--off);border-radius:14px;padding:14px 16px 14px;display:flex;flex-direction:column;text-align:left;position:relative}
+.eq.s-ok{border-top-color:var(--ok)} .eq.s-wait{border-top-color:var(--wait)} .eq.s-erro{border-top-color:var(--erro)}
+.eq .cab{display:flex;align-items:flex-start}
+.eq .cab > span:first-child{display:block;margin-right:auto;min-width:0}
+.eq .id{display:block;font:700 13px var(--display);color:var(--muted);letter-spacing:.06em}
+.eq .tit{display:block;font:700 23px/1.1 var(--display);margin:3px 0 2px;overflow-wrap:anywhere}
+.eq .sub-nome{display:block;font-size:13px;color:var(--muted);margin-top:-1px}
+.eq .gente{display:block;font:700 13.5px var(--display);color:var(--ink-2);margin:2px 0 4px}
+.eq .des{font-size:14.5px;line-height:1.3;color:var(--ink-2);margin:4px 0 2px}
+.eq .des b{color:var(--ink)}
+.eq .garagem{flex:none;margin:-2px -2px 0 10px;line-height:0;filter:drop-shadow(0 3px 3px rgba(0,0,0,.28))}
+.st{display:flex;align-items:flex-start;font-size:15.5px;line-height:1.3;margin-top:7px;color:var(--ink-2)}
+.st i{width:21px;height:21px;border-radius:50%;flex:none;margin-right:9px;font:800 13px/21px var(--display);text-align:center;font-style:normal}
+.st b{color:var(--ink);font-weight:700}
+.st.ok i{background:var(--ok-2);color:var(--ok)} .st.wait i{background:var(--wait-2);color:var(--wait)}
+.st.pend i{background:var(--off-2);color:var(--ink-2)} .st.erro i{background:var(--erro-2);color:var(--erro)}
+.mimos{display:flex;flex-wrap:wrap;margin-top:8px}
+.mimo{font:700 12.5px/1 var(--display);letter-spacing:.03em;border-radius:999px;padding:6px 9px;margin:4px 6px 0 0;background:var(--blue-2);color:var(--ink)}
+.eq .abrir{margin-top:auto;padding-top:12px;font:700 15px var(--display);color:var(--blue);display:inline-flex;align-items:center;text-decoration:none;align-self:flex-start}
+.eq .abrir svg{width:15px;height:15px;margin-left:7px;flex:none}
+.eq .abrir:hover{text-decoration:underline}
+
+/* listas de resultado */
+.legenda{display:flex;flex-wrap:wrap;margin-top:10px}
+.legenda span{display:inline-flex;align-items:center;font-size:14.5px;color:var(--ink-2);margin:4px 16px 0 0}
+.legenda i{width:12px;height:12px;border-radius:3px;margin-right:7px;display:inline-block}
+.rank{margin-top:10px;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.lin{display:grid;grid-template-columns:46px 50px minmax(0,1.05fr) minmax(0,1.3fr) 84px 168px;align-items:center;gap:6px 12px;padding:10px 16px;border:0;border-top:1px solid var(--line);background:var(--paper);cursor:pointer;width:100%;text-align:left;position:relative;text-decoration:none;color:inherit}
+.rank > .item:first-child .lin{border-top:0}
+.lin:hover{background:var(--bg)}
+.lin:focus-visible{outline-offset:-3px;box-shadow:inset 0 0 0 6px var(--paper)}
+.pos{font:800 22px/1 var(--display);color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
+.lin.dentro .pos{color:var(--ink)}
+.avatar{line-height:0;filter:drop-shadow(0 2px 2px rgba(0,0,0,.28))}
+.quem{display:block;min-width:0}
+.quem b{display:block;font:700 19px/1.15 var(--display);overflow-wrap:anywhere}
+.quem small{display:block;font-size:13.5px;color:var(--muted);line-height:1.25}
+.lin.fora .quem b{color:var(--muted);font-weight:600}
+.grafico{display:block;min-width:0}
+.traco{display:block;height:12px;background:var(--off-2);border-radius:0 4px 4px 0}
+.traco i{display:block;height:100%;background:var(--c1);border-radius:0 4px 4px 0}
+.pilha{display:flex;gap:2px;height:12px}
+.pilha i{display:block;height:100%;min-width:0}
+.pilha b{display:block;height:100%;min-width:0;background:var(--off-2);border-radius:0 4px 4px 0}
+.partes{display:block;font-size:13px;color:var(--muted);margin-top:5px;line-height:1.2}
+.nota-n{display:block;font:800 26px/1 var(--display);text-align:right;font-variant-numeric:tabular-nums}
+.nota-n small{display:block;font:700 11px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.selo{display:inline-flex;align-items:center;font:700 13.5px/1 var(--display);letter-spacing:.03em;border-radius:999px;padding:7px 11px;white-space:nowrap}
+.selo.ok{background:var(--ok-2);color:var(--ok)} .selo.pend{background:var(--off-2);color:var(--ink-2)}
+.selo.wait{background:var(--wait-2);color:var(--wait)} .selo.erro{background:var(--erro-2);color:var(--erro)}
+.fim{display:block;justify-self:end}
+.corte{display:flex;align-items:center;padding:9px 16px;background:var(--amarelo);font:700 13px/1.2 var(--display);letter-spacing:.09em;text-transform:uppercase;color:var(--amarelo-forte);border-top:1px solid var(--line)}
+.corte::before,.corte::after{content:"";flex:1;height:2px;background:repeating-linear-gradient(90deg,currentColor 0 8px,transparent 8px 16px);opacity:.6}
+.corte span{margin:0 12px;text-align:center}
+.corte.cinza{background:var(--off-2);color:var(--ink-2)}
+.aviso-empate{margin-top:10px;font-size:15px;color:var(--ink-2);background:var(--wait-2);border-radius:10px;padding:9px 12px}
+/* só a classificação (sem posição, barra nem nota) */
+.rank.so-selo .lin{grid-template-columns:50px minmax(0,1fr) auto}
+.rank.so-selo .pos,.rank.so-selo .grafico,.rank.so-selo .nota-n{display:none}
+@media (min-width:861px){
+  .rank.so-selo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rank.so-selo > .item:nth-child(2) .lin{border-top:0}
+  .rank.so-selo > .item:nth-child(odd) .lin{border-right:1px solid var(--line)}
+}
+@media (max-width:860px){
+  .lin{grid-template-columns:34px 46px minmax(0,1fr) auto;padding:10px 12px;gap:6px 10px}
+  .lin .pos{grid-column:1;grid-row:1}
+  .lin .avatar{grid-column:2;grid-row:1}
+  .lin .quem{grid-column:3;grid-row:1}
+  .lin .nota-n{grid-column:4;grid-row:1}
+  .lin .grafico{grid-column:1/-1;grid-row:2}
+  .lin .fim{grid-column:1/-1;grid-row:3;justify-self:start}
+  .lin .grafico:empty,.lin .nota-n:empty{display:none}
+  .rank.so-selo .lin{grid-template-columns:46px minmax(0,1fr) auto}
+  .rank.so-selo .lin .avatar{grid-column:1}
+  .rank.so-selo .lin .quem{grid-column:2}
+  .rank.so-selo .lin .fim{grid-column:3;grid-row:1;justify-self:end}
+}
+
+/* pódio: o degrau é dado pelo topo, e não pelo tamanho do nome */
+.podio{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:12px;align-items:stretch;margin-top:14px}
+.deg{background:var(--paper);border:1px solid var(--line);border-radius:16px 16px 0 0;text-align:center;padding:16px 12px 18px;position:relative;overflow:hidden}
+.deg::before{content:"";position:absolute;left:0;right:0;top:0;height:6px}
+.deg.p2{margin-top:26px} .deg.p3{margin-top:46px}
+.deg.p1::before{background:linear-gradient(90deg,#C2922A,#F2C94C)} .deg.p2::before{background:#B8C4D6} .deg.p3::before{background:#C98A5B}
+.deg .lugar{font:800 15px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.deg .garagem{margin:12px auto 0;line-height:0;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}
+.deg .garagem svg{margin:0 auto;display:block}
+.deg h3{font-size:26px;margin-top:10px;overflow-wrap:anywhere}
+.deg .num{font:800 54px/1 var(--display);margin-top:8px}
+.deg.p1 .num{color:var(--gold)}
+.deg .pts{font:700 16px var(--display);color:var(--ink-2);margin-top:2px}
+.deg .premio{display:inline-block;margin-top:10px;font:800 18px/1 var(--display);background:var(--amarelo);color:var(--amarelo-forte);border-radius:999px;padding:8px 14px}
+@media (max-width:640px){ .podio{grid-template-columns:1fr} .deg{border-radius:16px;margin-top:0 !important} .deg.p1{order:-1} }
+
+/* os mesmos números em tabela */
+.tabela{margin-top:12px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:0 16px}
+.tabela summary{font:700 16px var(--display);padding:13px 0;cursor:pointer}
+.tabela .rolagem{overflow-x:auto;margin:0 -16px;padding:0 16px 14px}
+.tabela table{border-collapse:collapse;width:100%;min-width:540px;font-size:15px}
+.tabela th,.tabela td{text-align:right;padding:7px 8px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tabela th[scope="row"]{text-align:left;white-space:normal;font-weight:600}
+.tabela thead th{border-top:0;font:700 12.5px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tabela thead th:first-child{text-align:left}
+.tabela td:last-child{font-weight:700}
+
+.fechado{margin-top:14px;background:transparent;border:1.5px dashed var(--off);border-radius:14px;padding:26px 18px;text-align:center;color:var(--muted)}
+.fechado b{display:block;font:800 24px var(--display);color:var(--ink-2);margin-bottom:4px}
+
+.regras{margin-top:34px}
+.regras h2{font-size:26px;margin-bottom:10px}
+.regras details{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin-top:8px}
+.regras summary{font:700 18px var(--display);padding:13px 0;cursor:pointer}
+.regras details p,.regras details li{color:var(--ink-2);font-size:16px}
+.regras details ol,.regras details ul{margin:0 0 14px;padding-left:22px}
+.regras details p{margin-bottom:12px}
+.nota{color:var(--muted);font-size:14px;margin-top:16px}
+footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+
+/* dica ao passar o mouse (notas por instituição, partes da pontuação) */
+.dica{position:fixed;z-index:30;pointer-events:none;background:var(--ink);color:var(--paper);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.35;max-width:280px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.dica b{display:block;font:700 15px var(--display);margin-bottom:4px}
+.dica span{display:flex;align-items:center}
+.dica span i{width:10px;height:10px;border-radius:3px;margin-right:7px;flex:none}
+.dica span em{margin-left:auto;padding-left:14px;font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+
+<header class="top" id="topo"><div class="wrap">
+  <a class="tutela" href="/" title="Tutela Tech">
+    <img src="/assets/emblema.png" alt="" width="42" height="42">
+    <span><span class="t1">TUTELA</span><span class="t2">TECH</span></span>
+  </a>
+  <a class="toplink voltar" href="/rali/">← Rali</a>
+  <a class="toplink" href="/rali/equipes/">Confira sua equipe</a>
+  <a class="toplink" href="/rali/edital/">Edital</a>
+  <a class="toplink forte" href="/rali/entrega/">Área da equipe</a>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <p class="eyebrow">Ranking informativo · Rali de Inovação 2ª edição</p>
+    <h1>A corrida das equipes</h1>
+    <p class="lead">Acompanhe a corrida: a rota do Rali, onde cada equipe está em cada etapa e os números da competição.</p>
+    <p class="fonte" id="fonte" hidden></p>
+  </div>
+
+  <div class="aviso erro" id="aviso-erro" role="alert" hidden><b>Os dados do ranking não carregaram.</b>Tente de novo mais tarde. Enquanto isso, a lista das submissões habilitadas está na <a href="/rali/edital/#habilitadas">página do Edital</a>.</div>
+
+  <div id="conteudo" hidden>
+    <section class="rota" aria-label="A rota do Rali">
+      <div class="rota-topo">
+        <h2>A rota do Rali</h2>
+        <div class="prox" id="prox"></div>
+      </div>
+      <div class="rota-rol" id="rota-rol"><div class="rota-in" id="rota-in"></div></div>
+    </section>
+
+    <div class="fases" role="group" aria-label="Etapas do Rali" id="fases"></div>
+    <div class="kpis" id="kpis"></div>
+    <div id="indic"></div>
+    <div id="quadro"></div>
+
+    <section class="regras">
+      <h2>Como funciona cada etapa</h2>
+      <details><summary>Etapa 1 · Classificatória — classifica ou não classifica</summary>
+        <p>O caminho de cada equipe, nesta ordem:</p>
+        <ol>
+          <li>o líder entrou na Área da equipe e deu ciência do <a href="/rali/edital/">Edital</a> (declarou, em nome da equipe, que leu e está ciente das regras);</li>
+          <li>a equipe enviou, pela Área da equipe, o termo de autorização de uso de imagem de cada integrante (menor de 18 anos: assinado também pelo responsável), e a Comissão Organizadora conferiu os termos;</li>
+          <li>a partir de 15/12/2026, a entrega ficou liberada para todas as equipes, mesmo com termos pendentes (Complemento nº 1, nº 12). O integrante sem termo validado até o prazo foi desligado da equipe, sem desclassificá-la: a submissão continuou valendo para a habilitação se a equipe ficou com pelo menos 2 integrantes (Edital, item 5.4.1, acrescentado pelo Complemento nº 1);</li>
+          <li>a equipe fez a entrega única até 21/12/2026, às 23h59 (prazo prorrogado duas vezes pela Comissão; Complemento nº 1, nº 12): link do vídeo pitch (até 5 minutos, na horizontal, no YouTube como “Não listado”), PM Canvas, resumo da solução e apresentação do protótipo.</li>
+        </ol>
+        <p>Para ser habilitada, a entrega precisa estar completa, com os arquivos legíveis e no formato pedido; o vídeo, o PM Canvas, o resumo e o protótipo precisam tratar da mesma dor e da mesma solução; a proposta precisa responder a uma dor real; o resumo diz quais ferramentas de inteligência artificial foram usadas, se houver; e não pode haver dados pessoais de terceiros, informações sigilosas sem autorização nem conteúdo impróprio (Edital, 5.5). A Comissão conferiu as entregas e publicou a lista das submissões habilitadas em 22/12/2026, na <a href="/rali/edital/#habilitadas">página do Edital</a>; o prazo de recurso contra a lista, inclusive contra o desligamento de integrante, vai até 29/12/2026, às 23h59, por e-mail à Comissão Organizadora, com resposta até 08/01/2027 (Complemento nº 1, itens 7.16 a 7.18).</p>
+        <p>Nesta etapa não há pontos acumulados no ranking: até 12/02/2027, os avaliadores do SENAI Toledo, do Biopark e da IguassuTec dão uma nota de 0 a 100 a cada entrega habilitada, e a média das três instituições (se faltar a nota de uma delas, vale a média das outras) serve só para definir as 20 equipes que seguem para a Semifinal. Essa nota não é levada para as etapas seguintes. O que os avaliadores olham, com o peso de cada critério na nota:</p>
+        <ul><li>Entendimento da dor — peso 25</li><li>Qualidade da solução — peso 25</li><li>Protótipo e plano de execução — peso 20</li><li>Aplicabilidade na indústria — peso 15</li><li>Comunicação e coerência — peso 15</li></ul>
+        <p>O resultado preliminar sai em 16/02/2027: a lista das 20 semifinalistas, sem notas e sem ordem (cada líder recebe as notas da sua equipe); recursos até 19/02/2027, às 23h59. A lista final das semifinalistas sai até 23/02/2027, e a divulgação, com a entrega do kit, acontece no evento de 24/02/2027, às 19h. Empate na 20ª vaga: a Comissão forma uma banca para decidir (Edital, 7.5).</p></details>
+      <details><summary>Etapa 2 · Semifinal — até 15 finalistas</summary>
+        <p>De 25/02 a 23/03/2027, cada equipe faz no mínimo 3 mentorias online, uma por semana (a equipe conta como presente com pelo menos metade dos integrantes). Até 24/03/2027, às 23h59, envia a entrega da Semifinal, que também é única: novo vídeo pitch, vídeo do protótipo, Canvas de Mercado e Formulário de Avanço da Solução.</p>
+        <p>A nota da etapa junta 80% da avaliação da entrega e 20% da média das notas dadas pelos mentores, e define até 15 finalistas, divulgadas em 06/04/2027. Quem não fizer as 3 mentorias não pode ir à Final. Empate na última vaga: decidido por banca (Edital, 7.8).</p></details>
+      <details><summary>Etapa 3 · Grande Final — aqui os pontos somam (até 100)</summary>
+        <ul><li>Mentorias: até 20 pontos — são 6 no total (3 na Semifinal e 3 na Final); quem fizer menos recebe pontos proporcionais, e as mentorias extras não aumentam esta parte</li><li>Workshops: 10 pontos por workshop com a presença da equipe (pelo menos metade dos integrantes), até 20</li><li>Engajamento: até 10 pontos, atribuídos pela Comissão Organizadora</li><li>Banca Final: até 50 pontos (5 perguntas, de 0 a 10 cada)</li></ul>
+        <p>A Grande Final é em 13/05/2027, à noite, na INSIDE Sistemas: pitch ao vivo, protótipo em funcionamento e perguntas da Banca; o resultado e a premiação saem no mesmo dia. Empate: vale a maior nota da Banca Final; depois, a maior nota na pergunta sobre a solução; depois, decisão fundamentada da Banca Final (Edital, 7.11).</p></details>
+      <details><summary>Selos simbólicos — 🏁 Largou na frente · ⏱ Sem correria</summary>
+        <p>Os selos que aparecem na pista e nos cards são só reconhecimentos simbólicos: não valem pontos, não entram na avaliação e não mudam a ordem de nada (Edital, 5.18).</p>
+        <ul><li><b>🏁 Largou na frente</b>: as 5 primeiras equipes a fazer a entrega única da Classificatória (ordem de chegada da entrega).</li><li><b>⏱ Sem correria</b>: entrega feita com mais de 3 dias de folga em relação ao prazo original, 15/12/2026, às 23h59 — ou seja, até 12/12/2026, às 23h59.</li></ul></details>
+    </section>
+    <p class="nota" id="nota-fim">O ranking é informativo: valem como resultado oficial somente as listas homologadas e divulgadas pela Comissão Organizadora nas datas do cronograma (Edital, item 5.17). A lista das submissões habilitadas foi publicada em <span id="lista-em">22/12/2026</span>; <span id="recurso">cabe recurso contra ela, inclusive contra o desligamento de integrante, até 29/12/2026, às 23h59, por e-mail à Comissão Organizadora (endereço na <a href="/rali/edital/#habilitadas">página do Edital</a>); a resposta sai até 08/01/2027, e a lista pode mudar com os recursos (Complemento nº 1, itens 7.16 a 7.18)</span>. No Edital, as etapas se chamam “fases” e a entrega se chama “submissão”. Por proteção de dados (LGPD), aparecem só o código e o nome da equipe (quando ela autorizou a divulgação), o desafio escolhido, o número de integrantes e a data da entrega: nenhum dado pessoal e nenhum link para os vídeos ou arquivos das equipes.</p>
+  </div>
+</main>
+
+<footer><div class="wrap">Rali de Inovação · 2ª Edição · SENAI Toledo · IguassuTec · Biopark · INSIDE Sistemas</div></footer>
+
+<div class="dica" id="dica" role="tooltip" hidden></div>
+
+<script src="carros.js?v=20261222-1"></script>
+<script src="dados.js?v=20261222-1910"></script>
+<script>
+(function(){
+  'use strict';
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s === undefined || s === null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
+  function tem(v){ return v !== null && v !== undefined; }
+  function num(v, casas){ return Number(v).toFixed(casas === undefined ? 1 : casas).replace('.', ','); }
+  function um(v){ return Math.round(v * 10) / 10; }
+  function plural(n, umTexto, varios){ return n + ' ' + (n === 1 ? umTexto : varios); }
+  function d2(n){ return ('0' + n).slice(-2); }
+  // datas sempre no horário de Brasília (sem horário de verão), seja qual for o fuso do aparelho
+  function diaMes(t){ var d = new Date(t - 3 * 3600000); return d2(d.getUTCDate()) + '/' + d2(d.getUTCMonth() + 1); }
+  function hora(t){ var d = new Date(t - 3 * 3600000); return d2(d.getUTCHours()) + ':' + d2(d.getUTCMinutes()); }
+  function diaBRT(t){ return Math.floor((t - 3 * 3600000) / 86400000); }
+  function maiuscula(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+  function param(k){ var m = location.search.match(new RegExp('[?&]' + k + '=([^&#]*)')); try { return m ? decodeURIComponent(m[1]) : ''; } catch (x) { return ''; } }
+  function limpa(s){ s = String(s || ''); if (s.normalize) s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); return s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
+  // número do carro: a parte numérica do código, sem zeros à esquerda (EQ-03 → 3, EQ-48 → 48, EQ-103 → 103)
+  function numeroCarro(e){ var d = String(e.id).replace(/\D/g, ''); return d ? String(parseInt(d, 10)) : ''; }
+  function carro(e, largura, opcoes){ return typeof carroSvg === 'function' ? carroSvg(e.k, largura, opcoes || {}) : ''; }
+  var CADEADO = '<svg class="cad" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M4.6 7V4.9a3.4 3.4 0 0 1 6.8 0V7"/><rect x="2.6" y="7" width="10.8" height="7.4" rx="1.6" fill="currentColor"/></svg>';
+  var SETA = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 8h10M9 4l4 4-4 4"/></svg>';
+
+  // tema: segue o aparelho; ?tema=dark|light só para conferência
+  var tema = param('tema'); if (tema === 'dark' || tema === 'light') document.documentElement.setAttribute('data-theme', tema);
+
+  // altura do cabeçalho preso no topo (os links podem quebrar de linha): os cabeçalhos da pista grudam logo abaixo dele;
+  // quando o cabeçalho rola com a página (celular), a altura é zero
+  function medirTopo(){ var t = $('topo'), h = getComputedStyle(t).position === 'sticky' ? (t.offsetHeight || 64) : 0; document.documentElement.style.setProperty('--topo', h + 'px'); }
+  medirTopo(); window.addEventListener('resize', medirTopo);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(medirTopo);
+
+  // os dados vêm de dados.js (gerado da planilha a cada publicação); sem ele, a página avisa e para por aqui
+  var R = window.RANKING;
+  if (!R || !R.equipes || !R.equipes.length) { $('aviso-erro').hidden = false; return; }
+
+  // marcos do cronograma (Edital e Complemento nº 1, de 22/12/2026), horário de Brasília.
+  // Prazo: vale o relógio. Divulgação: vale a publicação pela Comissão (pub), não a data.
+  var MARCOS = [
+    { id:'insc',  tipo:'prazo', t:Date.parse('2026-11-27T23:59:00-03:00'), nome:'Inscrições', det:'encerradas', hora:'23h59', alvo:'o fim das inscrições' },
+    { id:'ent1',  tipo:'prazo', t:Date.parse('2026-12-21T23:59:00-03:00'), nome:'Entrega única', det:'da Classificatória', hora:'23h59', alvo:'a entrega única da Classificatória' },
+    { id:'hab',   tipo:'divulgacao', pub:'hab', t:Date.parse('2026-12-22T00:00:00-03:00'), nome:'Habilitadas', det:'lista publicada', alvo:'a lista das habilitadas', quando:'22/12/2026' },
+    { id:'aval',  tipo:'prazo', t:Date.parse('2027-02-12T23:59:00-03:00'), pre:'até ', nome:'Avaliação', longo:'Avaliação da Classificatória', det:'da Classificatória', alvo:'o fim da avaliação da Classificatória', quando:'até 12/02/2027' },
+    { id:'prel',  tipo:'divulgacao', pub:'prel', t:Date.parse('2027-02-16T00:00:00-03:00'), nome:'Resultado preliminar', det:'lista das 20 · recursos até 19/02', alvo:'o resultado preliminar da Classificatória', quando:'16/02/2027' },
+    { id:'semi',  tipo:'divulgacao', pub:'semi', t:Date.parse('2027-02-24T19:00:00-03:00'), nome:'Semifinalistas', det:'lista final até 23/02 · evento e kit, 19h', alvo:'a divulgação das 20 semifinalistas', quando:'24/02/2027, às 19h' },
+    { id:'ent2',  tipo:'prazo', t:Date.parse('2027-03-24T23:59:00-03:00'), nome:'Entrega única', det:'da Semifinal', hora:'23h59', alvo:'a entrega única da Semifinal' },
+    { id:'fin',   tipo:'divulgacao', pub:'fin', t:Date.parse('2027-04-06T00:00:00-03:00'), nome:'Finalistas', det:'até 15 · ao vivo', alvo:'a divulgação das finalistas', quando:'06/04/2027' },
+    { id:'final', tipo:'divulgacao', pub:'final', t:Date.parse('2027-05-13T19:00:00-03:00'), nome:'Grande Final', det:'à noite, na INSIDE Sistemas', alvo:'a Grande Final', quando:'13/05/2027, à noite' }
+  ];
+  var I_ENT1 = 1, I_AVAL = 3, I_ENT2 = 6;
+  var FIM_AVAL_C = MARCOS[I_AVAL].t;
+  var FIM_RECURSO_HAB = Date.parse('2026-12-29T23:59:00-03:00');
+  var FIM_RESPOSTA_HAB = Date.parse('2027-01-08T23:59:00-03:00'); // resposta aos recursos contra a lista das habilitadas (Complemento nº 1, 7.18)
+  var TRECHOS = [ { nome:'Etapa 1', sub:'Classificatória', de:0, ate:5 }, { nome:'Etapa 2', sub:'Semifinal', de:5, ate:7 }, { nome:'Etapa 3', sub:'Grande Final', de:7, ate:8 } ];
+  var PARTES_FINAL = [ { k:'mentorias', nome:'Mentorias', max:20, cor:'var(--t1)' }, { k:'workshops', nome:'Workshops', max:20, cor:'var(--t2)' },
+    { k:'engajamento', nome:'Engajamento', max:10, cor:'var(--t3)' }, { k:'banca', nome:'Banca Final', max:50, cor:'var(--t4)' } ];
+  var PARTES_SEMI = [ { nome:'Entrega (80%)', cor:'var(--c1)' }, { nome:'Notas dos mentores (20%)', cor:'var(--c2)' } ];
+  var PREMIOS = ['R$ 4.000', 'R$ 2.500', 'R$ 1.500'];
+  // postos de controle de cada pista: [nome, posição em %, nome curto, número (telas bem estreitas)]
+  var PISTA_C = [ ['Edital lido', 12, 'Edital', '1'], ['Termos enviados', 36, 'Enviados', '2'], ['Termos validados', 60, 'Validados', '3'], ['Entrega', 82, 'Entrega', '4'], ['Habilitada', 100, 'Habilitada', '5'] ];
+  var LEGENDA_C = '1 Edital lido · 2 Termos enviados · 3 Termos validados · 4 Entrega · 5 Habilitada';
+  var PISTA_S = [ ['1ª mentoria', 25], ['2ª mentoria', 50], ['3ª mentoria', 75], ['Entrega única', 100, 'Entrega'] ];
+  var PISTA_F = [ ['0', 0], ['20', 20], ['40', 40], ['60', 60], ['80', 80], ['100 pontos', 100, '100'] ];
+  var FILTROS = [['todas', 'Todas'], ['selo', 'Com selo']];
+  var INST = [ ['senai', 'SENAI'], ['biopark', 'Biopark'], ['iguassu', 'IguassuTec'] ];
+
+  // toda equipe passa por aqui: nada faltando derruba a tela
+  var STATUS_OK = { validado:1, em_validacao:1, recusado:1, a_entregar:1 };
+  function normalizar(e, i){
+    e.id = String(tem(e.id) && e.id !== '' ? e.id : 'EQ-' + d2(i + 1));
+    var kId = parseInt(String(e.id).replace(/\D/g, ''), 10);
+    e.k = isFinite(e.k) && e.k !== null && e.k !== '' ? Math.abs(Math.round(+e.k)) : (isFinite(kId) ? kId : i);
+    e.nome = String(e.nome || '').trim();
+    e.des = String(e.des || '').trim();
+    e.termos = (e.termos || []).map(function(s){ return STATUS_OK[s] ? s : 'a_entregar'; });
+    e.n = +e.n || e.termos.length || 0;
+    e.entregaTxt = String(e.entregaTxt || '').trim();
+    e.ordem = isFinite(e.ordem) && e.ordem !== null && e.ordem !== '' ? +e.ordem : null;
+    ['entrega', 'edital', 'habilitada', 'notaC'].forEach(function(k){ if (!tem(e[k])) e[k] = null; });
+    if (!e.inst || typeof e.inst !== 'object') e.inst = null;
+    if (e.semifinalista && !e.semi) e.semi = { mentorias:0, entregue:false, ment:null, sub:null, nota:null };
+    if (e.semi) { e.semi.mentorias = +e.semi.mentorias || 0; if (e.semi.nota === undefined) e.semi.nota = null; }
+    if (e.finalista && !e.fim) e.fim = { mentorias:0, workshops:0, engajamento:0, banca:null, solucao:null };
+    if (e.fim) ['mentorias', 'workshops', 'engajamento'].forEach(function(k){ e.fim[k] = +e.fim[k] || 0; });
+    if (e.fim && e.fim.banca === undefined) e.fim.banca = null;
+    return e;
+  }
+
+  var E = { agora: Date.now(), equipes: R.equipes.map(normalizar), pub: R.pub || {}, ind: R.indicadores || {} };
+  var PRAZO = isFinite(R.prazoMs) && R.prazoMs ? +R.prazoMs : MARCOS[I_ENT1].t;
+  var PRAZO_ORIG = isFinite(R.prazoOriginalMs) && R.prazoOriginalMs ? +R.prazoOriginalMs : Date.parse('2026-12-15T23:59:00-03:00');
+  var nHab = +E.ind.habilitadas || E.equipes.filter(function(e){ return e.habilitada; }).length || E.equipes.length;
+  MARCOS[2].det = plural(nHab, 'equipe', 'equipes');
+  var aba = 'c';         // etapa aberta: c, s ou f
+  var modo = 'pista';    // na Etapa 1: pista ou cards
+  var filtro = 'todas', desafio = '', busca = '';
+  var ondeEstava = {};   // posição anterior de cada carro (para ele andar até a nova)
+  var indicAberto = null; // se a pessoa abriu ou fechou os indicadores
+
+  /* ===================== contas ===================== */
+  function encerradoC(){ return E.agora > PRAZO; }
+  function encerradoS(){ return E.agora > MARCOS[I_ENT2].t; }
+  function contaTermos(e){ var c = { total:e.termos.length, validado:0, em_validacao:0, recusado:0, a_entregar:0 }; e.termos.forEach(function(s){ c[s]++; }); return c; }
+  function todosValidados(c){ return c.total > 0 && c.validado === c.total; }
+  function situacao(e){
+    var c = contaTermos(e);
+    if (E.pub.hab && e.habilitada === false) return 'erro';
+    if (c.recusado) return 'erro';
+    if (e.entrega && todosValidados(c)) return 'ok';
+    if (encerradoC() && !e.entrega) return 'erro';
+    if (e.entrega || c.em_validacao || c.validado || e.edital) return 'wait';
+    return 'pend';
+  }
+  function totalFinal(e){ return um(e.fim.mentorias + e.fim.workshops + e.fim.engajamento + (e.fim.banca || 0)); }
+  function nomeDe(e){ return e.nome || 'Equipe ' + e.id; }
+  function subId(e){ return e.nome ? e.id : 'nome não divulgado'; }
+  function nomeNaDica(e){ return nomeDe(e).replace(/[|~]/g, ' '); }
+  function areaDe(e){ return '/rali/entrega/?equipe=' + encodeURIComponent(e.id); }
+  function itemDe(id){ return [].filter.call(document.querySelectorAll('#quadro [data-id]'), function(el){ return el.getAttribute('data-id') === id; })[0]; }
+  function finalTerminou(){ var fin = E.equipes.filter(function(e){ return e.finalista; }); return fin.length > 0 && fin.every(function(e){ return e.fim.banca !== null; }); }
+  function porNome(a, b){ return nomeDe(a).localeCompare(nomeDe(b), 'pt-BR'); }
+  // ordem de chegada: quem entregou antes vem primeiro; depois, o código
+  function porChegada(a, b){ return (a.entrega || Infinity) - (b.entrega || Infinity) || a.k - b.k; }
+  // posição com empate: o mesmo número para quem tem a mesma chave (1º, 2º, 2º, 4º…)
+  function posicoes(lista, chave){
+    var pos = {}, anterior = null, p = 0;
+    lista.forEach(function(e, i){ var k = JSON.stringify(chave(e)); if (k !== anterior) { p = i + 1; anterior = k; } pos[e.id] = p; });
+    return pos;
+  }
+  // onde o carro está na pista da Etapa 1: cada passo cumprido faz o carro avançar (habilitada = chegada, 100%)
+  function progressoC(e){
+    var c = contaTermos(e), t = c.total || 1;
+    var p = e.edital ? 12 : 0;
+    p += 24 * (c.validado + c.em_validacao) / t;
+    p += 24 * c.validado / t;
+    if (e.entrega) p += 22;
+    if (e.habilitada) p += 18;
+    return Math.min(100, p);
+  }
+  function textoEntrega(e){ return e.entregaTxt || (e.entrega ? diaMes(e.entrega) + ' ' + hora(e.entrega) : ''); }
+  function resumoC(e){
+    if (e.entrega) return 'entrega ' + textoEntrega(e);
+    if (E.pub.hab && e.habilitada === false) return 'não habilitada';
+    return encerradoC() ? 'sem entrega no prazo' : 'em andamento';
+  }
+  function progressoS(e){ return 25 * Math.min(3, e.semi.mentorias) + (e.semi.entregue ? 25 : 0); }
+  function resumoS(e){
+    var t = Math.min(3, e.semi.mentorias) + ' de 3 mentorias';
+    if (e.semi.entregue) return t + ' · entrega recebida';
+    return t + (encerradoS() ? ' · não fez a entrega' : ' · falta a entrega');
+  }
+  // selos simbólicos (Edital, 5.18): não valem pontos nem mudam a ordem
+  var PRIMEIRAS = (function(){
+    var m = {}, com = E.equipes.filter(function(e){ return e.entrega; });
+    if (com.length && com.every(function(e){ return tem(e.ordem); })) com.forEach(function(e){ if (e.ordem <= 5) m[e.id] = true; });
+    else com.slice().sort(porChegada).slice(0, 5).forEach(function(e){ m[e.id] = true; });
+    return m;
+  })();
+  function selosDe(e){
+    var s = [];
+    if (E.pub.hab && e.habilitada === false) return s;
+    if (e.entrega && PRIMEIRAS[e.id]) s.push(['🏁', 'Largou na frente']);
+    if (e.entrega && PRAZO_ORIG - e.entrega > 3 * 86400000) s.push(['⏱', 'Sem correria']);
+    return s;
+  }
+  function mimosDe(e){ var s = selosDe(e); return s.length ? '<span class="mimos">' + s.map(function(x){ return '<span class="mimo">' + x[0] + ' ' + x[1] + '</span>'; }).join('') + '</span>' : ''; }
+  function selosMini(e){ return selosDe(e).map(function(x){ return ' <span class="selo-mini" role="img" aria-label="selo ' + esc(x[1]) + '">' + x[0] + '</span>'; }).join(''); }
+
+  /* ===================== foco: quem navega pelo teclado não perde o lugar quando a tela é redesenhada ===================== */
+  function chaveDoFoco(){
+    var a = document.activeElement;
+    if (!a || a === document.body || !$('conteudo').contains(a)) return null;
+    if (a.id === 'busca') return { id1: 'busca' };
+    if (a.id === 'f-des') return { id1: 'f-des' };
+    var it = a.closest('[data-id]'); if (it && (a.tagName === 'A' || a.tagName === 'BUTTON')) return { id: it.getAttribute('data-id') };
+    var at = ['data-f', 'data-modo', 'data-aba'];
+    for (var i = 0; i < at.length; i++) if (a.hasAttribute(at[i])) return { attr: at[i], val: a.getAttribute(at[i]) };
+    if (a.tagName === 'SUMMARY') return { summary: a.closest('details') && a.closest('details').id || 'tabela' };
+    return null;
+  }
+  function devolverFoco(k){
+    if (!k) return;
+    var alvo = null;
+    if (k.id1) alvo = $(k.id1);
+    else if (k.id) { var it = itemDe(k.id); alvo = it && (it.querySelector('a[href]') || it.querySelector('button')); }
+    else if (k.attr) alvo = [].filter.call(document.querySelectorAll('#conteudo [' + k.attr + ']'), function(el){ return el.getAttribute(k.attr) === k.val; })[0];
+    else if (k.summary) { var d = k.summary === 'tabela' ? document.querySelector('#quadro .tabela') : $(k.summary); alvo = d && d.querySelector('summary'); }
+    if (alvo && document.activeElement !== alvo) { try { alvo.focus({ preventScroll: true }); } catch (x) { alvo.focus(); } }
+  }
+  function comFoco(fn){
+    var k = chaveDoFoco(), a = document.activeElement, y = k && a ? a.getBoundingClientRect().top : null;
+    fn(); devolverFoco(k);
+    var b = document.activeElement; if (y !== null && b && b !== document.body) { var d = b.getBoundingClientRect().top - y; if (d) window.scrollBy(0, d); }
+  }
+
+  /* ===================== a rota (calendário) ===================== */
+  function marcoFeito(m){
+    if (m.tipo === 'prazo') return E.agora > m.t;
+    if (m.pub === 'final') return E.pub.final === 'oficial';
+    if (m.pub === 'prel') return E.pub.resultadoC === 'preliminar' || E.pub.resultadoC === 'final';
+    return !!E.pub[m.pub];
+  }
+  function indiceProx(){ for (var i = 0; i < MARCOS.length; i++) if (!marcoFeito(MARCOS[i])) return i; return -1; }
+  // quanto falta para um marco: prazo conta pelo relógio; divulgação conta em dias
+  function contagem(m){
+    if (m.tipo === 'prazo') {
+      var falta = m.t - E.agora, dias = Math.floor(falta / 86400000), horas = Math.floor(falta / 3600000);
+      var quanto = dias >= 2 ? dias : (horas >= 1 ? horas : Math.max(1, Math.floor(falta / 60000)));
+      var unidade = dias >= 2 ? 'dias' : (horas >= 1 ? (horas === 1 ? 'hora' : 'horas') : 'min');
+      return { quanto: quanto, unidade: unidade, quando: m.quando || (diaMes(m.t) + ', até ' + m.hora), dd: dias };
+    }
+    var dd = diaBRT(m.t) - diaBRT(E.agora);
+    return { quanto: dd, unidade: dd === 1 ? 'dia' : 'dias', quando: m.quando, dd: dd };
+  }
+  function chaveAgora(){ var p = indiceProx(); return p < 0 ? 'fim' : p + ':' + JSON.stringify(contagem(MARCOS[p])); }
+  function desenharRota(){
+    var n = MARCOS.length, pos = function(i){ return 7 + i * (86 / (n - 1)); }, prox = indiceProx(), onde;
+    if (prox < 0) onde = 100;
+    else if (prox === 0) onde = 0;
+    else {
+      var a = MARCOS[prox - 1].t, b = MARCOS[prox].t, fr = b > a ? (E.agora - a) / (b - a) : 1;
+      // HOJE fica sempre visível entre o marco cumprido e o próximo (nunca em cima de um deles)
+      onde = (prox - 1 + Math.max(0.15, Math.min(0.9, fr))) / (n - 1) * 100;
+    }
+    var h = '<div class="asfalto"></div><div class="feito" style="width:' + (onde * 0.86) + '%"></div>';
+    if (prox >= 0) h += '<div class="hoje" aria-hidden="true" style="left:' + (7 + onde * 0.86) + '%">HOJE</div>';
+    h += '<ol class="marcos">' + MARCOS.map(function(m, i){
+      var cls = prox < 0 || i < prox ? 'ok' : (i === prox ? 'alvo' : 'fut');
+      var sr = cls === 'ok' ? 'concluído: ' : (cls === 'alvo' ? 'próximo: ' : 'previsto: ');
+      return '<li class="pc ' + cls + '" style="left:' + pos(i) + '%"><i aria-hidden="true"></i><b><span class="sr">' + sr + '</span>' + (m.pre || '') + diaMes(m.t) + '</b><span>' + esc(m.nome) + '</span><small>' + esc(m.det) + '</small></li>';
+    }).join('') + '</ol>';
+    var trechoAtual = TRECHOS.length - 1;
+    if (prox >= 0) for (var i = 0; i < TRECHOS.length; i++) if (prox <= TRECHOS[i].ate) { trechoAtual = i; break; }
+    h += '<div class="trechos">' + TRECHOS.map(function(t, i){
+      var cls = i === trechoAtual ? ' atual' : (i > trechoAtual ? ' fut' : ''), sr = i === trechoAtual ? 'etapa atual: ' : (i > trechoAtual ? 'ainda não começou: ' : 'concluída: ');
+      return '<div class="trecho' + cls + '" style="flex:' + (t.ate - t.de) + ' 1 0"><b><span class="sr">' + sr + '</span>' + esc(t.nome) + '</b><span>' + esc(t.sub) + '</span></div>';
+    }).join('') + '</div>';
+    $('rota-in').innerHTML = h;
+    var box;
+    if (prox < 0) box = '<b>🏆</b><span>Rali concluído<small>resultado oficial divulgado pela Comissão Organizadora</small></span>';
+    else {
+      var m = MARCOS[prox], c = contagem(m);
+      if (m.id === 'final' && E.pub.final === 'vivo') box = finalTerminou() ? '<b>⏳</b><span>Resultado da Grande Final<small>aguardando a homologação da Comissão Organizadora</small></span>' : '<b>🏁</b><span>Grande Final em andamento<small>as notas da Banca chegam ao vivo</small></span>';
+      else if (m.tipo === 'prazo') box = '<b>' + c.quanto + '</b><span>' + c.unidade + ' para ' + esc(m.alvo) + '<small>' + esc(c.quando) + '</small></span>';
+      else if (c.dd > 0) box = '<b>' + c.dd + '</b><span>' + c.unidade + ' para ' + esc(m.alvo) + '<small>' + esc(m.quando) + '</small></span>';
+      else if (c.dd === 0) box = '<b>Hoje</b><span>' + esc(maiuscula(m.alvo)) + '<small>' + esc(m.quando) + '</small></span>';
+      else box = '<b>⏳</b><span>Aguardando ' + esc(m.alvo) + '<small>prevista para ' + esc(m.quando) + '</small></span>';
+    }
+    $('prox').innerHTML = box;
+    var rol = $('rota-rol'); if (rol.scrollWidth > rol.clientWidth) rol.scrollLeft = Math.max(0, (rol.scrollWidth * (prox < 0 ? 1 : pos(prox) / 100)) - rol.clientWidth / 2);
+  }
+
+  /* ===================== etapas ===================== */
+  function fasesAbertas(){ return { c:true, s:!!E.pub.semi, f:!!E.pub.fin }; }
+  function contaSe(fn){ return E.equipes.filter(fn).length; }
+  // a lista final só aparece com o estado explícito 'final' (as notas, só nela; notasC sozinha não basta)
+  function resultadoCFinal(){ return E.pub.resultadoC === 'final'; }
+  function desenharFases(){
+    var ab = fasesAbertas(), nSemi = contaSe(function(e){ return e.semifinalista; }), nFin = contaSe(function(e){ return e.finalista; }), oficial = E.pub.final === 'oficial';
+    var feita = { c: resultadoCFinal(), s: !!E.pub.notasS, f: oficial };
+    var dc = feita.c ? 'Concluída · ' + plural(nSemi, 'semifinalista', 'semifinalistas')
+      : E.pub.resultadoC === 'preliminar' ? 'Resultado preliminar · recursos até 19/02 · lista final até 23/02'
+      : E.pub.hab ? (E.agora > FIM_AVAL_C ? 'Avaliação encerrada · resultado preliminar em 16/02' : plural(nHab, 'habilitada', 'habilitadas') + ' · em avaliação até 12/02/2027')
+      : encerradoC() ? 'Entregas encerradas · a Comissão confere as entregas' : 'Entrega única até ' + diaMes(PRAZO) + ', 23h59';
+    var ds = !ab.s ? 'abre em 24/02/2027, com a divulgação das 20 semifinalistas'
+      : E.pub.notasS ? 'Concluída · ' + plural(nFin, 'finalista', 'finalistas')
+      : encerradoS() ? plural(nSemi, 'equipe', 'equipes') + ' · em avaliação · finalistas em 06/04'
+      : plural(nSemi, 'equipe', 'equipes') + ' · mentorias até 23/03 · entrega única até 24/03';
+    var df = !ab.f ? 'abre em 06/04/2027, com a divulgação das finalistas (até 15)'
+      : oficial ? 'Concluída · veja o pódio'
+      : finalTerminou() ? 'Notas lançadas · aguardando a homologação'
+      : plural(nFin, 'equipe', 'equipes') + ' · Grande Final em 13/05';
+    var itens = [ { k:'c', n:'Etapa 1', t:'Classificatória', d:dc }, { k:'s', n:'Etapa 2', t:'Semifinal', d:ds }, { k:'f', n:'Etapa 3', t:'Grande Final', d:df } ];
+    $('fases').innerHTML = itens.map(function(x){
+      return '<button class="fase' + (ab[x.k] ? '' : ' fechada') + '" type="button" data-aba="' + x.k + '" aria-pressed="' + (aba === x.k) + '">' +
+        (ab[x.k] ? (feita[x.k] ? '<i class="feito-ic" aria-hidden="true">✓</i>' : '') : CADEADO) +
+        '<small>' + x.n + (feita[x.k] ? '<span class="sr"> · concluída</span>' : '') + '</small><b>' + x.t + '</b><span>' + (ab[x.k] ? '' : 'Ainda não começou · ') + esc(x.d) + '</span></button>';
+    }).join('');
+  }
+
+  /* ===================== indicadores ===================== */
+  function kpi(rot, valor, det, medidor, classe){
+    return '<div class="kpi"><div class="rot">' + rot + '</div><div class="num' + (classe ? ' ' + classe : '') + '">' + valor + '</div><div class="det">' + det + '</div>' +
+      (tem(medidor) && isFinite(medidor) ? '<div class="medidor" aria-hidden="true"><i style="width:' + Math.round(medidor * 100) + '%"></i></div>' : '') + '</div>';
+  }
+  function kpiProx(m){
+    var c = contagem(m), nome = m.longo || m.nome;
+    if (m.id === 'final' && E.pub.final === 'vivo') return finalTerminou() ? kpi('Grande Final', 'Resultado', 'aguardando a homologação da Comissão', null, 'nome') : kpi('Grande Final', 'Agora', 'notas da Banca chegando ao vivo', null, 'nome');
+    if (m.tipo !== 'prazo' && c.dd <= 0) return kpi('Próxima parada', c.dd === 0 ? 'Hoje' : 'Em breve', esc(nome + ' · ' + m.quando), null, 'nome');
+    return kpi('Próxima parada', c.quanto + '<small> ' + c.unidade + '</small>', esc(nome + ' · ' + c.quando));
+  }
+  function fracao(a, b){ return b ? a / b : 0; }
+  function ordemFinal(fin){
+    var chave = function(e){ return [totalFinal(e), tem(e.fim.banca) ? e.fim.banca : -1, tem(e.fim.banca) && tem(e.fim.solucao) ? e.fim.solucao : -1]; };
+    fin.sort(function(a, b){ var ka = chave(a), kb = chave(b); return kb[0] - ka[0] || kb[1] - ka[1] || kb[2] - ka[2] || a.k - b.k; });
+    return posicoes(fin, chave);
+  }
+  // prêmio de quem está no pódio; se o empate não se resolveu pelos critérios do Edital, o prêmio fica a definir pela Banca
+  function premioDe(e, fin, pos){
+    var p = pos[e.id], empatadas = fin.filter(function(x){ return pos[x.id] === p; }).length;
+    if (p > 3) return '';
+    return empatadas > 1 ? 'prêmio a definir pela Banca Final' : 'prêmio de ' + PREMIOS[p - 1];
+  }
+  // explica os empates de pontos que os critérios do Edital (7.11) desfizeram
+  function desempates(fin, pos){
+    var txt = [];
+    for (var i = 0; i + 1 < fin.length && i < 3; i++) {
+      var a = fin[i], b = fin[i + 1];
+      if (totalFinal(a) !== totalFinal(b) || pos[a.id] === pos[b.id]) continue;
+      var porBanca = a.fim.banca !== b.fim.banca;
+      txt.push(esc(nomeDe(a)) + ' e ' + esc(nomeDe(b)) + ' empataram em ' + num(totalFinal(a)) + ' pontos; desempate pela ' + (porBanca ? 'maior nota da Banca Final (' + num(a.fim.banca) + ' × ' + num(b.fim.banca) + ')' : 'maior nota na pergunta sobre a solução (' + num(a.fim.solucao) + ' × ' + num(b.fim.solucao) + ')') + ', Edital 7.11.');
+    }
+    return txt;
+  }
+  // agrupa as equipes por um campo: [{t, q}] em ordem decrescente
+  function agrupar(lista, campo){
+    var m = {}, r = [];
+    lista.forEach(function(e){ var t = campo(e); m[t] = (m[t] || 0) + 1; });
+    for (var t in m) if (m.hasOwnProperty(t)) r.push({ t: t, q: m[t] });
+    return r.sort(function(a, b){ return b.q - a.q || a.t.localeCompare(b.t, 'pt-BR'); });
+  }
+  function desafiosDe(eq){ return agrupar(eq.filter(function(e){ return e.des; }), function(e){ return e.des; }); }
+  // o grupo "Desafio próprio" reúne problemas diferentes trazidos pelas equipes: conta à parte, e não como um desafio só
+  function desafioProprio(des){ return des.filter(function(d){ return /^desafio pr[oó]prio/i.test(d.t); })[0] || null; }
+  function participantes(){ return +E.ind.participantes || E.equipes.reduce(function(s, e){ return s + e.n; }, 0); }
+  function desenharKpis(){
+    var eq = E.equipes, h = '';
+    if (!fasesAbertas()[aba]) { $('kpis').innerHTML = ''; return; }
+    if (aba === 'c') {
+      var gente = participantes(), prox = indiceProx();
+      if (!resultadoCFinal()) {
+        var des = desafiosDe(eq), proprio = desafioProprio(des), publicados = des.length - (proprio ? 1 : 0);
+        h = kpi('Habilitadas', nHab, 'equipes seguem para a avaliação da Classificatória') +
+          kpi('Participantes', gente, 'integrantes das equipes habilitadas') +
+          kpi('Desafios das empresas', publicados, proprio ? 'escolhidos pelas equipes · ' + plural(proprio.q, 'equipe', 'equipes') + ' com desafio próprio' : 'escolhidos pelas equipes') +
+          (prox >= 0 ? kpiProx(MARCOS[prox]) : kpi('Rali', '🏁', 'todas as etapas concluídas'));
+      } else {
+        var notas = eq.filter(function(e){ return tem(e.notaC); }).map(function(e){ return e.notaC; }).sort(function(a, b){ return b - a; });
+        var nCls = contaSe(function(e){ return e.semifinalista; });
+        h = kpi('Habilitadas', nHab, plural(gente, 'participante', 'participantes')) + kpi('Avaliadas', notas.length, 'por SENAI, Biopark e IguassuTec') +
+          kpi('Semifinalistas', nCls, 'seguem para a Etapa 2') +
+          (E.pub.resultadoC !== 'final' || !E.pub.notasC || E.pub.mediasC === 'nao' || !nCls || !notas.length
+            ? (prox >= 0 ? kpiProx(MARCOS[prox]) : kpi('Rali', '🏁', 'todas as etapas concluídas'))
+            : kpi('Nota de corte', num(notas[Math.min(nCls, notas.length) - 1]), 'a 20ª semifinalista · maior nota ' + num(notas[0])));
+      }
+    } else if (aba === 's') {
+      var semi = eq.filter(function(e){ return e.semifinalista; });
+      var ment = semi.reduce(function(s, e){ return s + e.semi.mentorias; }, 0), emDia = semi.filter(function(e){ return e.semi.mentorias >= 3; }).length;
+      h = kpi('Semifinalistas', semi.length, 'as classificadas da Etapa 1') + kpi('Mentorias feitas', ment, 'mínimo de 3 por equipe, uma por semana') +
+        kpi('Com 3 mentorias', emDia + '<small> de ' + semi.length + '</small>', 'condição para ir à Final', fracao(emDia, semi.length)) +
+        (E.pub.notasS ? kpi('Finalistas', contaSe(function(e){ return e.finalista; }), 'seguem para a Etapa 3')
+          : kpi('Entregas da Semifinal', semi.filter(function(e){ return e.semi.entregue; }).length + '<small> de ' + semi.length + '</small>', encerradoS() ? 'prazo encerrado em 24/03' : 'entrega única até 24/03, 23h59'));
+    } else {
+      var fin = eq.filter(function(e){ return e.finalista; }), pos = ordemFinal(fin), comBanca = fin.filter(function(e){ return e.fim.banca !== null; }).length;
+      var terminou = finalTerminou(), oficial = E.pub.final === 'oficial', lideres = fin.filter(function(e){ return pos[e.id] === 1; });
+      var titulo = oficial ? 'Campeã' : (terminou ? 'Na frente (a homologar)' : 'Na frente');
+      var valor = !lideres.length ? '—' : (lideres.length > 1 ? lideres.length + ' empatadas' : esc(nomeDe(lideres[0])));
+      h = kpi('Finalistas', fin.length, 'as classificadas da Semifinal') + kpi('Já se apresentaram', comBanca + '<small> de ' + fin.length + '</small>', 'pitch e perguntas da Banca Final', fracao(comBanca, fin.length)) +
+        kpi(titulo, valor, lideres.length ? num(totalFinal(lideres[0])) + ' pontos' : '', null, 'nome') +
+        (terminou ? kpi('Prêmios', '3', 'R$ 4.000 · R$ 2.500 · R$ 1.500') : kpi('Em jogo na Banca', '50<small> pontos</small>', 'metade da pontuação da Final'));
+    }
+    $('kpis').innerHTML = h;
+  }
+  // listas com barras (CSS puro, uma cor só): o número fica ao lado, e a barra é só desenho
+  function barras(lista, rotulo, unidade){
+    var max = lista.reduce(function(m, x){ return Math.max(m, +x.q || 0); }, 0) || 1;
+    return '<ol class="barras">' + lista.map(function(x){
+      var q = +x.q || 0, p = Math.round(q / max * 1000) / 10;
+      return '<li' + (q ? '' : ' class="zero"') + '><span class="rot">' + rotulo(x) + '</span><span class="barra" aria-hidden="true"><i style="width:' + p + '%"></i></span><b class="qtd">' + q + '<span class="sr"> ' + (q === 1 ? unidade[0] : unidade[1]) + '</span></b></li>';
+    }).join('') + '</ol>';
+  }
+  function painel(titulo, sub, corpo){ return '<section class="painel"><h3>' + titulo + '</h3>' + (sub ? '<p class="sub">' + sub + '</p>' : '') + corpo + '</section>'; }
+  // entregas por dia, do primeiro dia com entrega ao fim do prazo (os dias sem entrega aparecem em zero)
+  function entregasPorDia(){
+    var mapa = {}, tempos = E.equipes.filter(function(e){ return e.entrega; }).map(function(e){ return e.entrega; });
+    if (tempos.length) tempos.forEach(function(t){ var d = diaMes(t); mapa[d] = (mapa[d] || 0) + 1; });
+    else (E.ind.entregasPorDia || []).forEach(function(x){ mapa[x.d] = +x.q || 0; });
+    var ini = tempos.length ? Math.min.apply(null, tempos) : PRAZO, fim = Math.max(PRAZO, tempos.length ? Math.max.apply(null, tempos) : PRAZO);
+    var lista = [], d0 = diaBRT(ini), d1 = diaBRT(fim);
+    for (var d = d0; d <= d1 && lista.length < 60; d++) { var t = d * 86400000 + 15 * 3600000, rot = diaMes(t); lista.push({ d: rot, q: mapa[rot] || 0 }); }
+    return lista;
+  }
+  function desenharIndicadores(){
+    if (aba !== 'c' || resultadoCFinal()) { $('indic').innerHTML = ''; return; }
+    var eq = E.equipes, des = desafiosDe(eq), proprio = desafioProprio(des), publicados = des.length - (proprio ? 1 : 0);
+    var tam = agrupar(eq, function(e){ return String(e.n); }).map(function(x){ return { n: +x.t, q: x.q }; }).sort(function(a, b){ return a.n - b.n; });
+    var dias = entregasPorDia(), diaOrig = diaMes(PRAZO_ORIG), diaFim = diaMes(PRAZO);
+    var vinc = (E.ind.vinculos || []).filter(function(v){ return +v.q >= 1; });
+    var aberto = indicAberto !== null ? indicAberto : !!(window.matchMedia && window.matchMedia('(min-width: 900px)').matches);
+    var h = '<details class="indic-det" id="indic-det"' + (aberto ? ' open' : '') + '><summary>Indicadores<small>equipes por desafio · tamanho das equipes · entregas por dia' + (vinc.length >= 2 ? ' · vínculo dos integrantes' : '') + '</small></summary><div class="indic">' +
+      '<div class="col">' + painel('Equipes por desafio', plural(publicados, 'desafio das empresas', 'desafios das empresas') + (proprio ? ' e ' + plural(proprio.q, 'desafio próprio', 'desafios próprios') : '') + ' entre as ' + plural(nHab, 'equipe habilitada', 'equipes habilitadas'),
+        barras(des, function(d){ return /^desafio pr[oó]prio/i.test(d.t) ? '<b>' + esc(d.t) + '</b>' : esc(d.t); }, ['equipe', 'equipes'])) + '</div>' +
+      '<div class="col">' + painel('Tamanho das equipes', 'integrantes por equipe', barras(tam, function(t){ return '<b>' + t.n + '</b> ' + (t.n === 1 ? 'integrante' : 'integrantes'); }, ['equipe', 'equipes'])) +
+        painel('Entregas por dia', 'de ' + esc(dias[0].d) + ' a ' + esc(dias[dias.length - 1].d) + ' · prazo original ' + esc(diaOrig) + ', prorrogado até ' + esc(diaFim),
+          barras(dias, function(x){ return '<b>' + esc(x.d) + '</b>' + (x.d === diaOrig ? ' <em>· prazo original</em>' : (x.d === diaFim ? ' <em>· prazo final</em>' : '')); }, ['entrega', 'entregas'])) +
+        (vinc.length >= 2 ? painel('Vínculo dos integrantes', 'como os integrantes se declararam na inscrição', barras(vinc, function(v){ return esc(v.t); }, ['integrante', 'integrantes'])) : '') +
+      '</div></div></details>';
+    $('indic').innerHTML = h;
+  }
+
+  /* ===================== a pista: uma raia por equipe ===================== */
+  function marcasHtml(marcas, o){
+    return '<div class="marcas' + (o.duas ? ' duas' : '') + (o.legenda ? ' numerar' : '') + '" aria-hidden="true">' + marcas.map(function(m){
+      return '<span class="' + (m[1] >= 100 ? 'fim' : (m[1] <= 0 ? 'ini' : '')) + '" style="left:' + m[1] + '%"><b class="l">' + m[0] + '</b><b class="c">' + (m[2] || m[0]) + '</b><b class="n">' + (m[3] || m[2] || m[0]) + '</b></span>';
+    }).join('') + '</div>';
+  }
+  function pista(equipes, marcas, o){
+    // o: progresso(e) de 0 a 100 · resumo(e) · extra(e) (HTML depois do resumo) · duas (rótulos em duas linhas) · legenda (números nas telas bem estreitas) · fora(e) · posicao(e) · valor(e) · rastro(e) · dica(e)
+    // a legenda dos postos fica fora do bloco preso no topo (no celular ele já toma boa parte da tela)
+    var cab = (o.legenda ? '<p class="postos">' + o.legenda + '</p>' : '') + '<div class="corrida-topo"><div class="corrida-cab"><span></span>' + marcasHtml(marcas, o) + (o.valor ? '<span></span>' : '') + '</div><div class="zebra"></div></div>';
+    var grade = '<i class="largada" style="left:0%"></i>' + marcas.map(function(m){ return m[1] > 0 && m[1] < 100 ? '<i style="left:' + m[1] + '%"></i>' : ''; }).join('');
+    var linhas = equipes.map(function(e){
+      var p = Math.max(0, Math.min(1, o.progresso(e) / 100)), chave = aba + e.id, antes = tem(ondeEstava[chave]) ? ondeEstava[chave] : 0;
+      var fora = o.fora ? o.fora(e) : false;
+      return '<div class="item" role="listitem" data-id="' + esc(e.id) + '" data-p="' + p + '"><a class="raia' + (fora ? ' fora' : '') + '" href="' + areaDe(e) + '"' + (o.dica ? ' data-dica="' + esc(o.dica(e)) + '"' : '') + '>' +
+        '<span class="raia-nome">' + (o.posicao ? '<i class="raia-pos">' + o.posicao(e) + '</i>' : '') + '<span class="raia-txt"><b title="' + esc(nomeDe(e)) + '">' + esc(nomeDe(e)) + '</b><small>' + esc(subId(e)) + ' · ' + esc(o.resumo(e)) + (o.extra ? o.extra(e) : '') + '</small></span></span>' +
+        '<span class="raia-pista" aria-hidden="true"><span class="raia-eixo">' + grade + (o.rastro ? '<span class="rastro" style="width:' + (antes * 100) + '%">' + o.rastro(e) + '</span>' : '') +
+        '<span class="raia-carro" style="--p:' + antes + '">' + carro(e, 46, { apagado: fora }) + '</span></span></span>' +
+        (o.valor ? '<span class="raia-valor">' + o.valor(e) + '</span>' : '') + '<span class="sr"> · abrir a Área da equipe</span></a></div>';
+    }).join('');
+    return '<div class="corrida' + (o.valor ? ' com-valor' : '') + (o.rastro ? ' com-rastro' : '') + '">' + cab + '<div class="raias" id="rank" role="list">' + linhas + '</div><div class="zebra"></div></div>';
+  }
+  // depois de desenhar: cada carro sai de onde estava e anda até a posição nova (só na primeira vez; depois fica onde chegou)
+  function soltarCarros(){
+    var etapa = aba;
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      [].slice.call(document.querySelectorAll('#rank > .item')).forEach(function(it){
+        var p = it.getAttribute('data-p'); if (p === null) return;
+        ondeEstava[etapa + it.getAttribute('data-id')] = Number(p);
+        var c = it.querySelector('.raia-carro'); if (c) c.style.setProperty('--p', p);
+        var t = it.querySelector('.rastro'); if (t) t.style.width = (p * 100) + '%';
+      });
+    }); });
+  }
+
+  /* ===================== Etapa 1: a chegada (pista ou cards) ===================== */
+  function linhasDeStatus(e){
+    var c = contaTermos(e), h = '';
+    if (e.entrega) h += '<span class="st ok"><i aria-hidden="true">✓</i><span><b>Entrega única</b> recebida em ' + esc(textoEntrega(e).replace(' ', ', às ')) + '</span></span>';
+    else h += '<span class="st erro"><i aria-hidden="true">×</i><span><b>Entrega</b>: não enviada no prazo</span></span>';
+    if (todosValidados(c)) h += '<span class="st ok"><i aria-hidden="true">✓</i><span><b>Termos de imagem</b>: ' + c.total + ' de ' + c.total + ' validados</span></span>';
+    else h += '<span class="st erro"><i aria-hidden="true">×</i><span><b>Termos de imagem</b>: ' + c.validado + ' de ' + c.total + ' validados</span></span>';
+    if (E.pub.hab && tem(e.habilitada)) h += e.habilitada ? '<span class="st ok"><i aria-hidden="true">✓</i><span><b>Habilitada</b> para a avaliação da Classificatória</span></span>' : '<span class="st erro"><i aria-hidden="true">×</i><span><b>Não habilitada</b></span></span>';
+    return h;
+  }
+  function cardDe(e){
+    return '<div class="item" role="listitem" data-id="' + esc(e.id) + '"><article class="eq s-' + situacao(e) + '"><span class="cab"><span><span class="id">' + esc(e.id) + '</span>' +
+      '<h3 class="tit">' + esc(nomeDe(e)) + '</h3>' + (e.nome ? '' : '<span class="sub-nome">nome não divulgado</span>') + '<span class="gente">' + plural(e.n, 'participante', 'participantes') + '</span></span>' +
+      '<span class="garagem" aria-hidden="true">' + carro(e, 84, { numero: numeroCarro(e) }) + '</span></span>' +
+      (e.des ? '<p class="des"><b>Desafio:</b> ' + esc(e.des) + '</p>' : '') + linhasDeStatus(e) + mimosDe(e) +
+      '<a class="abrir" href="' + areaDe(e) + '">Área da equipe<span class="sr"> ' + esc(e.id) + '</span>' + SETA + '</a></article></div>';
+  }
+  // resultado preliminar (16/02/2027): só a lista das 20, em ordem alfabética, sem notas e sem posição
+  function htmlPreliminar(){
+    var cls = E.equipes.filter(function(e){ return e.semifinalista; }).sort(porNome);
+    if (!cls.length) return '';
+    return '<div class="secao"><h2>Resultado preliminar da Etapa 1</h2><p class="conta">' + plural(cls.length, 'equipe', 'equipes') + ' na lista das semifinalistas · ordem alfabética, sem notas e sem posição</p></div>' +
+      '<p class="lembrete"><b>Resultado preliminar de 16/02/2027:</b> recursos até 19/02/2027, às 23h59; a lista final sai até 23/02/2027.</p>' +
+      '<div class="rank so-selo" role="list">' + cls.map(function(e){ return linha(e, '', { dentro:true, fim:'<span class="selo ok">✓ Semifinalista · preliminar</span>' }); }).join('') + '</div>';
+  }
+  function desenharAndamentoC(){
+    var enc = encerradoC(), des = desafiosDe(E.equipes), prefixo = E.pub.resultadoC === 'preliminar' ? htmlPreliminar() : '';
+    $('quadro').innerHTML = prefixo + '<div class="secao"><h2>' + (enc ? 'Chegada da Etapa 1' : 'A corrida da Etapa 1') + '</h2><p class="conta" id="conta" role="status"></p>' +
+      '<div class="modo" role="group" aria-label="Como ver"><button type="button" data-modo="pista" aria-pressed="' + (modo === 'pista') + '">Pista</button><button type="button" data-modo="cards" aria-pressed="' + (modo === 'cards') + '">Cards</button></div></div>' +
+      (enc ? '<p class="lembrete"><b>Nesta etapa não há pontos nem classificação:</b> as ' + nHab + ' equipes chegaram juntas à habilitação e aparecem na ordem em que fizeram a entrega única, só para organizar a lista — a posição não indica mérito. Todas aguardam a avaliação (até 12/02/2027).</p>' : '') +
+      '<div class="filtros"><input id="busca" type="search" placeholder="Nome ou código da equipe" aria-label="Buscar equipe pelo nome ou pelo código" autocomplete="off" value="' + esc(busca) + '">' +
+      FILTROS.map(function(f){ return '<button class="fchip" type="button" data-f="' + f[0] + '" aria-pressed="false">' + f[1] + '</button>'; }).join('') +
+      '<label class="sr" for="f-des">Filtrar por desafio</label><select id="f-des"><option value="">Por desafio: todos (' + E.equipes.length + ')</option>' +
+      des.map(function(d){ return '<option value="' + esc(d.t) + '"' + (d.t === desafio ? ' selected' : '') + '>' + esc(d.t) + ' (' + d.q + ')</option>'; }).join('') + '</select></div>' +
+      '<p class="nota-selos">Selos 🏁 Largou na frente (as 5 primeiras entregas) e ⏱ Sem correria (mais de 3 dias de folga até o prazo original, ' + esc(diaMes(PRAZO_ORIG)) + '): só reconhecimentos, sem valor na avaliação (Edital, 5.18).</p>' +
+      '<div id="lista"></div>';
+    desenharLista();
+  }
+  function filtrar(){
+    var q = limpa(busca), qj = q.replace(/ /g, '');
+    return E.equipes.filter(function(e){
+      if (filtro === 'selo' && !selosDe(e).length) return false;
+      if (desafio && e.des !== desafio) return false;
+      if (!q) return true;
+      var alvo = limpa(nomeDe(e) + ' ' + e.id);
+      return alvo.indexOf(q) >= 0 || alvo.replace(/ /g, '').indexOf(qj) >= 0;
+    });
+  }
+  // só a lista é redesenhada (o campo de busca e os filtros ficam): digitar no celular não perde letras
+  function desenharLista(){
+    var eq = E.equipes, vis = filtrar().sort(porChegada), h;
+    var conta = $('conta'), txtConta = (vis.length === eq.length ? plural(eq.length, 'equipe habilitada', 'equipes habilitadas') : vis.length + ' de ' + eq.length + ' equipes') + ' · na ordem da entrega, sem classificação';
+    if (conta && conta.textContent !== txtConta) conta.textContent = txtConta;
+    [].slice.call(document.querySelectorAll('#quadro .fchip')).forEach(function(b){ var f = b.getAttribute('data-f'); b.setAttribute('aria-pressed', String(f === 'todas' ? (filtro === 'todas' && !desafio) : filtro === f)); });
+    var sel = $('f-des'); if (sel) { sel.classList.toggle('ativo', !!desafio); if (sel.value !== desafio) sel.value = desafio; }
+    if (!vis.length) h = '<div class="fechado"><b>Nenhuma equipe encontrada</b>Confira o nome ou o código, ou limpe os filtros.</div>';
+    else if (modo === 'pista') h = pista(vis, PISTA_C, { duas:true, legenda:LEGENDA_C, progresso:progressoC, resumo:resumoC, extra:selosMini, fora:function(e){ return (E.pub.hab && e.habilitada === false) || (encerradoC() && !e.entrega); } });
+    else h = '<div class="grade" id="rank" role="list">' + vis.map(cardDe).join('') + '</div>';
+    $('lista').innerHTML = h; dica.hidden = true;
+    if (modo === 'pista' && vis.length) soltarCarros();
+  }
+
+  /* ===================== listas de resultado ===================== */
+  function linha(e, posTxt, o){
+    // o: dentro · fora · sob · grafico · nota · rotulo · fim · dica
+    return '<div class="item" role="listitem" data-id="' + esc(e.id) + '"><a class="lin' + (o.dentro ? ' dentro' : '') + (o.fora ? ' fora' : '') + '" href="' + areaDe(e) + '"' + (o.dica ? ' data-dica="' + esc(o.dica) + '"' : '') + '>' +
+      '<span class="pos">' + (posTxt || '') + '</span><span class="avatar" aria-hidden="true">' + carro(e, 46, { apagado: o.fora }) + '</span>' +
+      '<span class="quem"><b>' + esc(nomeDe(e)) + '</b><small>' + esc(subId(e)) + ' · ' + plural(e.n, 'participante', 'participantes') + (o.sob ? ' · ' + o.sob : '') + '</small></span>' +
+      '<span class="grafico">' + (o.grafico || '') + '</span>' +
+      '<span class="nota-n">' + (tem(o.nota) ? num(o.nota) + '<small>' + (o.rotulo || 'nota') + '</small>' : '') + '</span>' +
+      '<span class="fim">' + (o.fim || '') + '</span><span class="sr"> · abrir a Área da equipe</span></a></div>';
+  }
+  function barraUma(v, extra){ return '<span class="traco" aria-hidden="true"><i style="width:' + Math.max(0, Math.min(100, v)) + '%"></i></span>' + (extra ? '<span class="partes">' + esc(extra) + '</span>' : ''); }
+  function pilha(partes, textos){
+    var soma = partes.reduce(function(s, p){ return s + p.v; }, 0);
+    return '<span class="pilha" aria-hidden="true">' + partes.map(function(p){ return p.v > 0 ? '<i style="flex:' + p.v + ' 1 0;background:' + p.cor + '"></i>' : ''; }).join('') +
+      '<b style="flex:' + Math.max(0, um(100 - soma)) + ' 1 0"></b></span><span class="partes">' + esc(textos.join(' · ')) + '</span>';
+  }
+  function legenda(partes){ return '<div class="legenda" role="group" aria-label="Legenda das cores">' + partes.map(function(p){ return '<span><i style="background:' + p.cor + '" aria-hidden="true"></i>' + esc(p.nome) + (p.max ? ' (até ' + p.max + ')' : '') + '</span>'; }).join('') + '</div>'; }
+  function corte(texto, cinza){ return '<div class="item" role="listitem"><div class="corte' + (cinza ? ' cinza' : '') + '"><span>' + texto + '</span></div></div>'; }
+  function notaInst(v){ return tem(v) ? num(v) : 'sem nota'; }
+
+  // Etapa 1 concluída (lista final): classifica ou não classifica; as notas só aparecem se a Comissão publicar
+  function desenharResultadoC(){
+    var ver = (E.pub.resultadoC === 'final' && E.pub.notasC) ? (E.pub.mediasC || 'inst') : 'nao';
+    var porNota = function(a, b){ return b.notaC - a.notaC || porNome(a, b); };
+    var cls = E.equipes.filter(function(e){ return e.semifinalista; }), nao = E.equipes.filter(function(e){ return !e.semifinalista && tem(e.notaC); });
+    var semNota = E.equipes.filter(function(e){ return !e.semifinalista && !tem(e.notaC); }).sort(porNome);
+    var SELO_OK = '<span class="selo ok">✓ Semifinalista</span>', SELO_NAO = '<span class="selo pend">Não classificada</span>', SELO_SEM = '<span class="selo pend">Sem nota publicada</span>';
+    var h = '<div class="secao"><h2>Semifinalistas</h2><p class="conta">' + plural(cls.length, 'equipe segue', 'equipes seguem') + ' para a Etapa 2 · lista final da Classificatória</p></div>' +
+      '<p class="lembrete"><b>Nesta etapa não há pontos acumulados no ranking.</b> A avaliação serve só para classificar: quem passa começa a Semifinal do zero, junto com as outras semifinalistas.</p>';
+    function detalhe(e){
+      if (ver !== 'inst' || !e.inst) return '';
+      var com = INST.filter(function(p){ return tem(e.inst[p[0]]); }).length;
+      return INST.map(function(p){ return p[1] + ' ' + notaInst(e.inst[p[0]]); }).join(' · ') + (com > 0 && com < INST.length ? ' · média de ' + com + (com === 1 ? ' instituição' : ' instituições') : '');
+    }
+    function dicaDe(e){ return ver === 'inst' && e.inst ? nomeNaDica(e) + '|' + INST.map(function(p){ return p[1] + '~' + notaInst(e.inst[p[0]]) + '~'; }).join('|') + '|Nota de classificação~' + num(e.notaC) + '~' : ''; }
+    if (ver === 'nao') {
+      h += '<div class="rank so-selo" role="list">' + cls.slice().sort(porNome).map(function(e){ return linha(e, '', { dentro:true, fim:SELO_OK }); }).join('') + '</div>';
+      if (nao.length + semNota.length) h += '<div class="secao menor"><h3>Não seguem para a Semifinal</h3><p class="conta">' + plural(nao.length + semNota.length, 'equipe', 'equipes') + '</p></div><div class="rank so-selo" role="list">' +
+        nao.slice().sort(porNome).map(function(e){ return linha(e, '', { fora:true, fim:SELO_NAO }); }).join('') +
+        semNota.map(function(e){ return linha(e, '', { fora:true, fim:SELO_SEM }); }).join('') + '</div>';
+    } else {
+      var a = cls.slice().sort(porNota), b = nao.slice().sort(porNota), pos = posicoes(a.concat(b), function(e){ return [e.notaC]; });
+      h += '<div class="rank" role="list">';
+      a.forEach(function(e){ h += linha(e, tem(e.notaC) ? pos[e.id] + 'º' : '', { dentro:true, grafico: tem(e.notaC) ? barraUma(e.notaC, detalhe(e)) : '', nota: e.notaC, rotulo:'nota', dica: dicaDe(e), fim:SELO_OK }); });
+      if (b.length + semNota.length) h += corte('linha de corte · ' + plural(cls.length, 'vaga', 'vagas'), true);
+      b.forEach(function(e){ h += linha(e, pos[e.id] + 'º', { fora:true, grafico: barraUma(e.notaC, detalhe(e)), nota: e.notaC, rotulo:'nota', dica: dicaDe(e), fim:SELO_NAO }); });
+      semNota.forEach(function(e){ h += linha(e, '', { fora:true, fim:SELO_SEM }); });
+      h += '</div>';
+      if (a.length && b.length && tem(a[a.length - 1].notaC) && a[a.length - 1].notaC === b[0].notaC) h += '<p class="aviso-empate">Empate na linha de corte: a Comissão Organizadora forma uma banca para decidir (Edital, 7.5).</p>';
+      h += '<p class="nota">Nota de classificação de 0 a 100 (Edital, 7.3)' + (ver === 'inst' ? ': a média das notas do SENAI, do Biopark e da IguassuTec; se faltar a nota de uma instituição, vale a média das demais (Edital, 7.2)' : '') + '.</p>';
+    }
+    $('quadro').innerHTML = h; dica.hidden = true;
+  }
+  function desenharSemi(){
+    var semi = E.equipes.filter(function(e){ return e.semifinalista; }), h;
+    if (!E.pub.notasS) {
+      semi.sort(function(a, b){ return progressoS(b) - progressoS(a) || a.k - b.k; });
+      h = '<div class="secao"><h2>' + (encerradoS() ? 'Chegada da Etapa 2' : 'A corrida da Etapa 2') + '</h2><p class="conta">' + plural(semi.length, 'semifinalista', 'semifinalistas') + (encerradoS() ? ' · em avaliação · finalistas em 06/04/2027' : ' · mentorias até 23/03 · entrega única até 24/03/2027, 23h59') + '</p></div>' +
+        pista(semi, PISTA_S, { duas:true, progresso: progressoS, resumo: resumoS, fora: function(e){ return encerradoS() && !e.semi.entregue; } });
+      $('quadro').innerHTML = h; dica.hidden = true; soltarCarros(); return;
+    }
+    var aptas = semi.filter(function(e){ return e.semi.mentorias >= 3; }).sort(function(a, b){ return (b.finalista ? 1 : 0) - (a.finalista ? 1 : 0) || b.semi.nota - a.semi.nota || a.k - b.k; });
+    var inaptas = semi.filter(function(e){ return e.semi.mentorias < 3; }).sort(function(a, b){ return b.semi.nota - a.semi.nota; });
+    var pos = posicoes(aptas, function(e){ return [e.semi.nota]; }), nFin = aptas.filter(function(e){ return e.finalista; }).length;
+    h = '<div class="secao"><h2>Finalistas</h2><p class="conta">' + plural(nFin, 'equipe segue', 'equipes seguem') + ' para a Etapa 3 · nota da Semifinal, de 0 a 100</p></div>' +
+      '<p class="lembrete"><b>A nota da Semifinal só define as finalistas.</b> Na Final a pontuação recomeça; das etapas anteriores, contam as mentorias feitas.</p>' + legenda(PARTES_SEMI) + '<div class="rank" role="list">';
+    function partesDe(e){ var a = um(e.semi.sub * 0.8), b = um(e.semi.nota - a); return { a:a, b:b }; }
+    aptas.forEach(function(e, i){
+      if (i === nFin && nFin < aptas.length) h += corte('linha de corte · ' + plural(nFin, 'vaga', 'vagas'), true);
+      var p = partesDe(e);
+      h += linha(e, pos[e.id] + 'º', { dentro: e.finalista, fora: !e.finalista, sob: plural(e.semi.mentorias, 'mentoria', 'mentorias'),
+        grafico: pilha([{ v:p.a, cor:'var(--c1)' }, { v:p.b, cor:'var(--c2)' }], ['Entrega ' + num(p.a), 'Mentores ' + num(p.b)]), nota: e.semi.nota,
+        dica: nomeNaDica(e) + '|Entrega (80% de ' + num(e.semi.sub) + ')~' + num(p.a) + '~var(--c1)|Notas dos mentores (20% de ' + num(e.semi.ment) + ')~' + num(p.b) + '~var(--c2)',
+        fim: e.finalista ? '<span class="selo ok">✓ Finalista</span>' : '<span class="selo pend">Não foi à Final</span>' });
+    });
+    inaptas.forEach(function(e){
+      var p = partesDe(e);
+      h += linha(e, '', { fora:true, sob: plural(e.semi.mentorias, 'mentoria', 'mentorias'), grafico: pilha([{ v:p.a, cor:'var(--c1)' }, { v:p.b, cor:'var(--c2)' }], ['Entrega ' + num(p.a), 'Mentores ' + num(p.b)]), nota: e.semi.nota,
+        fim: '<span class="selo erro">× Menos de 3 mentorias</span>' });
+    });
+    h += '</div>';
+    var ultimaFin = aptas[nFin - 1], primeiraFora = aptas[nFin];
+    if (ultimaFin && primeiraFora && ultimaFin.semi.nota === primeiraFora.semi.nota) h += '<p class="aviso-empate">Empate na linha de corte: decidido por banca (Edital, 7.8).</p>';
+    $('quadro').innerHTML = h; dica.hidden = true;
+  }
+  // Etapa 3: corrida de pontos (o rastro mostra de onde vieram os pontos de cada equipe)
+  function desenharFinal(){
+    var fin = E.equipes.filter(function(e){ return e.finalista; }), pos = ordemFinal(fin);
+    var terminou = finalTerminou(), oficial = E.pub.final === 'oficial', h = '';
+    var tab = document.querySelector('#quadro .tabela'), tabAberta = !!(tab && tab.open), rol = document.querySelector('#quadro .tabela .rolagem'), rx = rol ? rol.scrollLeft : 0;
+    if (terminou) {
+      var empate = fin.length > 1 && (pos[fin[1].id] === pos[fin[0].id] || (fin[2] && pos[fin[2].id] === pos[fin[1].id]) || (fin[3] && pos[fin[3].id] === pos[fin[2].id]));
+      h += '<div class="secao"><h2>Pódio do Rali</h2><p class="conta">' + (oficial ? 'resultado oficial da Grande Final' : 'resultado a homologar pela Comissão Organizadora') + '</p></div><div class="podio">' + [1, 0, 2].map(function(k){
+        var e = fin[k]; if (!e) return '';
+        var p = pos[e.id];
+        return '<div class="deg p' + (k + 1) + '"><div class="lugar">' + p + 'º lugar</div><div class="garagem" aria-hidden="true">' + carro(e, k === 0 ? 150 : 124, { numero: numeroCarro(e) }) + '</div><h3>' + esc(nomeDe(e)) + '</h3><div class="num">' + num(totalFinal(e)) + '</div><div class="pts">pontos</div><div class="premio">' + maiuscula(premioDe(e, fin, pos)).replace(/^Prêmio de /, '') + '</div></div>';
+      }).join('') + '</div>';
+      if (empate) h += '<p class="aviso-empate">Há empate entre as primeiras colocadas mesmo depois dos critérios do Edital (nota da Banca e pergunta sobre a solução): a Banca Final decide (Edital, 7.11).</p>';
+      desempates(fin, pos).forEach(function(t){ h += '<p class="aviso-empate">' + t + '</p>'; });
+    }
+    h += '<div class="secao"><h2>' + (terminou ? 'Classificação final' : 'A corrida da Grande Final') + '</h2><p class="conta">quem somar mais pontos vence · até 100' + (terminou ? '' : ' · a Banca Final vale 50') + '</p></div>' + legenda(PARTES_FINAL) +
+      pista(fin, PISTA_F, {
+        progresso: totalFinal,
+        posicao: function(e){ return pos[e.id] + 'º'; },
+        resumo: function(e){ var p = pos[e.id]; return e.fim.banca === null ? 'aguarda a Banca' : (terminou && p <= 3 ? premioDe(e, fin, pos) + (oficial ? '' : ' (a homologar)') : 'já se apresentou'); },
+        rastro: function(e){ return PARTES_FINAL.map(function(p){ var v = e.fim[p.k] || 0; return v > 0 ? '<i style="flex:' + v + ' 1 0;background:' + p.cor + '"></i>' : ''; }).join(''); },
+        valor: function(e){ return num(totalFinal(e)) + '<small>' + (e.fim.banca === null ? 'parcial' : 'pontos') + '</small>'; },
+        dica: function(e){ return nomeNaDica(e) + '|' + PARTES_FINAL.map(function(p){ return p.nome + '~' + (p.k === 'banca' && e.fim.banca === null ? 'na Grande Final' : num(e.fim[p.k] || 0) + ' de ' + p.max) + '~' + p.cor; }).join('|'); }
+      }) +
+      '<details class="tabela"' + (tabAberta ? ' open' : '') + '><summary>Ver os pontos em tabela</summary><div class="rolagem"><table><caption class="sr">Pontos da Grande Final por equipe</caption><thead><tr><th scope="col">Equipe</th>' +
+      PARTES_FINAL.map(function(p){ return '<th scope="col">' + esc(p.nome) + '</th>'; }).join('') + '<th scope="col">Total</th></tr></thead><tbody>' +
+      fin.map(function(e){ return '<tr><th scope="row">' + pos[e.id] + 'º · ' + esc(nomeDe(e)) + '</th>' + PARTES_FINAL.map(function(p){ return '<td>' + (p.k === 'banca' && e.fim.banca === null ? '—' : num(e.fim[p.k] || 0)) + '</td>'; }).join('') + '<td>' + num(totalFinal(e)) + '</td></tr>'; }).join('') +
+      '</tbody></table></div></details>';
+    $('quadro').innerHTML = h; dica.hidden = true;
+    var rol2 = document.querySelector('#quadro .tabela .rolagem'); if (rol2) rol2.scrollLeft = rx;
+    soltarCarros();
+  }
+  function desenharQuadro(){
+    var ab = fasesAbertas();
+    if (!ab[aba]) { $('quadro').innerHTML = '<div class="fechado"><b>' + (aba === 's' ? 'A Semifinal ainda não começou' : 'A Grande Final ainda não começou') + '</b>' +
+      (aba === 's' ? 'Abre em 24/02/2027, com a divulgação das 20 semifinalistas (evento às 19h). Mentorias online de 25/02 a 23/03/2027, no mínimo 3; entrega única até 24/03/2027, às 23h59.' : 'Abre em 06/04/2027, com a divulgação das finalistas (até 15). Grande Final em 13/05/2027, à noite, na INSIDE Sistemas.') + '</div>'; return; }
+    if (aba === 'c') { if (resultadoCFinal()) desenharResultadoC(); else desenharAndamentoC(); }
+    else if (aba === 's') desenharSemi();
+    else desenharFinal();
+  }
+  function desenharTudo(){ desenharRota(); desenharFases(); desenharKpis(); desenharIndicadores(); desenharQuadro(); }
+
+  /* ===================== eventos ===================== */
+  $('fases').addEventListener('click', function(ev){ var b = ev.target.closest('.fase'); if (!b) return; aba = b.getAttribute('data-aba'); comFoco(function(){ desenharFases(); desenharKpis(); desenharIndicadores(); desenharQuadro(); }); });
+  $('quadro').addEventListener('click', function(ev){
+    var f = ev.target.closest('.fchip'); if (f) { filtro = f.getAttribute('data-f'); if (filtro === 'todas') desafio = ''; desenharLista(); return; }
+    var m = ev.target.closest('[data-modo]'); if (m) { modo = m.getAttribute('data-modo'); comFoco(desenharAndamentoC); }
+  });
+  $('quadro').addEventListener('input', function(ev){ if (ev.target.id === 'busca') { busca = ev.target.value; desenharLista(); } });
+  $('quadro').addEventListener('change', function(ev){ if (ev.target.id === 'f-des') { desafio = ev.target.value; desenharLista(); } });
+  // os indicadores lembram se a pessoa os abriu ou fechou (o evento toggle não sobe: captura)
+  $('indic').addEventListener('toggle', function(ev){ if (ev.target.id === 'indic-det') indicAberto = ev.target.open; }, true);
+  var dica = $('dica');
+  function mostrarDica(el, x, y){
+    var d = el.getAttribute('data-dica'); if (!d) { dica.hidden = true; return; }
+    var p = d.split('|');
+    dica.innerHTML = '<b>' + esc(p[0]) + '</b>' + p.slice(1).map(function(s){ var a = s.split('~'); return '<span>' + (a[2] ? '<i style="background:' + esc(a[2]) + '"></i>' : '') + esc(a[0]) + '<em>' + esc(a[1]) + '</em></span>'; }).join('');
+    dica.hidden = false;
+    var w = dica.offsetWidth, h = dica.offsetHeight;
+    dica.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, x + 14)) + 'px';
+    dica.style.top = (y + h + 24 > window.innerHeight ? y - h - 12 : y + 18) + 'px';
+  }
+  $('quadro').addEventListener('mousemove', function(ev){ var l = ev.target.closest('[data-dica]'); if (l) mostrarDica(l, ev.clientX, ev.clientY); else dica.hidden = true; });
+  $('quadro').addEventListener('mouseleave', function(){ dica.hidden = true; });
+  $('quadro').addEventListener('focusin', function(ev){
+    // a raia focada não pode ficar escondida atrás dos cabeçalhos presos no topo
+    var alvo = ev.target.closest('.item') || ev.target, r = alvo.getBoundingClientRect(), topo = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--topo')) || 0, cab = document.querySelector('#quadro .corrida-topo');
+    if (cab) { var rc = cab.getBoundingClientRect(); if (rc.top <= topo + 1) topo = Math.max(topo, rc.bottom); }
+    if (r.top < topo + 4) window.scrollBy(0, r.top - topo - 8);
+    var l = ev.target.closest('[data-dica]'); if (l) { var rr = l.getBoundingClientRect(); mostrarDica(l, rr.left + 60, rr.top + rr.height / 2); }
+  });
+  $('quadro').addEventListener('focusout', function(){ dica.hidden = true; });
+
+  /* ===================== partida ===================== */
+  $('fonte').innerHTML = 'Dados de <b>' + esc(R.geradoEm || '—') + '</b>&nbsp;· lista das habilitadas publicada em <b>' + esc(R.listaEm || '—') + '</b>';
+  $('fonte').hidden = false;
+  if (R.listaEm) $('lista-em').textContent = R.listaEm;
+  if (E.agora > FIM_RESPOSTA_HAB) $('recurso').textContent = 'o prazo de recurso contra ela terminou em 29/12/2026, às 23h59, e o prazo de resposta aos recursos, em 08/01/2027 (Complemento nº 1, itens 7.16 a 7.18)';
+  else if (E.agora > FIM_RECURSO_HAB) $('recurso').textContent = 'o prazo de recurso contra ela terminou em 29/12/2026, às 23h59; os recursos recebidos são respondidos até 08/01/2027, e a lista pode mudar (Complemento nº 1, itens 7.16 a 7.18)';
+  $('conteudo').hidden = false;
+  desenharTudo();
+  // o relógio anda: a contagem regressiva e a posição de HOJE são refeitas quando mudam (uma vez por minuto, no máximo)
+  var chave = chaveAgora();
+  setInterval(function(){ E.agora = Date.now(); var k = chaveAgora(); if (k !== chave) { chave = k; desenharRota(); if (aba === 'c') desenharKpis(); } }, 60000);
+})();
+</script>
+</body>
+</html>
