@@ -242,6 +242,13 @@ main{padding-top:24px}
 .tags{margin-top:10px;color:var(--apagado);font-size:16px}
 .tag{display:inline-block}
 .tag:not(:last-child)::after{content:"·";content:"·"/"";margin:0 .3em}
+/* mês recolhido: só o nome e o botão, no lugar dos cartões */
+.abre-mes{grid-column:2;justify-self:start;margin-top:20px;background:var(--campo);font-size:16px}
+.month.fechado{padding-block:0} .month.fechado .event{display:none} .month.fechado>h2{position:static;padding:12px 0} .month.fechado .abre-mes{margin:8px 0}
+.abre-mes::after{content:"";width:8px;height:8px;margin:4px 0 0 2px;border:solid currentColor;border-width:2px 0 0 2px;transform:rotate(45deg)}
+.month.fechado .abre-mes::after{margin-top:-5px;border-width:0 2px 2px 0}
+@media (max-width:900px){.abre-mes{grid-column:1} .month.fechado{grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:16px} .month.fechado .abre-mes{grid-column:2}}
+@media print{.abre-mes{display:none!important} .month.fechado .event:not([hidden]){display:grid}}
 /* rodapé: como foi montado, onde achar mais e as fontes, que abrem quando a pessoa quer */
 .wrap>footer{margin-top:80px;background:var(--bloco);color:var(--bloco-texto);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 64px;padding-block:52px;font-size:16px;line-height:1.6}
 .wrap>footer strong{color:var(--bloco-tinta)}
@@ -320,7 +327,7 @@ document.addEventListener('DOMContentLoaded',function(){
   <header>
     <h1>Radar IA 2026–27<span class="dot">.</span></h1>
     <p class="sub">Mapeamento curado dos eventos de inteligência artificial que valem seu tempo — do maior encontro do Brasil às conferências de pesquisa, hackathons gratuitos e eventos de agentes no mundo. Cada evento traz o motivo prático de ir (ou de assistir de longe) e o prazo de inscrição quando conhecido.</p>
-    <span class="updated">Atualizado em 2 nov 2026 · atualização automática semanal · horizonte: out/2026 → ago/2027</span>
+    <span class="updated">Atualizado em 23 dez 2026 · jan/2027 a dez/2027</span>
   </header>
 
   <div class="rali-destaque">
@@ -354,223 +361,6 @@ document.addEventListener('DOMContentLoaded',function(){
 
   <main id="list">
 
-    <section class="month" data-month="2026-10">
-      <h2>Outubro 2026</h2>
-
-      <article class="event" data-local="brasil" data-cat="handson" data-remoto="sim">
-        <div class="date">até 17 out<small>online + regional</small></div>
-        <div>
-          <h3><a href="https://akcitcamp.ceia.digital/" target="_blank" rel="noopener">AKCIT Camp 2026 — Agentes de IA</a></h3>
-          <p class="place">Trilha online (inscrição até 17 out) + hackathons regionais presenciais nas 5 regiões do Brasil + final em São Paulo · gratuito</p>
-          <p class="why"><strong>Por que vale:</strong> descrito como o maior hackathon do Brasil focado em agentes de IA — programa estruturado com capacitação online de 2 semanas antes do hackathon, o que dá uma base técnica real antes de construir, e final com viagem paga para São Paulo.</p>
-          <p class="deadline" data-deadline="2026-10-17">Trilha online encerrada (17 out) — hackathons regionais presenciais e a final em São Paulo seguem no calendário</p>
-          <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-handson">Hackathon</span><span class="tag plain">Grátis</span></div>
-        </div>
-      </article>
-
-      <article class="event past" data-local="mundo" data-cat="handson" data-remoto="sim">
-        <div class="date">16–20 out<small>híbrido</small></div>
-        <div>
-          <h3><a href="https://lablab.ai/ai-hackathons/techex-amsterdam-hackathon" target="_blank" rel="noopener">TechEx Amsterdam Hackathon</a></h3>
-          <p class="place">Online (16–19 out) + fase presencial em Amsterdã (19–20 out) · gratuito</p>
-          <p class="why"><strong>Por que vale:</strong> hackathon da lablab.ai encaixado na semana da AI &amp; Big Data Expo Europe (logo abaixo) — quem já vai para Amsterdã aproveita a viagem para também construir algo com equipes internacionais.</p>
-          <p class="deadline" data-deadline="2026-10-16">Build online começa 16 out — inscrição gratuita na lablab.ai</p>
-          <div class="tags"><span class="tag cat-handson">Hackathon</span><span class="tag plain">Grátis</span><span class="tag plain">Híbrido</span></div>
-        </div>
-      </article>
-
-      <article class="event past" data-local="mundo" data-cat="negocios" data-remoto="nao">
-        <div class="date">20–21 out<small>ter–qua</small></div>
-        <div>
-          <h3><a href="https://www.ai-expo.net/europe/" target="_blank" rel="noopener">AI &amp; Big Data Expo Europe</a></h3>
-          <p class="place">Amsterdã, Holanda</p>
-          <p class="why"><strong>Por que vale:</strong> feira ampla de IA + dados com expositores de ferramentas enterprise — bom para comparar fornecedores e ver demos lado a lado em um só lugar.</p>
-          <div class="tags"><span class="tag cat-negocios">Negócios &amp; aplicação</span><span class="tag plain">Feira / expo</span></div>
-        </div>
-      </article>
-
-      <article class="event past" data-local="mundo" data-cat="dev" data-remoto="nao">
-        <div class="date">22–23 out<small>qui–sex</small></div>
-        <div>
-          <h3><a href="https://www.crossmint.com/learn/ai-agent-conference-calendar" target="_blank" rel="noopener">AGNTCon + MCPCon North America</a></h3>
-          <p class="place">San José, Califórnia, EUA</p>
-          <p class="why"><strong>Por que vale:</strong> conferência dedicada a agentes de IA e ao protocolo MCP — se você constrói automações com Claude, ChatGPT ou agentes próprios, é o evento mais diretamente útil do calendário.</p>
-          <div class="tags"><span class="tag cat-dev">Dev &amp; agentes</span><span class="tag plain">MCP</span><span class="tag plain">Presencial</span></div>
-        </div>
-      </article>
-
-      <article class="event past" data-local="mundo" data-cat="handson" data-remoto="sim">
-        <div class="date">até 23 out<small>online</small></div>
-        <div>
-          <h3><a href="https://devpost.com/hackathons" target="_blank" rel="noopener">Build, Ship, Shape: Amazon Developer Hackathon</a></h3>
-          <p class="place">100% online (Devpost) · gratuito · US$ 138.000 em prêmios</p>
-          <p class="why"><strong>Por que vale:</strong> hackathon bem financiado da Amazon com trilhas específicas (Fire TV, Alexa+, Bee, Ring) — premiação alta por trilha e infraestrutura real de produtos de consumo para testar agentes de IA, não só uma API genérica.</p>
-          <p class="deadline" data-deadline="2026-10-23">Submissão até 23 out, 12h (horário do Pacífico dos EUA)</p>
-          <div class="tags"><span class="tag cat-handson">Hackathon</span><span class="tag plain">Grátis</span><span class="tag plain">Online</span></div>
-        </div>
-      </article>
-
-      <article class="event past" data-local="brasil" data-cat="pesquisa" data-remoto="nao">
-        <div class="date">27–29 out<small>ter–qui</small></div>
-        <div>
-          <h3><a href="https://dssbr.com.br/" target="_blank" rel="noopener">DSSBR 2026 — Data Science Summit Brasil</a></h3>
-          <p class="place">Instituto de Engenharia do Paraná (IEP) · Curitiba, PR</p>
-          <p class="why"><strong>Por que vale:</strong> 5ª edição (desde 2018) organizada pelo Tecpar, com 78 palestrantes e 72 palestras em trilhas de IA, big data, agro, saúde, jurídico e computação quântica — conteúdo aplicado, com histórico consolidado e ingresso bem mais barato que os megaeventos de SP.</p>
-          <p class="deadline">Ingressos (2º lote): FullPass R$ 670 · One Day R$ 290</p>
-          <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-pesquisa">Pesquisa</span><span class="tag plain">Presencial</span></div>
-        </div>
-      </article>
-
-      <article class="event past" data-local="brasil" data-cat="negocios" data-remoto="nao">
-        <div class="date">28–29 out<small>qua–qui</small></div>
-        <div>
-          <h3><a href="https://experience2026.aibrasil.ai/" target="_blank" rel="noopener">AI Brasil Experience 2026</a></h3>
-          <p class="place">Distrito Anhembi · São Paulo, SP</p>
-          <p class="why"><strong>Por que vale:</strong> considerado o maior evento de IA aplicada a negócios do Brasil, com foco em labs hands-on e trilhas corporativas — o ingresso Prime inclui workshops e contato direto com pesquisadores do CEIA, o que dá mais conteúdo prático por real gasto do que a maioria dos eventos desse porte.</p>
-          <p class="deadline">Ingresso Experience R$ 597 · Prime R$ 1.197 (com workshops e acesso ao CEIA) — valores por lote</p>
-          <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-negocios">Negócios &amp; aplicação</span><span class="tag plain">Hands-on</span></div>
-        </div>
-      </article>
-
-      <article class="event past" data-local="mundo" data-cat="handson" data-remoto="sim">
-        <div class="date">até 30 out<small>online</small></div>
-        <div>
-          <h3><a href="https://nebiusglobalaihackathon.devpost.com/" target="_blank" rel="noopener">Nebius x NVIDIA Global AI Hackathon</a></h3>
-          <p class="place">100% online (Devpost) · gratuito · US$ 39.000 em prêmios (US$ 20.000 no grand prize)</p>
-          <p class="why"><strong>Por que vale:</strong> desafio aberto desde agosto com categorias específicas (agentes, apps de IA, IA pessoal, IA física) usando modelos abertos da NVIDIA em infraestrutura da Nebius — boa forma de testar hardware/nuvem alternativa à dos hyperscalers de sempre, de graça e no seu tempo.</p>
-          <p class="deadline" data-deadline="2026-10-30">Submissão até 30 out, 10h (horário do Pacífico dos EUA)</p>
-          <div class="tags"><span class="tag cat-handson">Hackathon</span><span class="tag plain">Grátis</span><span class="tag plain">Online</span></div>
-        </div>
-      </article>
-    </section>
-
-    <section class="month" data-month="2026-11">
-      <h2>Novembro 2026</h2>
-
-      <article class="event" data-local="mundo" data-cat="handson" data-remoto="sim">
-        <div class="date">até 2 nov<small>online + Dubai</small></div>
-        <div>
-          <h3><a href="https://lablab.ai/ai-hackathons/ai-genesis-2026" target="_blank" rel="noopener">AI Genesis 2026</a></h3>
-          <p class="place">Online (submissões) + build presencial em Dubai (2 nov) · gratuito</p>
-          <p class="why"><strong>Por que vale:</strong> hackathon global híbrido da lablab.ai — os finalistas selecionados fazem um dia de build presencial em Dubai e apresentam pitches na conferência /function1, com bom alcance internacional para quem só participa remoto até a fase de submissão.</p>
-          <p class="deadline" data-deadline="2026-11-02">Submissões até 2 nov — finalistas convidados para Dubai; vencedores anunciados em 3 nov</p>
-          <div class="tags"><span class="tag cat-handson">Hackathon</span><span class="tag plain">Grátis</span><span class="tag plain">Online</span></div>
-        </div>
-      </article>
-
-      <article class="event" data-local="brasil" data-cat="dev" data-remoto="nao">
-        <div class="date">6 nov<small>sex</small></div>
-        <div>
-          <h3><a href="https://events.openai.com/devdayexchange2026" target="_blank" rel="noopener">OpenAI DevDay Exchange São Paulo</a></h3>
-          <p class="place">São Paulo, SP</p>
-          <p class="why"><strong>Por que vale:</strong> primeira edição do DevDay em solo brasileiro — Brasil é o 2º país em uso de desenvolvedores OpenAI no mundo. Atualizações de produto, sessões técnicas e contato direto com o time da OpenAI sem precisar viajar para os EUA.</p>
-          <p class="deadline">Candidaturas encerradas — seleção já concluída; acompanhe eventuais vagas remanescentes em events.openai.com/devdayexchange2026</p>
-          <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-dev">Dev &amp; agentes</span><span class="tag plain">Presencial</span></div>
-        </div>
-      </article>
-
-      <article class="event" data-local="brasil" data-cat="handson" data-remoto="nao">
-        <div class="date">6 nov<small>sex</small></div>
-        <div>
-          <h3><a href="https://jornal.usp.br/universidade/hackathon-desafia-estudantes-a-encontrar-falhas-em-modelos-de-inteligencia-artificial/" target="_blank" rel="noopener">Boom — Break Our Model</a></h3>
-          <p class="place">Escola Politécnica da USP · São Paulo, SP · gratuito</p>
-          <p class="why"><strong>Por que vale:</strong> hackathon de red-teaming — em vez de construir sobre modelos de IA, o desafio é achar falhas e vieses neles. Puxado por uma universidade de referência, é uma porta de entrada rara para segurança de IA aplicada no Brasil.</p>
-          <p class="deadline" data-deadline="2026-10-22">Inscrições gratuitas até 22 out</p>
-          <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-handson">Hackathon</span><span class="tag plain">Grátis</span></div>
-        </div>
-      </article>
-
-      <article class="event" data-local="mundo" data-cat="handson" data-remoto="sim">
-        <div class="date">até 8 nov<small>online + onsite</small></div>
-        <div>
-          <h3><a href="https://lablab.ai/ai-hackathons/vultr-hackathon" target="_blank" rel="noopener">Vultr: Agent Rush Hackathon</a></h3>
-          <p class="place">Online (3–8 nov) com fase presencial no dia 8 · gratuito</p>
-          <p class="why"><strong>Por que vale:</strong> hackathon curto e focado em agentes de IA usando infraestrutura cloud da Vultr — formato enxuto de uma semana, bom para testar uma ideia de agente sem comprometer o mês inteiro.</p>
-          <p class="deadline" data-deadline="2026-11-08">Build online começa 3 nov — inscrição gratuita na lablab.ai</p>
-          <div class="tags"><span class="tag cat-handson">Hackathon</span><span class="tag plain">Grátis</span><span class="tag plain">Online</span></div>
-        </div>
-      </article>
-
-      <article class="event" data-local="mundo" data-cat="festival" data-remoto="nao">
-        <div class="date">9–12 nov<small>seg–qui</small></div>
-        <div>
-          <h3><a href="https://websummit.com/" target="_blank" rel="noopener">Web Summit Lisboa 2026</a></h3>
-          <p class="place">Lisboa, Portugal · ~70.000 participantes</p>
-          <p class="why"><strong>Por que vale:</strong> o maior festival de tecnologia da Europa, com IA dominando os palcos. Para brasileiros é o grande evento internacional "em casa": muito conteúdo e networking em português, e ponte natural com investidores europeus.</p>
-          <p class="deadline" data-deadline="2026-11-09">Early bird ~€895 — sobe para €995+ perto do evento · pacote startup desde €495</p>
-          <div class="tags"><span class="tag cat-festival">Ecossistema</span><span class="tag plain">Fala-se português</span><span class="tag plain">Presencial</span></div>
-        </div>
-      </article>
-
-      <article class="event" data-local="mundo" data-cat="dev" data-remoto="sim">
-        <div class="date">10–12 nov<small>ter–qui</small></div>
-        <div>
-          <h3><a href="https://ai.engineer/code/2026" target="_blank" rel="noopener">AI Engineer Code Summit</a></h3>
-          <p class="place">San Francisco, EUA · palestras publicadas no YouTube depois</p>
-          <p class="why"><strong>Por que vale:</strong> a série AI Engineer virou referência técnica em engenharia de agentes e coding agents, com palestrantes de OpenAI, Anthropic, Cursor e Cognition. Mesmo sem ir (é por aplicação/convite), as palestras publicadas depois estão entre o conteúdo técnico mais denso e prático disponível de graça.</p>
-          <p class="deadline">Presença por aplicação (não é venda de ingresso aberta) — candidatura em apply.ai.engineer</p>
-          <div class="tags"><span class="tag cat-dev">Dev &amp; agentes</span><span class="tag plain">Conteúdo grátis depois</span></div>
-        </div>
-      </article>
-
-      <article class="event" data-local="mundo" data-cat="handson" data-remoto="sim">
-        <div class="date">até 12 nov<small>online</small></div>
-        <div>
-          <h3><a href="https://paypalaihackathon.devpost.com/" target="_blank" rel="noopener">PayPal AI Hackathon</a></h3>
-          <p class="place">100% online (Devpost) · gratuito · US$ 69.750 em prêmios</p>
-          <p class="why"><strong>Por que vale:</strong> desafio bem financiado sobre pagamentos e comércio agêntico (agentes que compram e pagam por conta própria) — tema cada vez mais relevante e com categorias extras (AG Grid, APIMatic) que ampliam as chances de premiação mesmo sem vencer o grande prêmio.</p>
-          <p class="deadline" data-deadline="2026-11-12">Submissão até 12 nov, 14h (horário do Pacífico dos EUA) — vencedores em 21 dez</p>
-          <div class="tags"><span class="tag cat-handson">Hackathon</span><span class="tag plain">Grátis</span><span class="tag plain">Online</span></div>
-        </div>
-      </article>
-
-      <article class="event" data-local="mundo" data-cat="dev" data-remoto="sim">
-        <div class="date">17–20 nov<small>ter–sex</small></div>
-        <div>
-          <h3><a href="https://ignite.microsoft.com/" target="_blank" rel="noopener">Microsoft Ignite 2026</a></h3>
-          <p class="place">Moscone Center · San Francisco, EUA · 20.000+ participantes presenciais · com opção virtual gratuita</p>
-          <p class="why"><strong>Por que vale:</strong> a conferência técnica anual da Microsoft, com agenda 2026 centrada em IA agêntica em produção (Copilot, Agent 365, infraestrutura Azure AI e segurança para agentes) — mais de 830 sessões e histórico consolidado de décadas. A transmissão digital gratuita cobre os keynotes e boa parte do conteúdo técnico sem custo de viagem.</p>
-          <div class="tags"><span class="tag cat-dev">Dev &amp; agentes</span><span class="tag plain">Conteúdo online grátis</span><span class="tag plain">Presencial</span></div>
-        </div>
-      </article>
-
-      <article class="event" data-local="mundo" data-cat="negocios" data-remoto="nao">
-        <div class="date">30 nov–4 dez<small>seg–sex</small></div>
-        <div>
-          <h3><a href="https://aws.amazon.com/events/reinvent/" target="_blank" rel="noopener">AWS re:Invent 2026</a></h3>
-          <p class="place">Las Vegas, EUA · 50.000+ participantes</p>
-          <p class="why"><strong>Por que vale:</strong> o maior evento de cloud do mundo, com agentes de IA e infraestrutura de modelos dominando o keynote nos últimos anos. Nesta edição o re:Inforce (segurança) passa a acontecer junto — bom termômetro de para onde a IA empresarial está indo.</p>
-          <div class="tags"><span class="tag cat-negocios">Negócios &amp; aplicação</span><span class="tag plain">Presencial</span></div>
-        </div>
-      </article>
-    </section>
-
-    <section class="month" data-month="2026-12">
-      <h2>Dezembro 2026</h2>
-
-      <article class="event" data-local="mundo" data-cat="handson" data-remoto="sim">
-        <div class="date">até 1 dez<small>online</small></div>
-        <div>
-          <h3><a href="https://lablab.ai/ai-hackathons/amd-lablab-ai-academy-challenge" target="_blank" rel="noopener">Lablab x AMD AI Academy Challenge</a></h3>
-          <p class="place">100% online · gratuito · US$ 5.000 em prêmios</p>
-          <p class="why"><strong>Por que vale:</strong> desafio de longa duração (roda desde setembro) com trilha de capacitação da AMD antes do build — bom para quem quer aprender no próprio ritmo e só precisa de um empurrão final antes do fechamento.</p>
-          <p class="deadline" data-deadline="2026-12-01">Submissão até 1 dez — inscrição gratuita na lablab.ai</p>
-          <div class="tags"><span class="tag cat-handson">Hackathon</span><span class="tag plain">Grátis</span><span class="tag plain">Online</span></div>
-        </div>
-      </article>
-
-      <article class="event" data-local="mundo" data-cat="pesquisa" data-remoto="sim">
-        <div class="date">6–12 dez<small>dom–sáb</small></div>
-        <div>
-          <h3><a href="https://neurips.cc/" target="_blank" rel="noopener">NeurIPS 2026</a></h3>
-          <p class="place">Sydney, Austrália · hubs paralelos em Atlanta e Paris (9–13 dez)</p>
-          <p class="why"><strong>Por que vale:</strong> a conferência de pesquisa em IA mais influente do mundo, na 40ª edição e pela primeira vez em formato multi-hub. O que aparece aqui vira produto 12–18 meses depois — acompanhar os papers premiados é ver o futuro com antecedência.</p>
-          <p class="deadline" data-deadline="2026-10-30">Inscrição antecipada (com desconto) até 30 out — depois só registro regular, mais caro</p>
-          <div class="tags"><span class="tag cat-pesquisa">Pesquisa</span><span class="tag plain">Papers abertos</span><span class="tag plain">Multi-hub</span></div>
-        </div>
-      </article>
-    </section>
-
     <section class="month" data-month="2027-01">
       <h2>Janeiro 2027</h2>
 
@@ -578,9 +368,108 @@ document.addEventListener('DOMContentLoaded',function(){
         <div class="date">6–9 jan<small>qua–sáb</small></div>
         <div>
           <h3><a href="https://www.ces.tech/" target="_blank" rel="noopener">CES 2027</a></h3>
-          <p class="place">Las Vegas Convention Center + Venetian Expo · Las Vegas, EUA · keynotes transmitidas online</p>
-          <p class="why"><strong>Por que vale:</strong> o termômetro anual de IA em produtos de consumo — robôs, carros, wearables e casa inteligente. As keynotes online bastam para captar as tendências do ano sem passagem aérea.</p>
-          <div class="tags"><span class="tag cat-festival">Ecossistema</span><span class="tag plain">Keynotes online</span></div>
+          <p class="place">Las Vegas, EUA · presencial, só para maiores de 18 que atuam no setor · parte das palestras transmitida online</p>
+          <p class="why"><strong>Por que vale:</strong> mostra o que chega às lojas e às casas nos próximos meses com IA: robôs, carros, relógios e eletrodomésticos. Para quem ensina ou vende tecnologia, ver as palestras principais em live.ces.tech já dá um bom resumo do ano.</p>
+          <p class="deadline">Inscrição aberta: passe básico a US$ 350</p>
+          <div class="tags"><span class="tag cat-festival">Ecossistema</span><span class="tag plain">Presencial</span><span class="tag plain">Transmissão online</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="mundo" data-cat="handson" data-remoto="sim">
+        <div class="date">8–15 jan<small>sex–sex</small></div>
+        <div>
+          <h3><a href="https://ghw.mlh.com/events/beginners-week2" target="_blank" rel="noopener">Global Hack Week: Beginners</a></h3>
+          <p class="place">100% online, em inglês, grátis</p>
+          <p class="why"><strong>Por que vale:</strong> semana da MLH para quem nunca participou de hackathon: desafios curtos, aulas ao vivo e conversa no Discord. O estudante de curso técnico pode montar os primeiros projetos do portfólio antes da volta às aulas.</p>
+          <p class="deadline">Inscrição gratuita no site da MLH. Menores de 18 anos devem conferir as regras de idade ao se inscrever</p>
+          <div class="tags"><span class="tag cat-handson">Hackathon</span><span class="tag plain">Online</span><span class="tag plain">Grátis</span><span class="tag plain">Iniciantes</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="brasil" data-cat="handson" data-remoto="nao">
+        <div class="date">até 15 jan<small>inscrição</small></div>
+        <div>
+          <h3><a href="https://lp.cubo.itau/desafio-desenrola-inova" target="_blank" rel="noopener">Desafio Desenrola Inova (Itaú e Cubo)</a></h3>
+          <p class="place">Imersão presencial no Cubo Itaú, São Paulo, SP, em 27 e 28 de fevereiro de 2027, grátis, com ajuda de custo para quem é de fora</p>
+          <p class="why"><strong>Por que vale:</strong> para startups, universidades e instituições sem fins lucrativos com CNPJ e equipe de 3 a 5 pessoas maiores de 18 anos. Até 10 equipes criam uma ferramenta digital de educação financeira. Três recebem prêmio de R$ 20 mil a R$ 50 mil e um contrato de R$ 373 mil cada para desenvolver a solução.</p>
+          <p class="deadline" data-deadline="2027-01-15">Inscrição gratuita até 15 de janeiro, só para organizações com CNPJ</p>
+          <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-handson">Hackathon</span><span class="tag plain">Presencial</span><span class="tag plain">Grátis</span><span class="tag plain">Só com CNPJ</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="mundo" data-cat="handson" data-remoto="sim">
+        <div class="date">18 jan–22 abr<small>seg–qui</small></div>
+        <div>
+          <h3><a href="https://www.teensinai.com/global-ai-techathon/" target="_blank" rel="noopener">Global AI Techathon (Teens in AI)</a></h3>
+          <p class="place">Online, com etapas locais em fevereiro, em inglês, grátis</p>
+          <p class="why"><strong>Por que vale:</strong> para adolescentes de 13 a 18 anos, sem exigir experiência com IA ou programação. As equipes escolhem um problema real, criam uma solução com IA e apresentam o projeto, com apoio de mentores. É uma opção para professores que querem levar uma turma do ensino médio ou técnico a uma competição internacional.</p>
+          <p class="deadline">Inscrição gratuita pelo site, sem data limite informada</p>
+          <div class="tags"><span class="tag cat-handson">Hackathon</span><span class="tag plain">Online</span><span class="tag plain">Grátis</span><span class="tag plain">13 a 18 anos</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="mundo" data-cat="negocios" data-remoto="nao">
+        <div class="date">20–22 jan<small>qua–sex</small></div>
+        <div>
+          <h3><a href="https://uk.bettshow.com/" target="_blank" rel="noopener">Bett UK 2027</a></h3>
+          <p class="place">ExCeL London, Londres, Reino Unido · presencial · grátis para educadores</p>
+          <p class="why"><strong>Por que vale:</strong> feira de tecnologia para a educação, com mais de 700 expositores e muita conversa sobre IA na sala de aula. Serve a professores e gestores de escola que querem ver as ferramentas funcionando. Quem não viaja tem a Bett Brasil, de 4 a 7 de maio, em São Paulo.</p>
+          <div class="tags"><span class="tag cat-negocios">Negócios &amp; aplicação</span><span class="tag plain">Presencial</span><span class="tag plain">Grátis para educadores</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="mundo" data-cat="handson" data-remoto="sim">
+        <div class="date">até 21 jan<small>online</small></div>
+        <div>
+          <h3><a href="https://www.kaggle.com/competitions/santa-2026/overview" target="_blank" rel="noopener">Santa 2026: The Elf Calculator (Kaggle)</a></h3>
+          <p class="place">100% online (Kaggle), em inglês, grátis, US$ 50 mil em prêmios</p>
+          <p class="why"><strong>Por que vale:</strong> o desafio de fim de ano do Kaggle: escrever programas de aritmética com o menor número de passos em 1.000 quebra-cabeças. Bom para quem gosta de lógica e algoritmos e quer treinar nas férias, sozinho ou em equipe de até 5. Para maiores de 18 anos.</p>
+          <p class="deadline" data-deadline="2027-01-21">Entrada até 21 de janeiro e envio final até 28 de janeiro, às 20h59 de Brasília</p>
+          <div class="tags"><span class="tag cat-handson">Hackathon</span><span class="tag plain">Online</span><span class="tag plain">Grátis</span><span class="tag plain">18+</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="mundo" data-cat="handson" data-remoto="sim">
+        <div class="date">25 jan–11 fev<small>seg–qui</small></div>
+        <div>
+          <h3><a href="https://www.developerweek.com/hackathon/" target="_blank" rel="noopener">DeveloperWeek 2027 Hackathon</a></h3>
+          <p class="place">Online, com etapa presencial em Santa Clara, EUA, em 10 e 11 de fevereiro, em inglês</p>
+          <p class="why"><strong>Por que vale:</strong> bom primeiro hackathon internacional para quem programa, desenha produto ou cuida do negócio: a equipe pode se formar pela internet e entregar sem viajar. São mais de duas semanas para construir, usando ferramentas das empresas patrocinadoras.</p>
+          <p class="deadline" data-deadline="2027-02-11">Entrega até 11 de fevereiro, às 15h de Brasília, com inscrição prévia obrigatória no Devpost</p>
+          <div class="tags"><span class="tag cat-handson">Hackathon</span><span class="tag plain">Online</span><span class="tag plain">Presencial</span><span class="tag plain">Em inglês</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="brasil" data-cat="dev" data-remoto="nao">
+        <div class="date">27–28 jan<small>qua–qui</small></div>
+        <div>
+          <h3><a href="https://www.nvidia.com/pt-br/gtc-summit/" target="_blank" rel="noopener">NVIDIA GTC Summit São Paulo 2027</a></h3>
+          <p class="place">Transamerica Expo Center, São Paulo, SP, conferência gratuita no dia 28 e treinamentos pagos no dia 27 (R$ 216 ou R$ 432)</p>
+          <p class="why"><strong>Por que vale:</strong> para quem programa, pesquisa ou ensina IA: mais de 50 sessões e demonstrações sobre agentes, modelos abertos e robótica, sem pagar entrada na conferência. Quem participa também pode fazer exame de certificação da NVIDIA de graça. Menor de 18 anos só entra acompanhado.</p>
+          <p class="deadline">Inscrição obrigatória. Em 23 de dezembro o site oferecia lista de espera</p>
+          <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-dev">Dev &amp; agentes</span><span class="tag plain">Presencial</span><span class="tag plain">Grátis</span><span class="tag plain">Lista de espera</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="mundo" data-cat="handson" data-remoto="sim">
+        <div class="date">até 31 jan<small>online</small></div>
+        <div>
+          <h3><a href="https://starfieldlabs.ai/ai-hackathons/ultimate-ai-game-hackathon" target="_blank" rel="noopener">Ultimate AI Game Hackathon</a></h3>
+          <p class="place">100% online, em inglês, grátis</p>
+          <p class="why"><strong>Por que vale:</strong> dois meses para criar um jogo com ajuda de IA, sozinho ou em equipe de até 6 pessoas, sem precisar saber programar. Todo projeto enviado ganha certificado, e cada pessoa da equipe vencedora leva um PS5 Pro e o jogo GTA VI. A página não informa idade mínima: menores devem conferir antes.</p>
+          <p class="deadline" data-deadline="2027-01-31">Inscrição e envio até 31 de janeiro, às 19h59 de Brasília</p>
+          <div class="tags"><span class="tag cat-handson">Hackathon</span><span class="tag plain">Online</span><span class="tag plain">Grátis</span><span class="tag plain">Iniciantes</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="mundo" data-cat="handson" data-remoto="sim">
+        <div class="date">~jan<small>a confirmar</small></div>
+        <div>
+          <h3><a href="https://www.dubaichamberdigital.com/en/create-ai-agents" target="_blank" rel="noopener">Create AI Agents Championship</a></h3>
+          <p class="place">Online até a entrega, finais em Dubai, grátis, tudo em inglês, data a confirmar</p>
+          <p class="why"><strong>Por que vale:</strong> para estudante, professor ou empreendedor com ideia de agente de IA: aceita quem não é técnico, sozinho ou em equipe de até 6 pessoas, e tem categoria para menores de 21 anos. O vencedor de cada uma das quatro categorias recebe US$ 150 mil. A entrega é um protótipo, uma apresentação e um vídeo.</p>
+          <p class="deadline">Inscrição e entrega fecham em janeiro de 2027, sem dia informado no site: inscreva-se logo</p>
+          <div class="tags"><span class="tag cat-handson">Hackathon</span><span class="tag plain">Online</span><span class="tag plain">Grátis</span><span class="tag plain">Em inglês</span></div>
         </div>
       </article>
     </section>
@@ -588,14 +477,90 @@ document.addEventListener('DOMContentLoaded',function(){
     <section class="month" data-month="2027-02">
       <h2>Fevereiro 2027</h2>
 
-      <article class="event" data-local="mundo" data-cat="pesquisa" data-remoto="nao">
-        <div class="date">16–23 fev<small>seg–seg</small></div>
+      <article class="event" data-local="brasil" data-cat="festival" data-remoto="nao">
+        <div class="date">1–5 fev<small>seg–sex</small></div>
+        <div>
+          <h3><a href="https://showrural.com.br/showruraldigital.html" target="_blank" rel="noopener">Show Rural Digital 2027</a></h3>
+          <p class="place">Parque do Show Rural Coopavel, Cascavel, PR, entrada e estacionamento gratuitos</p>
+          <p class="why"><strong>Por que vale:</strong> é a área de tecnologia do Show Rural Coopavel, perto de Toledo. Empresas, professores e alunos veem startups e soluções digitais para o agro. No dia 2 tem o Fórum Internacional de TI das Cooperativas e no dia 3 o Iguassu Valley Show.</p>
+          <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-festival">Ecossistema</span><span class="tag plain">Presencial</span><span class="tag plain">Grátis</span><span class="tag plain">Paraná</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="brasil" data-cat="handson" data-remoto="nao">
+        <div class="date">4–5 fev<small>qui–sex</small></div>
+        <div>
+          <h3><a href="https://showrural.com.br/agenda.html" target="_blank" rel="noopener">Hackathon Show Rural Digital 2027</a></h3>
+          <p class="place">Arena Hackathon, Show Rural Coopavel, Cascavel, PR</p>
+          <p class="why"><strong>Por que vale:</strong> o hackathon desta lista mais perto de quem estuda ou trabalha no Oeste do Paraná: em dois dias, equipes criam soluções para o agro. Serve a quem é de tecnologia, agro, design ou negócios e quer sair com protótipo e contatos na região.</p>
+          <p class="deadline">Inscrições de 2027 ainda sem anúncio no site: acompanhe o Show Rural</p>
+          <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-handson">Hackathon</span><span class="tag plain">Presencial</span><span class="tag plain">Agro</span><span class="tag plain">Paraná</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="mundo" data-cat="handson" data-remoto="sim">
+        <div class="date">5–11 fev<small>sex–qui</small></div>
+        <div>
+          <h3><a href="https://ghw.mlh.com/events/agents" target="_blank" rel="noopener">Global Hack Week: Agents</a></h3>
+          <p class="place">100% online, em inglês, grátis</p>
+          <p class="why"><strong>Por que vale:</strong> semana da MLH dedicada a agentes de IA, com desafios e sessões ao vivo para iniciantes e experientes. É uma boa continuação para quem fez a semana de iniciantes em janeiro e quer construir o primeiro agente.</p>
+          <p class="deadline">Inscrição gratuita no site da MLH. Menores de 18 anos devem conferir as regras de idade ao se inscrever</p>
+          <div class="tags"><span class="tag cat-handson">Hackathon</span><span class="tag plain">Online</span><span class="tag plain">Grátis</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="mundo" data-cat="pesquisa" data-remoto="sim">
+        <div class="date">16–23 fev<small>ter–ter</small></div>
         <div>
           <h3><a href="https://aaai.org/conference/aaai/aaai-27/" target="_blank" rel="noopener">AAAI-27</a></h3>
-          <p class="place">Palais des Congrès de Montréal · Montreal, Canadá · 41ª edição</p>
-          <p class="why"><strong>Por que vale:</strong> uma das conferências de pesquisa em IA mais tradicionais do mundo (ao lado de NeurIPS e ICML), com trilha técnica principal, workshops, tutoriais e sessões de pôsteres — boa forma de ver pesquisa de ponta antes de virar produto, fora do eixo NeurIPS/dezembro.</p>
-          <p class="deadline">Inscrição já aberta: pacote técnico para membros US$ 175–200 (não sócio sai mais caro) — tabela completa em aaai.org/conference/aaai/aaai-27/aaai-27-registration</p>
-          <div class="tags"><span class="tag cat-pesquisa">Pesquisa</span><span class="tag plain">Papers abertos</span><span class="tag plain">Presencial</span></div>
+          <p class="place">Palais des Congrès, Montreal, Canadá · presencial, com inscrição virtual: US$ 120, ou US$ 60 para estudante</p>
+          <p class="why"><strong>Por que vale:</strong> conferência tradicional de pesquisa em IA, na 41ª edição. Quem estuda ou dá aula na área pode acompanhar as sessões ao vivo pelo Zoom e rever os vídeos depois, por um valor bem menor que o da viagem.</p>
+          <p class="deadline" data-deadline="2027-01-10">Presencial com preço intermediário até 10 jan, depois sobe. A inscrição virtual já está no valor final</p>
+          <div class="tags"><span class="tag cat-pesquisa">Pesquisa</span><span class="tag plain">Presencial</span><span class="tag plain">Online pago</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="mundo" data-cat="dev" data-remoto="sim">
+        <div class="date">17–19 fev<small>qua–sex</small></div>
+        <div>
+          <h3><a href="https://ai.engineer/europe/2027" target="_blank" rel="noopener">AI Engineer Europe 2027</a></h3>
+          <p class="place">ExCeL London, Londres, Reino Unido · presencial pago · palestras costumam ir para o YouTube</p>
+          <p class="why"><strong>Por que vale:</strong> conferência técnica para quem programa produtos e agentes de IA, com oficinas no primeiro dia. Em 2026 houve transmissão gratuita no YouTube e as palestras seguem abertas, bom material para estudar sem viajar.</p>
+          <p class="deadline">Ingressos à venda. Compre só em ai.engineer: a organização alerta para uma página falsa</p>
+          <div class="tags"><span class="tag cat-dev">Dev &amp; agentes</span><span class="tag plain">Presencial</span><span class="tag plain">Vídeos grátis depois</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="mundo" data-cat="handson" data-remoto="sim">
+        <div class="date">até 22 fev<small>online</small></div>
+        <div>
+          <h3><a href="https://www.kaggle.com/competitions/generalist-gaming-agent/overview" target="_blank" rel="noopener">Generalist Gaming Agent (Kaggle)</a></h3>
+          <p class="place">100% online (Kaggle), em inglês, grátis, US$ 50 mil em prêmios</p>
+          <p class="why"><strong>Por que vale:</strong> o desafio é criar um agente de IA que joga 32 jogos de navegador em tempo real, 28 deles desconhecidos até a avaliação. Para quem já programa e quer praticar com agentes: há dois cadernos prontos para começar e placa de vídeo do próprio Kaggle. Para maiores de 18 anos.</p>
+          <p class="deadline" data-deadline="2027-02-22">Entrada até 22 de fevereiro e envio final até 1º de março, às 20h59 de Brasília</p>
+          <div class="tags"><span class="tag cat-handson">Hackathon</span><span class="tag plain">Online</span><span class="tag plain">Grátis</span><span class="tag plain">18+</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="mundo" data-cat="handson" data-remoto="sim">
+        <div class="date">até 28 fev<small>online</small></div>
+        <div>
+          <h3><a href="https://imaginecup.microsoft.com/en-us" target="_blank" rel="noopener">Microsoft Imagine Cup 2027</a></h3>
+          <p class="place">Inscrição online, em inglês, prêmio principal de US$ 250 mil</p>
+          <p class="why"><strong>Por que vale:</strong> mudou de perfil: agora é para startups de software registradas como empresa a partir de 2 de novembro de 2024, com participantes de 18 anos ou mais. Não precisa ser estudante, e há um prêmio de US$ 25 mil para startup de estudantes. A solução tem de usar serviços do Azure.</p>
+          <p class="deadline" data-deadline="2027-02-28">Inscrição até 28 de fevereiro (o site fecha às 2h59 de 1º de março em Brasília)</p>
+          <div class="tags"><span class="tag cat-handson">Hackathon</span><span class="tag plain">Online</span><span class="tag plain">18+</span><span class="tag plain">Startups</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="mundo" data-cat="handson" data-remoto="sim">
+        <div class="date">até 28 fev<small>online</small></div>
+        <div>
+          <h3><a href="https://www.kaggle.com/competitions/petfinder-ai-fur-good/overview" target="_blank" rel="noopener">PetFinder.my: AI Fur Good (Kaggle)</a></h3>
+          <p class="place">100% online (Kaggle), em inglês, grátis, US$ 50 mil em prêmios</p>
+          <p class="why"><strong>Por que vale:</strong> hackathon para criar um site, aplicativo ou módulo que ajude abrigos de animais a arrecadar dinheiro pela internet, com ciência de dados por trás. Interessa a equipes de até 5 pessoas que juntam programação, dados e negócio, porque o custo de operação também conta na nota. Para maiores de 18 anos.</p>
+          <p class="deadline" data-deadline="2027-02-28">Entrega até 28 de fevereiro, às 20h59 de Brasília</p>
+          <div class="tags"><span class="tag cat-handson">Hackathon</span><span class="tag plain">Online</span><span class="tag plain">Grátis</span><span class="tag plain">18+</span></div>
         </div>
       </article>
     </section>
@@ -604,34 +569,78 @@ document.addEventListener('DOMContentLoaded',function(){
       <h2>Março 2027</h2>
 
       <article class="event" data-local="mundo" data-cat="negocios" data-remoto="nao">
-        <div class="date">7–10 mar<small>dom–qua</small></div>
+        <div class="date">1–4 mar<small>seg–qui</small></div>
         <div>
-          <h3><a href="https://www.humanx.ai/" target="_blank" rel="noopener">HumanX 2027</a></h3>
-          <p class="place">Mandalay Bay · Las Vegas, EUA</p>
-          <p class="why"><strong>Por que vale:</strong> conferência de IA empresarial que já reúne 9.500+ participantes, 350+ palestrantes e 700+ patrocinadores — foco em adoção real de IA por grandes empresas, com peso semelhante ao World Summit AI mas no eixo americano.</p>
-          <p class="deadline" data-deadline="2026-12-14">Preço sobe por fases: Late Rate US$ 3.295 (até 14 dez) → Super Late Rate US$ 3.695 (até 18 jan) → US$ 3.995 na porta (desde 15 fev)</p>
+          <h3><a href="https://www.mwcbarcelona.com/" target="_blank" rel="noopener">MWC Barcelona 2027</a></h3>
+          <p class="place">Fira Gran Via, Barcelona, Espanha · presencial · passe da feira a € 890 com imposto, no preço atual</p>
+          <p class="why"><strong>Por que vale:</strong> feira de conectividade e telefonia, com áreas de IA, indústria, saúde e automóveis. Interessa a empresas de telecomunicações, automação e internet das coisas que querem ver equipamentos e fechar parcerias.</p>
+          <p class="deadline" data-deadline="2026-12-30">Desconto nos passes até 30 dez, às 20h de Brasília</p>
+          <div class="tags"><span class="tag cat-negocios">Negócios &amp; aplicação</span><span class="tag plain">Presencial</span><span class="tag plain">Feira</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="mundo" data-cat="negocios" data-remoto="nao">
+        <div class="date">8–10 mar<small>seg–qua</small></div>
+        <div>
+          <h3><a href="https://www.humanx.co/us" target="_blank" rel="noopener">HumanX 2027</a></h3>
+          <p class="place">Mandalay Bay, Las Vegas, EUA · presencial · US$ 3.295 no preço atual (US$ 1.195 para startups aprovadas)</p>
+          <p class="why"><strong>Por que vale:</strong> conferência sobre o uso de IA em empresas médias e grandes, com três dias de casos e reuniões com fornecedores. É cara: faz mais sentido para diretores que já têm projeto e orçamento, ou para startups que vendem para esse público.</p>
+          <p class="deadline" data-deadline="2027-01-22">Preço com desconto até 22 jan</p>
           <div class="tags"><span class="tag cat-negocios">Negócios &amp; aplicação</span><span class="tag plain">Presencial</span></div>
         </div>
       </article>
 
+      <article class="event" data-local="mundo" data-cat="handson" data-remoto="sim">
+        <div class="date">até 11 mar<small>online</small></div>
+        <div>
+          <h3><a href="https://www.kaggle.com/competitions/novartis-breastcancer/overview" target="_blank" rel="noopener">Novartis: Breast Cancer Progression Prediction (Kaggle)</a></h3>
+          <p class="place">100% online (Kaggle), em inglês, grátis, US$ 50 mil em prêmios</p>
+          <p class="why"><strong>Por que vale:</strong> competição para prever a evolução do câncer de mama com dados dos primeiros 99 dias de tratamento. Boa para quem estuda ciência de dados e quer um problema real de saúde com dados em tabela, sozinho ou em equipe de até 5.</p>
+          <p class="deadline" data-deadline="2027-03-11">Entrada até 11 de março e envio final até 18 de março, às 20h59 de Brasília</p>
+          <div class="tags"><span class="tag cat-handson">Hackathon</span><span class="tag plain">Online</span><span class="tag plain">Grátis</span><span class="tag plain">Saúde</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="mundo" data-cat="handson" data-remoto="sim">
+        <div class="date">até 11 mar<small>online</small></div>
+        <div>
+          <h3><a href="https://technovationchallenge.org/competition/" target="_blank" rel="noopener">Technovation Challenge 2027</a></h3>
+          <p class="place">100% online, grátis, em inglês</p>
+          <p class="why"><strong>Por que vale:</strong> para crianças e adolescentes até 18 anos, em equipe, que criam um aplicativo ou projeto de IA para um problema da comunidade. Há trilha só de meninas e, pela primeira vez, trilha mista. Professores e profissionais podem entrar como mentores.</p>
+          <p class="deadline" data-deadline="2027-03-11">Inscrição até 11 de março, às 20h59 de Brasília, e entrega até 5 de maio, às 21h</p>
+          <div class="tags"><span class="tag cat-handson">Hackathon</span><span class="tag plain">Online</span><span class="tag plain">Grátis</span><span class="tag plain">Até 18 anos</span></div>
+        </div>
+      </article>
+
       <article class="event" data-local="mundo" data-cat="dev" data-remoto="sim">
-        <div class="date">14–18 mar<small>dom–qui</small></div>
+        <div class="date">15–18 mar<small>seg–qui</small></div>
         <div>
           <h3><a href="https://www.nvidia.com/gtc/" target="_blank" rel="noopener">NVIDIA GTC 2027</a></h3>
-          <p class="place">San José McEnery Convention Center · San José, Califórnia, EUA · keynote e sessões online grátis</p>
-          <p class="why"><strong>Por que vale:</strong> o evento que dita o ritmo do hardware de IA — IA física, robótica e "fábricas de IA". A keynote do Jensen Huang é transmitida de graça e centenas de sessões técnicas ficam disponíveis online mediante cadastro.</p>
-          <p class="deadline">Datas confirmadas pela NVIDIA; inscrições devem abrir no outono dos EUA (out–dez 2026) — acompanhe em nvidia.com/gtc</p>
-          <div class="tags"><span class="tag cat-dev">Dev &amp; agentes</span><span class="tag plain">Sessões online grátis</span></div>
+          <p class="place">San José, Califórnia, EUA · presencial a partir de US$ 110 (só a feira, na quinta) · palestra de abertura online, grátis e sem cadastro</p>
+          <p class="why"><strong>Por que vale:</strong> mostra para onde vão os chips, a robótica e a IA nas fábricas. Técnicos, professores e indústrias podem ver online a palestra de abertura, em 15 de março, e o programa virtual que vem depois do evento.</p>
+          <p class="deadline" data-deadline="2027-01-15">Desconto no passe da conferência até 15 jan (US$ 2.172)</p>
+          <div class="tags"><span class="tag cat-dev">Dev &amp; agentes</span><span class="tag plain">Presencial</span><span class="tag plain">Abertura online</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="brasil" data-cat="pesquisa" data-remoto="sim">
+        <div class="date">15–19 mar<small>seg–sex</small></div>
+        <div>
+          <h3><a href="https://febrace.org.br/calendario/programacao-febrace-2027/" target="_blank" rel="noopener">FEBRACE 2027</a></h3>
+          <p class="place">CDI USP, Butantã, São Paulo, SP, com mostra virtual e transmissão no YouTube</p>
+          <p class="why"><strong>Por que vale:</strong> feira nacional de ciências e engenharia com projetos de estudantes da educação básica e técnica. As inscrições de projetos já fecharam, mas dá para ver os finalistas pela internet a partir de 15 de março. Ajuda professores e alunos a entender o nível dos projetos e preparar um para a próxima edição.</p>
+          <p class="deadline">Projetos encerrados. Agendamento de visita de grupos a partir de 23 de fevereiro</p>
+          <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-pesquisa">Pesquisa</span><span class="tag plain">Híbrido</span><span class="tag plain">Estudantes</span></div>
         </div>
       </article>
 
       <article class="event" data-local="mundo" data-cat="festival" data-remoto="nao">
         <div class="date">15–21 mar<small>seg–dom</small></div>
         <div>
-          <h3><a href="https://www.sxsw.com/" target="_blank" rel="noopener">SXSW 2027</a></h3>
-          <p class="place">Austin, Texas, EUA · trilha Tech &amp; AI de 15 a 20 mar</p>
-          <p class="why"><strong>Por que vale:</strong> histórico de décadas como termômetro cultural de tecnologia — a trilha Tech &amp; AI reúne produto, política pública e aplicações de IA fora da bolha puramente técnica, útil para quem pensa em adoção e percepção pública, não só em engenharia.</p>
-          <p class="deadline">Lote limitado de badges early-bird já à venda (sem data de fechamento anunciada) — tabela completa de preços ainda não publicada, acompanhe em sxsw.com</p>
+          <h3><a href="https://sxsw.com/" target="_blank" rel="noopener">SXSW 2027</a></h3>
+          <p class="place">Austin, Texas, EUA · presencial · credencial Innovation a US$ 1.295 no preço atual</p>
+          <p class="why"><strong>Por que vale:</strong> festival que junta tecnologia, cinema e música, com debates sobre como a IA muda o trabalho e a cultura. Serve a quem atua com comunicação, criação e inovação e quer ver tendências fora do meio técnico.</p>
+          <p class="deadline" data-deadline="2027-01-21">Preço atual das credenciais até 21 jan, depois sobe</p>
           <div class="tags"><span class="tag cat-festival">Ecossistema</span><span class="tag plain">Presencial</span></div>
         </div>
       </article>
@@ -640,10 +649,43 @@ document.addEventListener('DOMContentLoaded',function(){
         <div class="date">16–17 mar<small>ter–qua</small></div>
         <div>
           <h3><a href="https://www.gitexlatam.com/" target="_blank" rel="noopener">GITEX AI LATAM</a></h3>
-          <p class="place">Anhembi · São Paulo, SP</p>
-          <p class="why"><strong>Por que vale:</strong> primeira edição latino-americana da GITEX, uma das maiores marcas de eventos de tecnologia do mundo (originada em Dubai) — chega a São Paulo com apoio da Prefeitura e expectativa de 35 mil+ participantes de 70+ países, 700+ empresas expositoras e 200+ palestrantes. Vale acompanhar como termômetro do apetite internacional por IA na América Latina, com a ressalva de ser estreia (sem histórico local ainda).</p>
-          <p class="deadline">Ingressos já à venda no Eventbrite — valores por lote ainda não divulgados oficialmente</p>
-          <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-festival">Ecossistema</span><span class="tag plain">1ª edição LATAM</span></div>
+          <p class="place">Anhembi, São Paulo, SP, 1ª edição na América Latina</p>
+          <p class="why"><strong>Por que vale:</strong> primeira edição na América Latina da GITEX, feira de tecnologia de Dubai. Interessa a empresas e startups que procuram fornecedor, investidor ou cliente de fora em IA, segurança digital e centros de dados. Como é estreia, ainda não há histórico no Brasil para comparar.</p>
+          <p class="deadline">Registro de visitante no site oficial, sem preço divulgado</p>
+          <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-festival">Ecossistema</span><span class="tag plain">Presencial</span><span class="tag plain">1ª edição</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="brasil" data-cat="negocios" data-remoto="nao">
+        <div class="date">17–19 mar<small>qua–sex</small></div>
+        <div>
+          <h3><a href="https://smartcityexpocuritiba.com/" target="_blank" rel="noopener">Smart City Expo Curitiba 2027</a></h3>
+          <p class="place">Arena da Baixada, Curitiba, PR, ingresso a partir de R$ 100</p>
+          <p class="why"><strong>Por que vale:</strong> para prefeituras, empresas e professores que querem ver tecnologia e dados usados nos serviços públicos e na gestão das cidades. Tem feira e congresso, e quem é do Oeste participa sem sair do estado.</p>
+          <p class="deadline">Ingressos à venda no site oficial: participante a partir de R$ 100, business R$ 700</p>
+          <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-negocios">Negócios &amp; aplicação</span><span class="tag plain">Presencial</span><span class="tag plain">Paraná</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="brasil" data-cat="handson" data-remoto="nao">
+        <div class="date">18–21 mar<small>qui–dom</small></div>
+        <div>
+          <h3><a href="https://noticias.portaldaindustria.com.br/noticias/robotica/sesi-lanca-nova-temporada-da-robotica-educacional-focada-em-biodiversidade/" target="_blank" rel="noopener">Festival SESI de Educação 2027: torneio nacional de robótica</a></h3>
+          <p class="place">Salvador, BA</p>
+          <p class="why"><strong>Por que vale:</strong> reúne equipes escolares de robótica do país, que constroem e programam robôs e disputam vaga no mundial de Houston. Para professores e estudantes, mostra como montar uma equipe e que nível de projeto chega à final.</p>
+          <p class="deadline">Para competir é preciso passar por uma seletiva regional. Regras de visita ainda não divulgadas</p>
+          <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-handson">Hackathon</span><span class="tag plain">Presencial</span><span class="tag plain">Estudantes</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="mundo" data-cat="dev" data-remoto="sim">
+        <div class="date">30–31 mar<small>ter–qua</small></div>
+        <div>
+          <h3><a href="https://datasciencedojo.com/agentic-ai-conference/" target="_blank" rel="noopener">Agentic AI Conference 2027</a></h3>
+          <p class="place">100% online, pelo Zoom · grátis · em inglês · das 13h às 19h de Brasília</p>
+          <p class="why"><strong>Por que vale:</strong> dois dias de palestras e tutoriais práticos sobre agentes de IA, sem custo e sem viagem. Bom para estudantes de cursos técnicos e professores que querem ver exemplos de uso. As sessões ficam gravadas no YouTube.</p>
+          <p class="deadline">Inscrição gratuita aberta</p>
+          <div class="tags"><span class="tag cat-dev">Dev &amp; agentes</span><span class="tag plain">Online</span><span class="tag plain">Grátis</span></div>
         </div>
       </article>
     </section>
@@ -651,14 +693,24 @@ document.addEventListener('DOMContentLoaded',function(){
     <section class="month" data-month="2027-04">
       <h2>Abril 2027</h2>
 
-      <article class="event" data-local="brasil" data-cat="festival" data-remoto="nao">
-        <div class="date">7–9 abr<small>qua–sex</small></div>
+      <article class="event" data-local="mundo" data-cat="negocios" data-remoto="nao">
+        <div class="date">5–8 abr<small>seg–qui</small></div>
         <div>
-          <h3><a href="https://www.southsummit.io/brazil/" target="_blank" rel="noopener">South Summit Brazil 2027</a></h3>
-          <p class="place">Cais Mauá · Porto Alegre, RS · 6ª edição</p>
-          <p class="why"><strong>Por que vale:</strong> o principal ponto de encontro entre startups, investidores e grandes empresas no Brasil — trilhas fortes de IA e a melhor densidade de networking do ecossistema nacional fora do eixo Rio–SP. Edição 2026 bateu recorde com 24 mil participantes.</p>
-          <p class="deadline">Ingressos já à venda: Lote 1 (Attendee Pass) R$ 599 enquanto durar o lote — sobe por demanda</p>
-          <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-festival">Ecossistema</span><span class="tag plain">Startups</span></div>
+          <h3><a href="https://www.hannovermesse.de/en/" target="_blank" rel="noopener">Hannover Messe 2027</a></h3>
+          <p class="place">Hannover, Alemanha · presencial · Espanha é o país parceiro</p>
+          <p class="why"><strong>Por que vale:</strong> feira industrial com automação, robótica, energia e IA aplicada à fábrica. É a que mais conversa com as indústrias do Oeste do Paraná e com professores de automação e gestão da produção.</p>
+          <div class="tags"><span class="tag cat-negocios">Negócios &amp; aplicação</span><span class="tag plain">Presencial</span><span class="tag plain">Indústria</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="brasil" data-cat="dev" data-remoto="sim">
+        <div class="date">8–9 abr<small>qui–sex</small></div>
+        <div>
+          <h3><a href="https://thedevconf.com/tdc/2027/summit-sao-paulo/" target="_blank" rel="noopener">TDC Summit IA São Paulo 2027</a></h3>
+          <p class="place">Distrito Anhembi, São Paulo, SP, e transmissão online, evento pago</p>
+          <p class="why"><strong>Por que vale:</strong> dois dias só de IA aplicada ao trabalho de quem faz software, com palestras, oficinas e mentorias em grupo. Quem mora longe pode comprar o ingresso digital, assistir ao vivo e rever as gravações, sem gastar com viagem.</p>
+          <p class="deadline">Valores ainda não aparecem na página</p>
+          <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-dev">Dev &amp; agentes</span><span class="tag plain">Híbrido</span></div>
         </div>
       </article>
 
@@ -666,21 +718,54 @@ document.addEventListener('DOMContentLoaded',function(){
         <div class="date">13–15 abr<small>ter–qui</small></div>
         <div>
           <h3><a href="https://cloud.withgoogle.com/next" target="_blank" rel="noopener">Google Cloud Next 2027</a></h3>
-          <p class="place">Mandalay Bay · Las Vegas, EUA</p>
-          <p class="why"><strong>Por que vale:</strong> o evento anual de referência da Google Cloud para Vertex AI, Gemini e agentes empresariais — historicamente com keynote transmitida de graça ao vivo, o que dá acesso aos principais anúncios sem custo de viagem.</p>
-          <p class="deadline">Datas e local confirmados pela Google; inscrições e preços ainda não anunciados — acompanhe em cloud.withgoogle.com/next</p>
-          <div class="tags"><span class="tag cat-negocios">Negócios &amp; aplicação</span><span class="tag plain">Keynote online grátis</span></div>
+          <p class="place">Mandalay Bay, Las Vegas, EUA · presencial a US$ 1.099 no primeiro lote · com opção digital</p>
+          <p class="why"><strong>Por que vale:</strong> evento anual do Google Cloud, com novidades do Gemini e de agentes para empresas. Quem usa ferramentas do Google no trabalho ou na aula pode acompanhar pela opção digital. Em 2026 o passe digital foi gratuito.</p>
+          <p class="deadline" data-deadline="2027-01-28">Ingresso com desconto até 28 jan</p>
+          <div class="tags"><span class="tag cat-negocios">Negócios &amp; aplicação</span><span class="tag plain">Presencial</span><span class="tag plain">Opção digital</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="brasil" data-cat="festival" data-remoto="nao">
+        <div class="date">14–16 abr<small>qua–sex</small></div>
+        <div>
+          <h3><a href="https://www.southsummit.io/e/brazil-2027/" target="_blank" rel="noopener">South Summit Brazil 2027</a></h3>
+          <p class="place">Cais Mauá, Porto Alegre, RS, ingresso a R$ 699 no lote atual</p>
+          <p class="why"><strong>Por que vale:</strong> startups, investidores e grandes empresas no mesmo lugar, com a IA como tema de 2027. É uma porta de entrada no Sul para quem procura cliente ou investimento. Startups podem se inscrever de graça na competição e ganham 50% de desconto no ingresso.</p>
+          <p class="deadline" data-deadline="2027-01-08">Competição de startups: inscrição gratuita até 8 de janeiro. Ingresso Attendee no lote 2: R$ 699</p>
+          <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-festival">Ecossistema</span><span class="tag plain">Presencial</span><span class="tag plain">Startups</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="brasil" data-cat="handson" data-remoto="nao">
+        <div class="date">16–17 abr<small>sex–sáb</small></div>
+        <div>
+          <h3><a href="https://www.mackenzie.br/fempar/graduacao/hackathon" target="_blank" rel="noopener">Harvard HSIL Hackathon 2027 em Curitiba</a></h3>
+          <p class="place">Faculdade Evangélica Mackenzie do Paraná (FEMPAR), Curitiba, PR, grátis</p>
+          <p class="why"><strong>Por que vale:</strong> hackathon internacional ligado à escola de saúde pública de Harvard, com tema de IA para melhorar os sistemas de saúde. Aceita estudantes e profissionais de tecnologia, engenharia, design e administração, não só da saúde. Projetos escolhidos seguem para mentoria online.</p>
+          <p class="deadline" data-deadline="2027-01-30">Inscrição gratuita, vagas limitadas. O calendário de Harvard vai até 30 de janeiro</p>
+          <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-handson">Hackathon</span><span class="tag plain">Presencial</span><span class="tag plain">Grátis</span><span class="tag plain">Paraná</span></div>
         </div>
       </article>
 
       <article class="event" data-local="mundo" data-cat="pesquisa" data-remoto="sim">
         <div class="date">26–30 abr<small>seg–sex</small></div>
         <div>
-          <h3><a href="https://iclr.cc/Conferences/2027/Dates" target="_blank" rel="noopener">ICLR 2027</a></h3>
-          <p class="place">Local ainda não confirmado oficialmente (fontes de terceiros apontam San Francisco, EUA) · costuma oferecer registro virtual</p>
-          <p class="why"><strong>Por que vale:</strong> uma das três conferências de pesquisa em IA mais influentes do mundo (ao lado de NeurIPS e ICML), focada em deep learning e representações aprendidas — historicamente com opção de inscrição virtual para acompanhar as sessões sem viajar.</p>
-          <p class="deadline">Local e inscrições ainda não anunciados oficialmente — acompanhe em iclr.cc/Conferences/2027</p>
-          <div class="tags"><span class="tag cat-pesquisa">Pesquisa</span><span class="tag plain">Papers abertos</span><span class="tag plain">Virtual disponível</span></div>
+          <h3><a href="https://iclr.cc/Conferences/2027" target="_blank" rel="noopener">ICLR 2027</a></h3>
+          <p class="place">Moscone Center, San Francisco, EUA · presencial, com inscrição só virtual (paga)</p>
+          <p class="why"><strong>Por que vale:</strong> uma das principais conferências de pesquisa em aprendizado de máquina. Serve a professores e estudantes de pós que querem seguir os artigos novos. O passe virtual dá acesso às transmissões e às gravações.</p>
+          <p class="deadline">Inscrições com abertura em 23 dez</p>
+          <div class="tags"><span class="tag cat-pesquisa">Pesquisa</span><span class="tag plain">Presencial</span><span class="tag plain">Online pago</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="mundo" data-cat="dev" data-remoto="nao">
+        <div class="date">28–29 abr<small>qua–qui</small></div>
+        <div>
+          <h3><a href="https://events.linuxfoundation.org/agntcon-mcpcon-north-america/" target="_blank" rel="noopener">AGNTCon + MCPCon North America 2027</a></h3>
+          <p class="place">Moscone Center, San Francisco, EUA · presencial · US$ 399, ou US$ 199 para o meio acadêmico</p>
+          <p class="why"><strong>Por que vale:</strong> conferência sobre agentes de IA e o protocolo MCP, que liga assistentes como o Claude e o ChatGPT a outros sistemas. Serve a quem programa automações. Os vídeos da edição de 2026 estão abertos no site.</p>
+          <p class="deadline" data-deadline="2027-02-28">US$ 399 até 28 fev; US$ 599 a partir de 1º mar</p>
+          <div class="tags"><span class="tag cat-dev">Dev &amp; agentes</span><span class="tag plain">Presencial</span><span class="tag plain">MCP</span></div>
         </div>
       </article>
     </section>
@@ -688,14 +773,47 @@ document.addEventListener('DOMContentLoaded',function(){
     <section class="month" data-month="2027-05">
       <h2>Maio 2027</h2>
 
+      <article class="event" data-local="brasil" data-cat="negocios" data-remoto="nao">
+        <div class="date">4–7 mai<small>ter–sex</small></div>
+        <div>
+          <h3><a href="https://brasil.bettshow.com/" target="_blank" rel="noopener">Bett Brasil 2027</a></h3>
+          <p class="place">Expo Center Norte, São Paulo, SP</p>
+          <p class="why"><strong>Por que vale:</strong> o evento desta lista mais voltado a professores e gestores de escola: feira de tecnologia para educação, congresso e um Summit de IA na Educação, com três dias de programação.</p>
+          <p class="deadline">Inscrição de visitante e de congressista no site oficial</p>
+          <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-negocios">Negócios &amp; aplicação</span><span class="tag plain">Presencial</span><span class="tag plain">Educação</span></div>
+        </div>
+      </article>
+
       <article class="event" data-local="brasil" data-cat="festival" data-remoto="nao">
         <div class="date">4–7 mai<small>ter–sex</small></div>
         <div>
-          <h3><a href="https://www.saopauloinnovationweek.com/" target="_blank" rel="noopener">São Paulo Innovation Week 2027</a></h3>
-          <p class="place">Mercado Livre Arena Pacaembu + FAAP · São Paulo, SP · 2ª edição, 40 palcos · abertura institucional em 4 mai, programação aberta ao público de 5 a 7 mai</p>
-          <p class="why"><strong>Por que vale:</strong> estreou em 2026 reunindo 80 mil pessoas e já confirmou expansão para 2027 — mistura conteúdo de IA com negócios, cultura e tecnologia em formato de festival urbano, com passaporte de preço fixo mais barato que a maioria dos eventos corporativos desse porte.</p>
-          <p class="deadline">Passaporte 2027: R$ 990 (mesmo valor da 1ª edição)</p>
+          <h3><a href="https://saopauloinnovationweek.com.br/" target="_blank" rel="noopener">São Paulo Innovation Week 2027</a></h3>
+          <p class="place">Mercado Livre Arena Pacaembu e FAAP, São Paulo, SP, aberto ao público de 5 a 7 de maio</p>
+          <p class="why"><strong>Por que vale:</strong> festival com 40 palcos que mistura IA, ciência, negócios, educação e cultura. Serve para levar uma turma ou equipe com interesses diferentes e ver muitos temas em poucos dias com um passaporte só.</p>
+          <p class="deadline">Passaporte anunciado a R$ 990, com 50% de desconto até 30 de dezembro de 2026, segundo o Propmark</p>
           <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-festival">Ecossistema</span><span class="tag plain">Presencial</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="brasil" data-cat="negocios" data-remoto="nao">
+        <div class="date">4–8 mai<small>ter–sáb</small></div>
+        <div>
+          <h3><a href="https://www.expomafe.com.br/" target="_blank" rel="noopener">EXPOMAFE 2027</a></h3>
+          <p class="place">São Paulo Expo, São Paulo, SP, inscrição gratuita</p>
+          <p class="why"><strong>Por que vale:</strong> feira de máquinas-ferramenta e automação industrial. Indústrias, professores e alunos de cursos técnicos veem máquinas e automação de perto, sem pagar entrada. Menor de 14 anos não entra, e aluno de escola técnica acima dessa idade vai em grupo credenciado pela escola.</p>
+          <p class="deadline">Inscrição gratuita de visitante aberta no site oficial</p>
+          <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-negocios">Negócios &amp; aplicação</span><span class="tag plain">Presencial</span><span class="tag plain">Grátis</span><span class="tag plain">Indústria</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="brasil" data-cat="festival" data-remoto="nao">
+        <div class="date">5–7 mai<small>qua–sex</small></div>
+        <div>
+          <h3><a href="https://www.gramadosummit.com/" target="_blank" rel="noopener">Gramado Summit 2027</a></h3>
+          <p class="place">Serra Park, Gramado, RS, ingresso a partir de R$ 1.190</p>
+          <p class="why"><strong>Por que vale:</strong> encontro de inovação e negócios no Sul, com palestras, feira de startups e espaço para conversar com expositores. Serve a pequenas e médias empresas e a startups que querem mostrar produto. Em 2026 a IA dominou os debates.</p>
+          <p class="deadline">Full Pass: R$ 1.190. Networking Pass: R$ 2.380</p>
+          <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-festival">Ecossistema</span><span class="tag plain">Presencial</span><span class="tag plain">Startups</span></div>
         </div>
       </article>
 
@@ -703,9 +821,31 @@ document.addEventListener('DOMContentLoaded',function(){
         <div class="date">11–12 mai<small>ter–qua</small></div>
         <div>
           <h3><a href="https://digitaltechshow.com.br/" target="_blank" rel="noopener">Digital Tech Show 2027</a></h3>
-          <p class="place">Centro de Convenções Frei Caneca · São Paulo, SP · 7ª edição</p>
-          <p class="why"><strong>Por que vale:</strong> a única feira do Brasil dedicada só a automação inteligente de processos (IA, RPA, hiperautomação) — voltada a gestores de TI e PMEs avaliando soluções na prática, útil para quem precisa escolher ferramentas com orçamento realista, sem o hype dos megaeventos.</p>
-          <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-negocios">Negócios &amp; aplicação</span><span class="tag plain">PMEs</span></div>
+          <p class="place">Centro de Convenções Frei Caneca, São Paulo, SP</p>
+          <p class="why"><strong>Por que vale:</strong> feira e congressos sobre automação de processos com IA, dados e robôs de software. Serve a gestores e equipes de TI que precisam comparar ferramentas e conversar direto com quem vende antes de contratar.</p>
+          <p class="deadline">Ingressos à venda no site oficial</p>
+          <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-negocios">Negócios &amp; aplicação</span><span class="tag plain">Presencial</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="brasil" data-cat="negocios" data-remoto="nao">
+        <div class="date">31 mai–3 jun<small>seg–qui</small></div>
+        <div>
+          <h3><a href="https://www.vtex.com/en-us/vtexday" target="_blank" rel="noopener">VTEX DAY 2027</a></h3>
+          <p class="place">São Paulo Expo e um segundo local a anunciar, São Paulo, SP</p>
+          <p class="why"><strong>Por que vale:</strong> para quem vende pela internet ou quer começar: quatro dias sobre comércio digital, com IA e automação no tema de 2027. Ajuda lojas e indústrias a ver o que outras empresas já usam. Não terá transmissão online.</p>
+          <p class="deadline">Preço ainda não localizado</p>
+          <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-negocios">Negócios &amp; aplicação</span><span class="tag plain">Presencial</span><span class="tag plain">Varejo</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="mundo" data-cat="dev" data-remoto="sim">
+        <div class="date">~mai<small>a confirmar</small></div>
+        <div>
+          <h3><a href="https://io.google/" target="_blank" rel="noopener">Google I/O 2027</a></h3>
+          <p class="place">Data a confirmar · em geral em maio, na Califórnia, EUA, com transmissão online grátis</p>
+          <p class="why"><strong>Por que vale:</strong> é onde o Google mostra as novidades do Gemini, do Android e das ferramentas para programadores. Costuma ter transmissão aberta, boa para passar em sala de aula ou ver com a equipe.</p>
+          <div class="tags"><span class="tag cat-dev">Dev &amp; agentes</span><span class="tag plain">Presencial</span><span class="tag plain">Online</span></div>
         </div>
       </article>
     </section>
@@ -713,34 +853,67 @@ document.addEventListener('DOMContentLoaded',function(){
     <section class="month" data-month="2027-06">
       <h2>Junho 2027</h2>
 
+      <article class="event" data-local="mundo" data-cat="dev" data-remoto="sim">
+        <div class="date">9–10 jun<small>qua–qui</small></div>
+        <div>
+          <h3><a href="https://build.microsoft.com/" target="_blank" rel="noopener">Microsoft Build 2027</a></h3>
+          <p class="place">San Francisco, EUA · presencial por pedido de vaga · transmissão online a confirmar</p>
+          <p class="why"><strong>Por que vale:</strong> conferência da Microsoft para programadores, com Copilot, GitHub e agentes de IA. Em 2026 a abertura e parte das sessões foram transmitidas de graça, o que serve bem a turmas de cursos técnicos.</p>
+          <p class="deadline">Inscrição ainda não aberta, dá para pedir aviso no site</p>
+          <div class="tags"><span class="tag cat-dev">Dev &amp; agentes</span><span class="tag plain">Presencial</span><span class="tag plain">Online</span></div>
+        </div>
+      </article>
+
       <article class="event" data-local="brasil" data-cat="festival" data-remoto="nao">
         <div class="date">14–17 jun<small>seg–qui</small></div>
         <div>
           <h3><a href="https://rio.websummit.com/pt-br/" target="_blank" rel="noopener">Web Summit Rio 2027</a></h3>
-          <p class="place">Riocentro · Rio de Janeiro, RJ</p>
-          <p class="why"><strong>Por que vale:</strong> a maior conferência de tecnologia da América do Sul, com palcos dedicados a IA e presença forte de big techs e fundos internacionais — a edição com melhor custo-benefício para networking global sem sair do Brasil.</p>
-          <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-festival">Ecossistema</span><span class="tag plain">Presencial</span></div>
-        </div>
-      </article>
-
-      <article class="event" data-local="mundo" data-cat="dev" data-remoto="nao">
-        <div class="date">21–24 jun<small>seg–qui</small></div>
-        <div>
-          <h3><a href="https://www.databricks.com/dataaisummit" target="_blank" rel="noopener">Data + AI Summit 2027</a></h3>
-          <p class="place">Moscone Center · San Francisco, EUA · 20.000+ participantes</p>
-          <p class="why"><strong>Por que vale:</strong> o maior evento de dados e IA do setor, organizado pela Databricks — forte em engenharia de dados para IA, lakehouse e casos reais de IA generativa em produção. Conteúdo técnico denso, com sessões que costumam ficar disponíveis online depois.</p>
-          <div class="tags"><span class="tag cat-dev">Dev &amp; agentes</span><span class="tag plain">Presencial</span></div>
+          <p class="place">Riocentro, Rio de Janeiro, RJ, ingresso geral a R$ 595 mais impostos no lote atual</p>
+          <p class="why"><strong>Por que vale:</strong> conferência internacional de tecnologia com startups, investidores e grandes empresas. Serve a quem quer fazer contato com gente de fora sem sair do Brasil e acompanhar para onde a IA está indo.</p>
+          <p class="deadline">Ingresso geral a R$ 595 no lote atual (preço cheio: R$ 1.295), sem impostos</p>
+          <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-festival">Ecossistema</span><span class="tag plain">Presencial</span><span class="tag plain">Startups</span></div>
         </div>
       </article>
 
       <article class="event" data-local="mundo" data-cat="festival" data-remoto="nao">
         <div class="date">16–19 jun<small>qua–sáb</small></div>
         <div>
-          <h3><a href="https://vivatechnology.com/" target="_blank" rel="noopener">VivaTech 2027</a></h3>
-          <p class="place">Paris Expo Porte de Versailles · Paris, França · ~200.000 visitantes</p>
-          <p class="why"><strong>Por que vale:</strong> o maior evento de tecnologia da Europa, com IA dominando os estandes e palcos principais — forte presença de startups e investidores nos primeiros dias, com público geral só no último dia. Histórico consolidado desde 2016.</p>
-          <p class="deadline">Passes já à venda por fontes de terceiros: Startup €180 · Super Early Bird €250 · Regular €350 +IVA (valores não confirmados diretamente no site oficial)</p>
-          <div class="tags"><span class="tag cat-festival">Ecossistema</span><span class="tag plain">Presencial</span></div>
+          <h3><a href="https://vivatech.com/" target="_blank" rel="noopener">VivaTech 2027</a></h3>
+          <p class="place">Paris Expo Porte de Versailles, Paris, França · presencial</p>
+          <p class="why"><strong>Por que vale:</strong> feira de inovação com startups, grandes empresas e investidores. Serve a quem busca parceiros na Europa ou quer ver soluções prontas de IA em vários setores.</p>
+          <div class="tags"><span class="tag cat-festival">Ecossistema</span><span class="tag plain">Presencial</span><span class="tag plain">Startups</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="mundo" data-cat="pesquisa" data-remoto="sim">
+        <div class="date">20–24 jun<small>dom–qui</small></div>
+        <div>
+          <h3><a href="https://cvpr.thecvf.com/" target="_blank" rel="noopener">CVPR 2027</a></h3>
+          <p class="place">Seattle, EUA · presencial, com inscrição virtual de US$ 50 a US$ 160 até 7 mai</p>
+          <p class="why"><strong>Por que vale:</strong> principal encontro de visão computacional, a área que faz a máquina enxergar: inspeção de peças, câmeras, robôs e carros. Útil a professores e estudantes de automação; os artigos ficam abertos na internet.</p>
+          <p class="deadline" data-deadline="2027-05-07">Preço menor até 7 mai</p>
+          <div class="tags"><span class="tag cat-pesquisa">Pesquisa</span><span class="tag plain">Presencial</span><span class="tag plain">Online pago</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="mundo" data-cat="festival" data-remoto="nao">
+        <div class="date">21–24 jun<small>seg–qui</small></div>
+        <div>
+          <h3><a href="https://2027summit.aiforgood.itu.int/" target="_blank" rel="noopener">AI for Good Global Summit 2027</a></h3>
+          <p class="place">Palexpo, Genebra, Suíça · presencial · passe de entrada CHF 50 · grátis para menores de 18 anos e ONGs credenciadas na ONU</p>
+          <p class="why"><strong>Por que vale:</strong> encontro da ONU sobre IA para saúde, educação, agricultura e clima. Bom para escolas, ONGs e gestores públicos. Não terá transmissão ao vivo para fora do evento, mas parte das palestras vai depois para o YouTube.</p>
+          <div class="tags"><span class="tag cat-festival">Ecossistema</span><span class="tag plain">Presencial</span><span class="tag plain">ONU</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="mundo" data-cat="dev" data-remoto="sim">
+        <div class="date">21–24 jun<small>seg–qui</small></div>
+        <div>
+          <h3><a href="https://www.databricks.com/dataaisummit" target="_blank" rel="noopener">Data + AI Summit 2027</a></h3>
+          <p class="place">San Francisco, EUA · presencial, com participação virtual</p>
+          <p class="why"><strong>Por que vale:</strong> evento da Databricks sobre engenharia de dados e IA em uso nas empresas. Serve a analistas e programadores que lidam com muitos dados. A parte virtual permite acompanhar do Brasil.</p>
+          <p class="deadline">Inscrição ainda não aberta, dá para pedir aviso no site</p>
+          <div class="tags"><span class="tag cat-dev">Dev &amp; agentes</span><span class="tag plain">Presencial</span><span class="tag plain">Virtual</span></div>
         </div>
       </article>
 
@@ -748,10 +921,10 @@ document.addEventListener('DOMContentLoaded',function(){
         <div class="date">29 jun–1 jul<small>ter–qui</small></div>
         <div>
           <h3><a href="https://ai.engineer/worldsfair/2027" target="_blank" rel="noopener">AI Engineer World's Fair 2027</a></h3>
-          <p class="place">Moscone West · São Francisco, EUA · 7.000+ participantes esperados</p>
-          <p class="why"><strong>Por que vale:</strong> a edição principal da série AI Engineer (maior e mais técnica que o Code Summit de novembro) — foco só em quem constrói produtos de IA de verdade, com palestrantes que lançam as ferramentas e frameworks usados no dia a dia. Gravações costumam ficar públicas depois no YouTube.</p>
-          <p class="deadline">Programação e ingressos para 2027 ainda não anunciados — acompanhe em ai.engineer</p>
-          <div class="tags"><span class="tag cat-dev">Dev &amp; agentes</span><span class="tag plain">Conteúdo grátis depois</span></div>
+          <p class="place">Moscone West, San Francisco, EUA · presencial, com palestras publicadas no YouTube</p>
+          <p class="why"><strong>Por que vale:</strong> encontro técnico de quem constrói produtos com IA, com oficinas e feira de ferramentas. Em 2026 as palestras principais foram transmitidas e seguem abertas no YouTube, bom material para estudar agentes e ferramentas.</p>
+          <p class="deadline">Ingressos e programação ainda não anunciados</p>
+          <div class="tags"><span class="tag cat-dev">Dev &amp; agentes</span><span class="tag plain">Presencial</span><span class="tag plain">Vídeos grátis depois</span></div>
         </div>
       </article>
     </section>
@@ -759,14 +932,25 @@ document.addEventListener('DOMContentLoaded',function(){
     <section class="month" data-month="2027-07">
       <h2>Julho 2027</h2>
 
-      <article class="event" data-local="mundo" data-cat="festival" data-remoto="nao">
+      <article class="event" data-local="mundo" data-cat="negocios" data-remoto="nao">
         <div class="date">6–8 jul<small>ter–qui</small></div>
         <div>
           <h3><a href="https://www.raisesummit.com/" target="_blank" rel="noopener">RAISE Summit 2027</a></h3>
-          <p class="place">Palais des Congrès (Porte Maillot) · Paris, França</p>
-          <p class="why"><strong>Por que vale:</strong> o maior evento de IA da Europa — saiu do Carrousel du Louvre (9.000+ participantes em 2026) para uma sede maior e formato de três dias, reunindo executivos, investidores e builders com trilhas técnicas e de negócio bem separadas. Histórico consolidado desde 2024.</p>
-          <p class="deadline">Super early bird: RAISE PRO €899+IVA · RAISE VIP €5.999+IVA — sobe conforme os lotes se esgotam</p>
-          <div class="tags"><span class="tag cat-festival">Ecossistema</span><span class="tag plain">Presencial</span></div>
+          <p class="place">Palais des Congrès, Paris, França · presencial · a partir de € 1.199 + imposto</p>
+          <p class="why"><strong>Por que vale:</strong> conferência de IA para diretores e investidores, com foco em resultado nas empresas. Serve a executivos e a startups que buscam capital ou clientes na Europa.</p>
+          <p class="deadline">Primeiro lote em vigor, sem data de fim informada</p>
+          <div class="tags"><span class="tag cat-negocios">Negócios &amp; aplicação</span><span class="tag plain">Presencial</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="brasil" data-cat="pesquisa" data-remoto="sim">
+        <div class="date">31 jul–6 ago<small>sáb–sex</small></div>
+        <div>
+          <h3><a href="https://icml.cc/Conferences/2027" target="_blank" rel="noopener">ICML 2027</a></h3>
+          <p class="place">Riocentro, Rio de Janeiro, RJ, com passe virtual pago</p>
+          <p class="why"><strong>Por que vale:</strong> uma das conferências mais importantes do mundo em aprendizado de máquina, desta vez no Brasil. Para professores, pós-graduandos e equipes de pesquisa, é a chance de ver os autores de perto sem viagem internacional, ou de acompanhar pelo passe virtual.</p>
+          <p class="deadline" data-deadline="2027-01-14">Envio de artigos: resumo até 14 de janeiro e texto completo até 22 de janeiro</p>
+          <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-pesquisa">Pesquisa</span><span class="tag plain">Híbrido</span><span class="tag plain">Em inglês</span></div>
         </div>
       </article>
     </section>
@@ -774,23 +958,215 @@ document.addEventListener('DOMContentLoaded',function(){
     <section class="month" data-month="2027-08">
       <h2>Agosto 2027</h2>
 
+      <article class="event" data-local="brasil" data-cat="pesquisa" data-remoto="nao">
+        <div class="date">1–5 ago<small>dom–qui</small></div>
+        <div>
+          <h3><a href="https://csbc.sbc.org.br/2027/" target="_blank" rel="noopener">CSBC 2027: Congresso da Sociedade Brasileira de Computação</a></h3>
+          <p class="place">Centro de Convenções Vasco Vasques, Manaus, AM, 47ª edição</p>
+          <p class="why"><strong>Por que vale:</strong> para professores, pesquisadores e estudantes de computação: cinco dias com vários eventos científicos no mesmo congresso. É lugar para apresentar trabalho e conhecer grupos de pesquisa do país inteiro.</p>
+          <p class="deadline">Inscrições em breve</p>
+          <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-pesquisa">Pesquisa</span><span class="tag plain">Presencial</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="brasil" data-cat="dev" data-remoto="sim">
+        <div class="date">3–5 ago<small>ter–qui</small></div>
+        <div>
+          <h3><a href="https://thedevconf.com/tdc/2027/sao-paulo/" target="_blank" rel="noopener">TDC São Paulo 2027</a></h3>
+          <p class="place">Distrito Anhembi, São Paulo, SP, e transmissão online, evento pago</p>
+          <p class="why"><strong>Por que vale:</strong> três dias com mais de 24 trilhas para quem desenvolve software: IA, agentes, dados, nuvem, segurança e produto. Dá para acompanhar ao vivo pela internet e rever as gravações, o que ajuda quem está longe de São Paulo.</p>
+          <p class="deadline">Valores ainda não aparecem na página</p>
+          <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-dev">Dev &amp; agentes</span><span class="tag plain">Híbrido</span></div>
+        </div>
+      </article>
+
       <article class="event" data-local="brasil" data-cat="negocios" data-remoto="nao">
-        <div class="date">~ago<small>a confirmar</small></div>
+        <div class="date">3–6 ago<small>ter–sex</small></div>
+        <div>
+          <h3><a href="https://feirainduspar.com.br/" target="_blank" rel="noopener">INDUSPAR 2027</a></h3>
+          <p class="place">Expotrade Pinhais, região de Curitiba, PR, das 14h às 21h</p>
+          <p class="why"><strong>Por que vale:</strong> feira da indústria no Paraná, com máquinas, metalurgia, plástico, embalagens, automação e IA. Serve a indústrias e a turmas de cursos técnicos que querem ver equipamento de perto sem sair do estado. Menores de 16 anos não entram, nem acompanhados.</p>
+          <p class="deadline">Inscrições em breve no site oficial. A organização cadastra líderes de caravana</p>
+          <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-negocios">Negócios &amp; aplicação</span><span class="tag plain">Presencial</span><span class="tag plain">Indústria</span><span class="tag plain">Paraná</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="mundo" data-cat="pesquisa" data-remoto="sim">
+        <div class="date">17–22 ago<small>ter–dom</small></div>
+        <div>
+          <h3><a href="https://2027.aclweb.org/" target="_blank" rel="noopener">ACL 2027</a></h3>
+          <p class="place">Kyoto, Japão · híbrido: presencial e online</p>
+          <p class="why"><strong>Por que vale:</strong> principal conferência de processamento de linguagem, a base dos assistentes como o ChatGPT e o Claude. Serve a quem pesquisa texto, tradução e voz; os artigos ficam abertos na internet.</p>
+          <p class="deadline" data-deadline="2027-01-04">Envio de artigos até 4 jan</p>
+          <div class="tags"><span class="tag cat-pesquisa">Pesquisa</span><span class="tag plain">Híbrido</span><span class="tag plain">Artigos abertos</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="brasil" data-cat="negocios" data-remoto="nao">
+        <div class="date">24–26 ago<small>ter–qui</small></div>
         <div>
           <h3><a href="https://febrabantech.febraban.org.br/" target="_blank" rel="noopener">Febraban Tech 2027</a></h3>
-          <p class="place">Distrito Anhembi · São Paulo, SP</p>
-          <p class="why"><strong>Por que vale:</strong> o maior evento de tecnologia do setor financeiro da América Latina — onde bancos brasileiros mostram IA em produção em escala real (crédito, antifraude, atendimento). A edição 2026 (36ª) bateu recorde com 70 mil visitas em 24–26 de agosto; a data de 2027 ainda não foi anunciada, mas o padrão histórico é agosto.</p>
-          <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-negocios">Negócios &amp; aplicação</span><span class="tag plain">Setor financeiro</span></div>
+          <p class="place">Distrito Anhembi, São Paulo, SP</p>
+          <p class="why"><strong>Por que vale:</strong> mostra como os bancos usam IA em crédito, combate a fraude e atendimento. Serve a empresas de tecnologia que querem vender para o setor financeiro e a quem estuda segurança e dados. A edição de 2026 recebeu 70 mil visitas.</p>
+          <p class="deadline">Inscrição de visitante ainda não divulgada</p>
+          <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-negocios">Negócios &amp; aplicação</span><span class="tag plain">Presencial</span><span class="tag plain">Setor financeiro</span></div>
         </div>
       </article>
 
       <article class="event" data-local="brasil" data-cat="festival" data-remoto="nao">
         <div class="date">24–27 ago<small>ter–sex</small></div>
         <div>
-          <h3><a href="https://riow.com.br/" target="_blank" rel="noopener">Rio Innovation Week 2027</a></h3>
-          <p class="place">Píer Mauá · Rio de Janeiro, RJ · 7ª edição</p>
-          <p class="why"><strong>Por que vale:</strong> o maior encontro de tecnologia e inovação da América Latina, com trilhas fortes de IA e público que já passou de 200 mil pessoas na edição de 2026 — boa densidade de palestras e estandes de aplicação real, sem custo de viagem internacional para quem está no Brasil.</p>
+          <h3><a href="https://rioinnovationweek.com.br/" target="_blank" rel="noopener">Rio Innovation Week 2027</a></h3>
+          <p class="place">Píer Mauá, Rio de Janeiro, RJ, 7ª edição</p>
+          <p class="why"><strong>Por que vale:</strong> festival grande de tecnologia, ciência e negócios, com muitos palcos e estandes. Serve a quem quer variedade de temas e contato com empresas. A edição de 2026 reuniu cerca de 200 mil pessoas, segundo a imprensa.</p>
+          <p class="deadline">Passaporte no site oficial</p>
           <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-festival">Ecossistema</span><span class="tag plain">Presencial</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="brasil" data-cat="festival" data-remoto="nao">
+        <div class="date">25–27 ago<small>qua–sex</small></div>
+        <div>
+          <h3><a href="https://www.startupsummit.com.br/pt" target="_blank" rel="noopener">Startup Summit 2027</a></h3>
+          <p class="place">CentroSul, Florianópolis, SC, 10ª edição</p>
+          <p class="why"><strong>Por que vale:</strong> evento do Sebrae para quem tem ou quer abrir uma startup, com investidores, startups de todo o país e mais de 200 palestrantes. É uma opção no Sul para tirar uma ideia do papel e conhecer quem já cresceu.</p>
+          <p class="deadline">Pré-venda em março de 2027, com 50% de desconto para quem fizer o cadastro gratuito no site</p>
+          <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-festival">Ecossistema</span><span class="tag plain">Presencial</span><span class="tag plain">Startups</span></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="month" data-month="2027-09">
+      <h2>Setembro 2027</h2>
+
+      <article class="event" data-local="brasil" data-cat="dev" data-remoto="sim">
+        <div class="date">28–29 set<small>ter–qua</small></div>
+        <div>
+          <h3><a href="https://thedevconf.com/tdc/2027/florianopolis/" target="_blank" rel="noopener">TDC Floripa 2027</a></h3>
+          <p class="place">CentroSul, Florianópolis, SC, e transmissão online, evento pago</p>
+          <p class="why"><strong>Por que vale:</strong> a edição do Sul do encontro de desenvolvedores: 14 trilhas de programação, dados e IA, nuvem, produto e liderança. Também pode ser acompanhada ao vivo pela internet, com as palestras gravadas para rever depois.</p>
+          <p class="deadline">Valores ainda não aparecem na página</p>
+          <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-dev">Dev &amp; agentes</span><span class="tag plain">Híbrido</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="brasil" data-cat="festival" data-remoto="nao">
+        <div class="date">~set<small>a confirmar</small></div>
+        <div>
+          <h3><a href="https://hacktown.com.br/" target="_blank" rel="noopener">HackTown 2027</a></h3>
+          <p class="place">Santa Rita do Sapucaí, MG, data a confirmar</p>
+          <p class="why"><strong>Por que vale:</strong> festival de tecnologia e criatividade espalhado por uma cidade pequena, onde se vai a pé de uma palestra a outra. Serve a estudantes, professores e empreendedores que preferem conversa de perto a feira grande.</p>
+          <p class="deadline">Data de 2027 ainda não divulgada</p>
+          <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-festival">Ecossistema</span><span class="tag plain">Presencial</span></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="month" data-month="2027-10">
+      <h2>Outubro 2027</h2>
+
+      <article class="event" data-local="brasil" data-cat="negocios" data-remoto="nao">
+        <div class="date">5–7 out<small>ter–qui</small></div>
+        <div>
+          <h3><a href="https://www.futurecom.com.br/" target="_blank" rel="noopener">Futurecom 2027</a></h3>
+          <p class="place">São Paulo Expo, São Paulo, SP</p>
+          <p class="why"><strong>Por que vale:</strong> feira e congresso sobre redes, nuvem, segurança e IA nas empresas. Serve a provedores de internet, indústrias e profissionais de TI que cuidam da estrutura por trás dos sistemas.</p>
+          <p class="deadline">Pré-registro de visitação e de congresso aberto no site oficial</p>
+          <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-negocios">Negócios &amp; aplicação</span><span class="tag plain">Presencial</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="brasil" data-cat="pesquisa" data-remoto="nao">
+        <div class="date">20–23 out<small>qua–sáb</small></div>
+        <div>
+          <h3><a href="https://bracis.sbc.org.br/2027/" target="_blank" rel="noopener">BRACIS 2027</a></h3>
+          <p class="place">Centro de Eventos da PUCRS, Porto Alegre, RS, 37ª edição</p>
+          <p class="why"><strong>Por que vale:</strong> conferência científica de IA da Sociedade Brasileira de Computação, em 2027 junto com o simpósio de bancos de dados (SBBD). Serve a professores e estudantes que pesquisam IA e querem apresentar trabalho ou escolher um mestrado.</p>
+          <p class="deadline">Inscrições em breve. Chamada de trabalhos na página oficial</p>
+          <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-pesquisa">Pesquisa</span><span class="tag plain">Presencial</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="brasil" data-cat="negocios" data-remoto="nao">
+        <div class="date">~out<small>a confirmar</small></div>
+        <div>
+          <h3><a href="https://aibrasilexperience.com/" target="_blank" rel="noopener">AI Brasil Experience 2027</a></h3>
+          <p class="place">São Paulo, SP, outubro de 2027, data a confirmar</p>
+          <p class="why"><strong>Por que vale:</strong> evento de IA aplicada a negócios, com palestras, casos de empresas e conteúdo prático. Serve a donos de empresa e gestores que querem ver o que já dá resultado antes de investir.</p>
+          <p class="deadline" data-deadline="2026-12-31">Pré-venda até 31 de dezembro de 2026: R$ 697 por um passe com este e mais três eventos de 2027</p>
+          <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-negocios">Negócios &amp; aplicação</span><span class="tag plain">Presencial</span></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="month" data-month="2027-11">
+      <h2>Novembro 2027</h2>
+
+      <article class="event" data-local="mundo" data-cat="pesquisa" data-remoto="sim">
+        <div class="date">2–7 nov<small>ter–dom</small></div>
+        <div>
+          <h3><a href="https://2027.emnlp.org/" target="_blank" rel="noopener">EMNLP 2027</a></h3>
+          <p class="place">Barceló Maya Riviera, Riviera Maya, México · híbrido: presencial e online</p>
+          <p class="why"><strong>Por que vale:</strong> conferência de pesquisa em linguagem natural, em 2027 na América Latina. Fica mais perto para professores e estudantes brasileiros que trabalham com texto, voz e tradução.</p>
+          <p class="deadline" data-deadline="2027-04-05">Envio de artigos até 5 abr</p>
+          <div class="tags"><span class="tag cat-pesquisa">Pesquisa</span><span class="tag plain">Híbrido</span><span class="tag plain">América Latina</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="mundo" data-cat="festival" data-remoto="nao">
+        <div class="date">8–11 nov<small>seg–qui</small></div>
+        <div>
+          <h3><a href="https://websummit.com/" target="_blank" rel="noopener">Web Summit Lisboa 2027</a></h3>
+          <p class="place">Lisboa, Portugal · presencial</p>
+          <p class="why"><strong>Por que vale:</strong> grande encontro de tecnologia e startups, com IA em boa parte dos palcos. Para brasileiros, a cidade e o idioma facilitam a viagem e a conversa com investidores europeus.</p>
+          <p class="deadline">Promoção de dois ingressos pelo preço de um em vigor</p>
+          <div class="tags"><span class="tag cat-festival">Ecossistema</span><span class="tag plain">Presencial</span><span class="tag plain">Startups</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="brasil" data-cat="pesquisa" data-remoto="nao">
+        <div class="date">9–11 nov<small>ter–qui</small></div>
+        <div>
+          <h3><a href="https://dssbr.com.br/" target="_blank" rel="noopener">DSSBR 2027: Data Science Summit Brasil</a></h3>
+          <p class="place">Instituto de Engenharia do Paraná (IEP), Curitiba, PR, 6ª edição</p>
+          <p class="why"><strong>Por que vale:</strong> três dias de IA, dados e computação quântica em Curitiba, com casos de empresas e palestras técnicas. Serve a profissionais e professores do Paraná que querem conteúdo aplicado. A edição de 2026 esgotou.</p>
+          <p class="deadline">Pré-venda do passe completo: R$ 550, limitada a 50 ingressos</p>
+          <div class="tags"><span class="tag br">🇧🇷 Brasil</span><span class="tag cat-pesquisa">Pesquisa</span><span class="tag plain">Presencial</span><span class="tag plain">Paraná</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="mundo" data-cat="negocios" data-remoto="sim">
+        <div class="date">29 nov–3 dez<small>seg–sex</small></div>
+        <div>
+          <h3><a href="https://aws.amazon.com/events/reinvent/" target="_blank" rel="noopener">AWS re:Invent 2027</a></h3>
+          <p class="place">EUA, cidade de 2027 a confirmar (em 2026 foi Las Vegas) · presencial · transmissão online a confirmar</p>
+          <p class="why"><strong>Por que vale:</strong> evento anual da Amazon Web Services, com nuvem e agentes de IA para empresas. Serve a equipes de TI que usam a AWS. Em 2026 as palestras principais foram transmitidas de graça e estão gravadas no site.</p>
+          <p class="deadline">Inscrições ainda não abertas</p>
+          <div class="tags"><span class="tag cat-negocios">Negócios &amp; aplicação</span><span class="tag plain">Presencial</span><span class="tag plain">Online em 2026</span></div>
+        </div>
+      </article>
+
+      <article class="event" data-local="mundo" data-cat="dev" data-remoto="sim">
+        <div class="date">~nov<small>a confirmar</small></div>
+        <div>
+          <h3><a href="https://ignite.microsoft.com/" target="_blank" rel="noopener">Microsoft Ignite 2027</a></h3>
+          <p class="place">Data a confirmar · em geral em novembro, nos EUA, com parte online grátis</p>
+          <p class="why"><strong>Por que vale:</strong> evento da Microsoft para quem cuida de tecnologia nas empresas: Copilot, segurança e nuvem. A parte online costuma ser gratuita e serve bem a equipes de TI da região.</p>
+          <div class="tags"><span class="tag cat-dev">Dev &amp; agentes</span><span class="tag plain">Presencial</span><span class="tag plain">Online</span></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="month" data-month="2027-12">
+      <h2>Dezembro 2027</h2>
+
+      <article class="event" data-local="mundo" data-cat="pesquisa" data-remoto="sim">
+        <div class="date">~dez<small>a confirmar</small></div>
+        <div>
+          <h3><a href="https://neurips.cc/Conferences/FutureMeetings" target="_blank" rel="noopener">NeurIPS 2027</a></h3>
+          <p class="place">Data a confirmar · Europa, cidade ainda não divulgada</p>
+          <p class="why"><strong>Por que vale:</strong> conferência de pesquisa em IA muito citada por universidades e empresas. Professores e estudantes podem ler os artigos de graça no site. Em 2026 houve também um passe só virtual, pago.</p>
+          <div class="tags"><span class="tag cat-pesquisa">Pesquisa</span><span class="tag plain">Presencial</span><span class="tag plain">Artigos abertos</span></div>
         </div>
       </article>
     </section>
@@ -801,7 +1177,8 @@ document.addEventListener('DOMContentLoaded',function(){
 
   <footer>
     <p><strong>Como este radar foi montado:</strong> curadoria priorizando eventos com histórico comprovado, conteúdo aplicável e boa relação custo–retorno — descartando eventos genéricos de "tendências". Datas marcadas com "a confirmar" seguem o padrão histórico do evento; confira o site oficial antes de comprar passagem.</p>
-    <p>Fontes: <a href="https://www.datacamp.com/blog/top-ai-conferences" target="_blank" rel="noopener">DataCamp</a> · <a href="https://www.acate.com.br/blog-da-acate/agenda-de-eventos-mundiais-em-2026-tecnologia-ia-inovacao/" target="_blank" rel="noopener">ACATE</a> · <a href="https://eventbrowse.com/ai-conferences/" target="_blank" rel="noopener">EventBrowse</a> · <a href="https://www.tldl.io/resources/ai-conferences-2026" target="_blank" rel="noopener">TLDL (calendário acadêmico)</a> · <a href="https://agenciacafeonline.com.br/blog/calendario-eventos-ia-tecnologia-brasil-2026/" target="_blank" rel="noopener">Agência Café (Brasil)</a> · <a href="https://lablab.ai/ai-hackathons" target="_blank" rel="noopener">lablab.ai (hackathons)</a> · <a href="https://devpost.com/c/artificial-intelligence" target="_blank" rel="noopener">Devpost</a> · <a href="https://www.sympla.com.br/evento/ia-conference-brasil-2026/3269443" target="_blank" rel="noopener">Sympla (ingressos IA Conference)</a> · <a href="https://openai.com/index/devday-2026/" target="_blank" rel="noopener">OpenAI DevDay</a> · <a href="https://ai.engineer/code/2026" target="_blank" rel="noopener">AI Engineer</a> · <a href="https://blog.neurips.cc/" target="_blank" rel="noopener">NeurIPS Blog</a> · <a href="https://thedevconf.com/tdc/2026/sao-paulo/" target="_blank" rel="noopener">The Dev Conf (TDC)</a> · <a href="https://coletiva.net/cobertura/south-summit-2026-esta-encerrado-e-anuncia-data-oficial-de-2027/" target="_blank" rel="noopener">Coletiva (South Summit)</a> · <a href="https://dssbr.com.br/" target="_blank" rel="noopener">DSSBR</a> · <a href="https://experience2026.aibrasil.ai/" target="_blank" rel="noopener">AI Brasil Experience</a> · <a href="https://www.gitexlatam.com/" target="_blank" rel="noopener">GITEX AI LATAM</a> · <a href="https://portal.febraban.org.br/" target="_blank" rel="noopener">Febraban</a> · <a href="https://www.humanx.ai/" target="_blank" rel="noopener">HumanX</a> · <a href="https://www.raisesummit.com/" target="_blank" rel="noopener">RAISE Summit</a> · <a href="https://ai.engineer/worldsfair/2027" target="_blank" rel="noopener">AI Engineer World's Fair</a> · <a href="https://nebiusglobalaihackathon.devpost.com/" target="_blank" rel="noopener">Nebius x NVIDIA Hackathon (Devpost)</a> · <a href="https://akcitcamp.ceia.digital/" target="_blank" rel="noopener">AKCIT Camp</a> · <a href="https://paypalaihackathon.devpost.com/" target="_blank" rel="noopener">PayPal AI Hackathon (Devpost)</a> · <a href="https://lablab.ai/ai-hackathons/vultr-hackathon" target="_blank" rel="noopener">Vultr Agent Rush (lablab.ai)</a> · <a href="https://vivatechnology.com/" target="_blank" rel="noopener">VivaTech</a> · <a href="https://www.humanx.co/us/early-bird" target="_blank" rel="noopener">HumanX (preços)</a> · <a href="https://www.nvidia.com/en-zz/gtc/faq/" target="_blank" rel="noopener">NVIDIA GTC (FAQ)</a> · <a href="https://aaai.org/conference/aaai/aaai-27/" target="_blank" rel="noopener">AAAI-27</a> · <a href="https://www.sxsw.com/" target="_blank" rel="noopener">SXSW</a> · <a href="https://devpost.com/hackathons" target="_blank" rel="noopener">Devpost (hackathons abertos)</a> · <a href="https://ignite.microsoft.com/" target="_blank" rel="noopener">Microsoft Ignite</a> · <a href="https://cloud.withgoogle.com/next" target="_blank" rel="noopener">Google Cloud Next</a> · <a href="https://iclr.cc/Conferences/2027/Dates" target="_blank" rel="noopener">ICLR 2027</a> · <a href="https://aaai.org/conference/aaai/aaai-27/aaai-27-registration" target="_blank" rel="noopener">AAAI-27 (registro)</a> · <a href="https://www.southsummit.io/e/brazil-2027/content/ticket-details" target="_blank" rel="noopener">South Summit Brazil (ingressos)</a> · <a href="https://www.saopauloinnovationweek.com/" target="_blank" rel="noopener">São Paulo Innovation Week</a> · <a href="https://riow.com.br/" target="_blank" rel="noopener">Rio Innovation Week</a> · sites oficiais dos eventos.</p>
+    <p><strong>Fontes:</strong> cada data foi conferida em 23/12/2026 no site oficial do evento, que abre no título, ou em notícia recente quando o site ainda não informa.</p>
+    <p><strong>Fique de olho:</strong> o IA 360° (Biopark, Toledo) e a Latinoware (Foz do Iguaçu) ainda não anunciaram a data de 2027.</p>
     <p><strong>Onde achar mais hackathons e webinars gratuitos:</strong> a <a href="https://lablab.ai/ai-hackathons" target="_blank" rel="noopener">lablab.ai</a> lança hackathons de IA generativa quase toda semana (gratuitos, online, com suporte a iniciantes) e o <a href="https://devpost.com/c/artificial-intelligence" target="_blank" rel="noopener">Devpost</a> é o maior diretório global — vale acompanhar os dois além deste radar.</p>
   </footer>
 </div>
@@ -817,6 +1194,19 @@ document.addEventListener('DOMContentLoaded',function(){
     return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
   }
 
+  let abertos = null;
+  months.forEach(m => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "bt abre-mes";
+    b.addEventListener("click", () => {
+      const abrir = !abertos.has(m);
+      abrir ? abertos.add(m) : abertos.delete(m);
+      apply();
+      if (!abrir) m.scrollIntoView({ block: "nearest" });
+    });
+    m.appendChild(b); m.abreMes = b;
+  });
+
   function apply() {
     let shown = 0;
     events.forEach(ev => {
@@ -831,6 +1221,19 @@ document.addEventListener('DOMContentLoaded',function(){
     });
     months.forEach(m => {
       m.hidden = !m.querySelector(".event:not([hidden])");
+    });
+    // mês recolhido só na lista inteira: com filtro ou busca, tudo o que foi achado aparece
+    const filtrando = state.local !== "todos" || state.cat !== "todas" || !!state.q;
+    const naTela = months.filter(m => !m.hidden);
+    if (!abertos) abertos = new Set(naTela.slice(0, 2));
+    months.forEach(m => {
+      const n = m.querySelectorAll(".event:not([hidden])").length, b = m.abreMes, nome = m.querySelector("h2").textContent.trim().split(" ")[0].toLowerCase();
+      const aberto = filtrando || abertos.has(m);
+      m.classList.toggle("fechado", !aberto);
+      b.hidden = filtrando;
+      b.setAttribute("aria-expanded", String(aberto));
+      b.setAttribute("aria-label", aberto ? "Recolher " + nome : "Ver " + n + (n === 1 ? " evento de " : " eventos de ") + nome);
+      b.textContent = aberto ? "Recolher " + nome : "Ver " + n + (n === 1 ? " evento" : " eventos");
     });
     countEl.textContent = shown + (shown === 1 ? " evento no radar" : " eventos no radar");
     emptyEl.style.display = shown === 0 ? "block" : "none";
@@ -876,10 +1279,11 @@ document.addEventListener('DOMContentLoaded',function(){
     el.appendChild(span);
   });
 
-  // oculta eventos de meses ja encerrados, eventos marcados como passados
+  // oculta eventos sem dia marcado de meses ja encerrados, eventos marcados como passados
   // e eventos do mes atual cuja data final (ultimo "D mes" do .date) ja passou
   const mesAtual = new Date().getFullYear() + "-" + String(new Date().getMonth() + 1).padStart(2, "0");
-  months.forEach(m => { if (m.dataset.month < mesAtual) m.querySelectorAll(".event").forEach(ev => ev.classList.add("expired")); });
+  const semDia = ev => !/\d\s*(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)/i.test(ev.querySelector(".date").textContent);
+  months.forEach(m => { if (m.dataset.month < mesAtual) m.querySelectorAll(".event").forEach(ev => { if (semDia(ev)) ev.classList.add("expired"); }); });
   events.forEach(ev => { if (ev.classList.contains("past")) ev.classList.add("expired"); });
   const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
   months.forEach(m => {
