@@ -244,6 +244,7 @@ h1{font-size:44px;font-weight:800}
 .marcas.vert{display:grid;grid-template-columns:minmax(0,1fr);align-items:end;height:auto;min-height:112px}
 .marcas.vert span{position:relative;grid-area:1/1;justify-self:start;margin:-1px 0 8px -8px;transform:rotate(180deg);writing-mode:vertical-rl;font:700 14.5px/16px var(--display);letter-spacing:.01em;text-transform:none;color:var(--ink)}
 .marcas.vert small{display:block;font:600 13px/15px var(--body);color:var(--muted)}
+.marcas.vert b + br + b + small{display:inline}
 .marcas.vert span.dep{color:var(--ink-2)}
 .marcas.vert span.foi{color:var(--muted)}
 /* o passo em andamento: o único destaque do cabeçalho, no amarelo-claro das caixas do Rali */
@@ -1029,7 +1030,7 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
     return '<div class="marcas fut vert" aria-hidden="true">' + fut.map(function(f){
       // (sem <span> dentro do rótulo: .marcas span posiciona qualquer span de forma absoluta)
       var m = f.m, nome = m.dois || [m.nome];
-      return '<span class="' + (f.estado === 'ok' ? 'foi' : f.estado) + '" style="left:' + f.pos + '%"><b>' + esc(nome[0]) + '</b><small>' + (nome[1] ? esc(nome[1]) + ' · ' : '') + (m.pre || '') + diaMes(m.t) + '</small></span>';
+      return '<span class="' + (f.estado === 'ok' ? 'foi' : f.estado) + '" style="left:' + f.pos + '%"><b>' + nome.map(esc).join('</b><br><b>') + '</b><small>' + (nome[1] ? ' · ' : '') + (m.pre || '') + diaMes(m.t) + '</small></span>';
     }).join('') + '</div>';
   }
   // títulos dos dois grupos do cabeçalho: o que já foi cumprido e o que vem ("Em seguida", quando parte disso já aconteceu)
