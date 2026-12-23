@@ -74,6 +74,8 @@ button{font:inherit;color:inherit}
   .toplink{margin:0 8px 0 0;padding:10px;font-size:14px}
   .toplink:last-child{margin-right:0}
 }
+/* tela baixa (celular deitado, notebook com zoom de 200%): o cabeçalho rola com a página, para sobrar tela para as raias (medirTopo zera --topo) */
+@media (max-height:480px){ .top{position:static} }
 
 .hero{padding:30px 0 4px}
 .eyebrow{font:700 13px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
@@ -206,10 +208,17 @@ h1{font-size:44px;font-weight:800}
 :root[data-theme="dark"] .filtros select.ativo{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%230B2545' stroke-width='2' d='M3 6l5 5 5-5'/%3E%3C/svg%3E")}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .filtros select.ativo{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%230B2545' stroke-width='2' d='M3 6l5 5 5-5'/%3E%3C/svg%3E")} }
 @media (max-width:560px){ .filtros select{flex-basis:100%;margin-right:0} }
-.modo{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--paper)}
-.modo button{border:0;background:transparent;padding:9px 16px;min-height:44px;font:700 15px var(--display);cursor:pointer;color:var(--ink-2)}
-.modo button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+/* alternador Pista/Cards em destaque (pedido da Comissão em 22/12/2026): pílula com borda dourada, rótulo "Ver como" dentro dela,
+   botões de 48 px com ícones e o selecionado no degradê dourado da página, com contorno na cor do texto (no tema claro, só o dourado não chega a 3:1) */
+.modo{display:inline-flex;align-items:center;max-width:100%;padding:4px;border:2px solid var(--ouro);border-radius:999px;background:var(--paper);box-shadow:0 2px 12px rgba(11,37,69,.12)}
+.modo-rot{font:800 12px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);padding:0 10px 0 12px;white-space:nowrap}
+.modo button{display:inline-flex;align-items:center;justify-content:center;border:0;background:transparent;padding:0 18px;min-height:48px;border-radius:999px;font:700 17px var(--display);cursor:pointer;color:var(--ink-2);white-space:nowrap}
+.modo button + button{margin-left:2px}
+.modo button .ic{font-size:19px;line-height:1;margin-right:7px}
+.modo button:hover{background:var(--gold-2)}
+.modo button[aria-pressed="true"]{background:linear-gradient(90deg,#C2922A,#F2C94C);color:#0B2545;box-shadow:inset 0 0 0 2px var(--ink),0 1px 3px rgba(0,0,0,.2)}
 .modo button:focus-visible{outline-offset:-3px;box-shadow:inset 0 0 0 6px var(--paper)}
+@media (max-width:560px){ .modo{width:100%} .modo button{flex:1 1 0;padding:0 10px;font-size:16px} .modo-rot{padding-left:10px} }
 .nota-selos{font-size:14px;color:var(--muted);margin:0 0 6px}
 .postos{display:none;font-size:12px;line-height:1.3;color:var(--ink-2);margin:0;padding:6px 12px 4px}
 
@@ -225,6 +234,27 @@ h1{font-size:44px;font-weight:800}
 .marcas span.fim{transform:translateX(-100%);color:var(--gold)}
 .marcas b{font:inherit}
 .marcas .c,.marcas .n{display:none}
+/* estado de cada posto no cabeçalho da Etapa 1: ✓ cumprido (com a data na chegada); no que vem, ⏳ em andamento e cadeado no que ainda não abriu */
+.marcas span .ic{font-style:normal;margin-right:3px}
+.marcas span small{display:block;font:600 11px/1 var(--body);letter-spacing:0;text-transform:none;color:var(--muted);margin-top:2px;text-align:center}
+.marcas span.ini small{text-align:left}
+.marcas span.fim small{text-align:right}
+.marcas span.ok{color:var(--ink-2)}
+.marcas span.ok .ic{color:var(--ok)}
+.marcas span.fim.ok{color:var(--gold)}
+.marcas .cad-mini,.simbolos .cad-mini,.cab-legenda .cad-mini{width:10px;height:10px;vertical-align:-1px}
+.simbolos .cad-mini,.cab-legenda .cad-mini{margin-right:4px}
+/* fichas de estado nos títulos dos grupos do cabeçalho */
+.badge{display:inline-flex;align-items:center;flex:none;font:700 11.5px/1 var(--display);letter-spacing:.03em;text-transform:none;border-radius:999px;padding:3px 7px;white-space:nowrap}
+.badge.ok{background:var(--ok-2);color:var(--ok)}
+.badge.now{background:var(--amarelo);color:var(--amarelo-forte)}
+.badge b{font:inherit}
+/* o chip HOJE no trecho "o que vem" (o mesmo da rota do topo) */
+.tempo-hoje{position:absolute;bottom:0;transform:translateX(-50%);font:800 10px/1 var(--display);letter-spacing:.1em;font-style:normal;background:var(--ink);color:var(--paper);padding:3px 5px;border-radius:4px;z-index:1}
+.tempo-hoje::after{content:"";position:absolute;left:50%;top:100%;margin-left:-4px;border:4px solid transparent;border-top-color:var(--ink)}
+.tempo-hoje.alto{bottom:31px}
+/* a legenda dos símbolos na coluna dos nomes, dentro do bloco preso (até 1020 px vai para cima dele: .simbolos) */
+.cab-legenda{display:flex;flex-wrap:wrap;align-self:end;align-content:flex-end;gap:2px 10px;padding:0 8px 2px 16px;font:600 11.5px/1.25 var(--body);color:var(--muted)}
 .zebra{height:6px;margin-left:290px;background:repeating-linear-gradient(90deg,var(--zebra) 0 12px,var(--bandeira) 12px 24px)}
 .corrida.com-valor .zebra{margin-right:104px}
 .raia{position:relative;width:100%;border:0;background:transparent;padding:0;text-align:left;cursor:pointer;align-items:stretch;text-decoration:none;color:inherit}
@@ -256,12 +286,82 @@ h1{font-size:44px;font-weight:800}
 .raia-valor{display:flex;flex-direction:column;justify-content:center;align-items:flex-end;padding:0 14px 0 8px;border-top:1px solid var(--line);font:800 23px/1 var(--display);font-variant-numeric:tabular-nums}
 .raia-valor small{font:700 11px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:3px}
 .selo-mini{font-size:13px;margin-left:2px}
+
+/* Etapa 1 com "o que vem" (22/12/2026): a pista termina na bandeira e, à direita dela, fica o trecho ainda fechado
+   (avaliação, resultado preliminar, semifinalistas); --fut é a largura desse trecho, --mg/--mgr as margens do eixo da Etapa 1
+   (a direita guarda lugar para o carro parado depois do último posto) e --mgf as margens do eixo do que vem */
+.corrida{--fut:38%;--mg:36px;--mgr:72px;--mgf:20px}
+.com-futuro .raia-eixo{left:var(--mg);right:calc(var(--fut) + var(--mgr))}
+.com-futuro .raia-pista::after{right:var(--fut)}
+.com-futuro .marcas{margin:0 var(--mgr) 0 var(--mg)}
+.com-futuro .marcas.duas{height:54px}
+.com-futuro .marcas.duas span:nth-child(odd){bottom:27px}
+.com-futuro .corrida-cab{padding:6px 0 2px}
+.raia-fut{position:absolute;top:0;bottom:0;right:0;left:calc(100% - var(--fut));background:rgba(0,0,0,.16) repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 5px,transparent 5px 13px)}
+.raia-fut::before{content:"";position:absolute;left:0;right:0;top:50%;margin-top:-1px;border-top:2px dashed var(--faixa)}
+.fut-eixo{position:absolute;top:0;bottom:0;left:var(--mgf);right:var(--mgf)}
+/* postos: ✓ dourado só no que a equipe cumpriu; no que vem (o calendário, igual para todas): círculo tracejado, anel no passo em andamento (pulsa duas vezes e para)
+   e ponto claro no que já aconteceu, para não parecer que a equipe passou */
+.raia-eixo > .posto,.fut-eixo > .fposto{position:absolute;top:50%;bottom:auto;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%}
+.raia-eixo > .posto{border:2px dotted var(--faixa);background:var(--asfalto)}
+.raia-eixo > .posto.ok{border:0;background:#E2B55B}
+.raia-eixo > .posto.ok::after{content:"";position:absolute;left:5px;top:2px;width:4px;height:8px;border:solid #0B2545;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.fut-eixo > .fposto{border:2px dashed rgba(255,255,255,.55);background:transparent}
+.fut-eixo > .fposto.ok{border:0;background:rgba(255,255,255,.6);width:10px;height:10px;margin:-5px 0 0 -5px}
+.fut-eixo > .fposto.agora{border:2px solid #F2C94C;background:rgba(242,201,76,.28)}
+@media (prefers-reduced-motion: no-preference){ .fut-eixo > .fposto.agora{animation:alvo 1.9s ease-out 2} }
+/* a trilha: o caminho já percorrido, da largada até o carro */
+.rastro.trilha i{flex:1 1 0;background:linear-gradient(90deg,#C2922A,#F2C94C);border-radius:0 4px 4px 0}
+/* o carro para logo depois do posto em que está, sem cobrir o ✓ */
+.com-trilha .raia-carro{transform:translate(10px,-50%)}
+/* cabeçalho em dois grupos: Etapa 1 (os postos) e o que vem */
+.cab-pista{display:flex;align-items:flex-end;min-width:0}
+.grupo{min-width:0}
+.grupo.e1{flex:0 0 calc(100% - var(--fut))}
+.grupo.fut{flex:0 0 var(--fut)}
+.gtit{display:flex;align-items:center;margin:0 8px 3px var(--mg);font:700 12px/1.2 var(--display);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap;overflow:hidden}
+.gtit > b{font:inherit;min-width:0;margin-right:8px;overflow:hidden;text-overflow:ellipsis}
+.grupo.fut .gtit{margin-left:var(--mgf);margin-right:0;color:var(--muted)}
+@media (max-width:1020px){ .grupo.fut .gtit{letter-spacing:.04em} }
+.gtit .c{display:none}
+.marcas.fut{margin:0 var(--mgf)}
+.marcas.fut span,.marcas.fut span.fim{color:var(--muted);line-height:1.15;font-size:11.5px;letter-spacing:.04em}
+.marcas.fut span.ok{color:var(--ink-2)}
+.marcas.fut span.agora,.marcas.fut span.agora small{color:var(--wait)}
+/* legenda dos símbolos da pista (fora do bloco preso no topo) */
+.simbolos{display:none;flex-wrap:wrap;gap:3px 14px;padding:8px 16px 7px;font-size:13px;line-height:1.3;color:var(--ink-2);border-bottom:1px solid var(--line)}
+.simbolos span,.cab-legenda span{display:inline-flex;align-items:center;white-space:nowrap}
+.simbolos i,.cab-legenda i{display:inline-block;flex:none;margin-right:6px;position:relative}
+.cab-legenda i{margin-right:5px}
+.lg-trilha{width:18px;height:6px;border-radius:3px;background:linear-gradient(90deg,#C2922A,#F2C94C)}
+.lg-ok{width:14px;height:14px;border-radius:50%;background:#E2B55B}
+.lg-ok::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #0B2545;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.lg-bandeira{width:12px;height:14px;background:conic-gradient(var(--bandeira) 25%,var(--bandeira-escuro) 0 50%,var(--bandeira) 0 75%,var(--bandeira-escuro) 0) 0 0/6px 6px;outline:1px solid var(--line)}
+.lg-agora{width:14px;height:14px;border-radius:50%;border:2px solid var(--wait);background:rgba(242,201,76,.35)}
+.lg-fut{width:14px;height:14px;border-radius:50%;border:2px dashed var(--off)}
+.lg-foi{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,#C3C9D2 0 4.5px,var(--asfalto) 5px)}
+.postos .p1,.postos .nn{display:none}
+.postos .nn{font:inherit}
+/* nos cards: o percurso e o próximo passo, em texto */
+.percurso{font-size:13.5px;line-height:1.35;color:var(--ink-2);margin-top:8px}
+.percurso b{color:var(--ink)}
+.percurso span{white-space:nowrap}
+.percurso i{font-style:normal;font-weight:800;color:var(--gold)}
+.percurso .nao i{color:var(--off)}
 @media (min-width:861px) and (max-width:1020px){
   .corrida-cab,.raia{grid-template-columns:230px minmax(0,1fr)}
   .corrida.com-valor .corrida-cab,.corrida.com-valor .raia{grid-template-columns:230px minmax(0,1fr) 92px}
   .zebra{margin-left:230px} .corrida.com-valor .zebra{margin-right:92px}
 }
 @media (max-width:1020px){ .marcas.duas{height:33px} .marcas.duas span:nth-child(odd){bottom:17px} }
+/* a pista com o trecho "o que vem" é mais apertada: o trecho cresce um pouco e os nomes encurtam mais cedo (1160 px); entre 561 e 1020 px os ícones
+   saem dos rótulos (ficam nas fichas, na legenda e nas raias) e a legenda dos símbolos sobe para cima do bloco preso */
+@media (max-width:1200px){ .corrida.com-futuro{--fut:40%} }
+@media (max-width:1160px){ .com-futuro .marcas .l,.gtit .badge b.l{display:none} .com-futuro .marcas .c,.gtit .badge b.c{display:inline} }
+/* de 641 px em diante os nomes do que vem cabem por extenso ("Resultado preliminar") */
+@media (min-width:641px) and (max-width:1160px){ .marcas.fut > span > b.l{display:inline} .marcas.fut > span > b.c{display:none} }
+@media (max-width:1060px){ .com-futuro .grupo.e1 .marcas span{font-size:11px;letter-spacing:.05em} }
+@media (max-width:1020px){ .corrida.com-futuro{--fut:42%} .com-futuro .marcas .ic{display:none} .gtit > b.l{display:none} .gtit > b.c{display:inline} .cab-legenda{padding:0} .cab-legenda span{display:none} .simbolos{display:flex} }
 @media (max-width:940px){ .marcas .l{display:none} .marcas .c{display:inline} }
 @media (max-width:860px){
   .corrida-cab,.corrida.com-valor .corrida-cab{display:block;padding:8px 0 6px}
@@ -278,8 +378,13 @@ h1{font-size:44px;font-weight:800}
   .raia-eixo{left:30px;right:34px}
   .com-rastro .raia-eixo{right:76px}
   .raia-carro svg{width:40px;height:20px}
+  .corrida.com-futuro{--fut:36%;--mg:20px;--mgr:66px;--mgf:16px}
 }
-@media (max-width:380px){ .marcas.numerar .c{display:none} .marcas.numerar .n{display:inline} .postos{display:block} }
+/* no celular: só as fichas curtas nos títulos, rótulos de uma linha sem a data (a legenda numerada traz as datas), números de 560 px para baixo */
+@media (max-width:760px){ .gtit > b,.gtit > b.l,.gtit > b.c,.gtit .badge.l{display:none} .gtit .badge.c{display:inline-flex} }
+@media (max-width:640px){ .com-futuro .marcas small,.com-futuro .tempo-hoje.alto{display:none} .com-futuro .marcas.duas{height:33px} .com-futuro .marcas.duas span:nth-child(odd){bottom:17px} .com-futuro .postos{display:block} .simbolos{font-size:12.5px;gap:2px 12px;padding:7px 12px 6px} }
+@media (max-width:560px){ .com-futuro .marcas.numerar .c{display:none} .com-futuro .marcas.numerar .n,.com-futuro .marcas .ic,.com-futuro .postos .p1,.com-futuro .postos .nn{display:inline} .com-futuro .grupo .marcas.numerar span{font-size:12.5px;letter-spacing:.02em} }
+@media (max-width:380px){ .marcas.numerar .c{display:none} .marcas.numerar .n{display:inline} .postos{display:block} .postos .p1{display:inline} }
 
 /* cards das equipes */
 .grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:6px}
@@ -506,12 +611,19 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
   function carro(e, largura, opcoes){ return typeof carroSvg === 'function' ? carroSvg(e.k, largura, opcoes || {}) : ''; }
   var CADEADO = '<svg class="cad" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M4.6 7V4.9a3.4 3.4 0 0 1 6.8 0V7"/><rect x="2.6" y="7" width="10.8" height="7.4" rx="1.6" fill="currentColor"/></svg>';
   var SETA = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 8h10M9 4l4 4-4 4"/></svg>';
+  var CAD_MINI = CADEADO.replace('class="cad"', 'class="cad-mini"');
+  // a legenda explica todos os símbolos em uso, inclusive o ⏳ e o cadeado do cabeçalho; "já aconteceu" só entra quando algum passo do calendário já passou
+  function simbolosItens(fut){
+    var lista = fut || [], ag = lista.filter(function(f){ return f.estado === 'agora'; })[0], foi = lista.some(function(f){ return f.estado === 'ok'; });
+    return '<span><i class="lg-trilha"></i>caminho percorrido</span><span><i class="lg-ok"></i>passo cumprido</span><span><i class="lg-bandeira"></i>chegada da Etapa 1</span>' + (foi ? '<span><i class="lg-foi"></i>já aconteceu</span>' : '') +
+      '<span><i class="lg-agora"></i>⏳ ' + (ag && ag.m.tipo !== 'prazo' ? 'aguardando' : 'em andamento') + '</span><span><i class="lg-fut"></i>' + CAD_MINI + ' ainda por vir</span>';
+  }
 
   // tema: segue o aparelho; ?tema=dark|light só para conferência
   var tema = param('tema'); if (tema === 'dark' || tema === 'light') document.documentElement.setAttribute('data-theme', tema);
 
   // altura do cabeçalho preso no topo (os links podem quebrar de linha): os cabeçalhos da pista grudam logo abaixo dele;
-  // quando o cabeçalho rola com a página (celular), a altura é zero
+  // quando o cabeçalho rola com a página (celular ou tela baixa), a altura é zero
   function medirTopo(){ var t = $('topo'), h = getComputedStyle(t).position === 'sticky' ? (t.offsetHeight || 64) : 0; document.documentElement.style.setProperty('--topo', h + 'px'); }
   medirTopo(); window.addEventListener('resize', medirTopo);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(medirTopo);
@@ -527,8 +639,8 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
     { id:'ent1',  tipo:'prazo', t:Date.parse('2026-12-21T23:59:00-03:00'), nome:'Entrega única', det:'da Classificatória', hora:'23h59', alvo:'a entrega única da Classificatória' },
     { id:'hab',   tipo:'divulgacao', pub:'hab', t:Date.parse('2026-12-22T00:00:00-03:00'), nome:'Habilitadas', det:'lista publicada', alvo:'a lista das habilitadas', quando:'22/12/2026' },
     { id:'aval',  tipo:'prazo', t:Date.parse('2027-02-12T23:59:00-03:00'), pre:'até ', nome:'Avaliação', longo:'Avaliação da Classificatória', det:'da Classificatória', alvo:'o fim da avaliação da Classificatória', quando:'até 12/02/2027' },
-    { id:'prel',  tipo:'divulgacao', pub:'prel', t:Date.parse('2027-02-16T00:00:00-03:00'), nome:'Resultado preliminar', det:'lista das 20 · recursos até 19/02', alvo:'o resultado preliminar da Classificatória', quando:'16/02/2027' },
-    { id:'semi',  tipo:'divulgacao', pub:'semi', t:Date.parse('2027-02-24T19:00:00-03:00'), nome:'Semifinalistas', det:'lista final até 23/02 · evento e kit, 19h', alvo:'a divulgação das 20 semifinalistas', quando:'24/02/2027, às 19h' },
+    { id:'prel',  tipo:'divulgacao', pub:'prel', t:Date.parse('2027-02-16T00:00:00-03:00'), nome:'Resultado preliminar', curto:'Preliminar', det:'lista das 20 · recursos até 19/02', alvo:'o resultado preliminar da Classificatória', quando:'16/02/2027' },
+    { id:'semi',  tipo:'divulgacao', pub:'semi', t:Date.parse('2027-02-24T19:00:00-03:00'), nome:'Semifinalistas', longo:'Divulgação das 20 semifinalistas', det:'lista final até 23/02 · evento e kit, 19h', alvo:'a divulgação das 20 semifinalistas', quando:'24/02/2027, às 19h' },
     { id:'ent2',  tipo:'prazo', t:Date.parse('2027-03-24T23:59:00-03:00'), nome:'Entrega única', det:'da Semifinal', hora:'23h59', alvo:'a entrega única da Semifinal' },
     { id:'fin',   tipo:'divulgacao', pub:'fin', t:Date.parse('2027-04-06T00:00:00-03:00'), nome:'Finalistas', det:'até 15 · ao vivo', alvo:'a divulgação das finalistas', quando:'06/04/2027' },
     { id:'final', tipo:'divulgacao', pub:'final', t:Date.parse('2027-05-13T19:00:00-03:00'), nome:'Grande Final', det:'à noite, na INSIDE Sistemas', alvo:'a Grande Final', quando:'13/05/2027, à noite' }
@@ -543,7 +655,7 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
   var PARTES_SEMI = [ { nome:'Entrega (80%)', cor:'var(--c1)' }, { nome:'Notas dos mentores (20%)', cor:'var(--c2)' } ];
   var PREMIOS = ['R$ 4.000', 'R$ 2.500', 'R$ 1.500'];
   // postos de controle de cada pista: [nome, posição em %, nome curto, número (telas bem estreitas)]
-  var PISTA_C = [ ['Edital lido', 12, 'Edital', '1'], ['Termos enviados', 36, 'Enviados', '2'], ['Termos validados', 60, 'Validados', '3'], ['Entrega', 82, 'Entrega', '4'], ['Habilitada', 100, 'Habilitada', '5'] ];
+  var PISTA_C = [ ['Edital lido', 12, 'Edital', '1'], ['Termos enviados', 36, 'Termos enviados', '2'], ['Termos validados', 60, 'Validados', '3'], ['Entrega', 82, 'Entrega', '4'], ['Habilitada', 100, 'Habilitada', '5'] ];
   var LEGENDA_C = '1 Edital lido · 2 Termos enviados · 3 Termos validados · 4 Entrega · 5 Habilitada';
   var PISTA_S = [ ['1ª mentoria', 25], ['2ª mentoria', 50], ['3ª mentoria', 75], ['Entrega única', 100, 'Entrega'] ];
   var PISTA_F = [ ['0', 0], ['20', 20], ['40', 40], ['60', 60], ['80', 80], ['100 pontos', 100, '100'] ];
@@ -623,6 +735,23 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
     if (e.habilitada) p += 18;
     return Math.min(100, p);
   }
+  // os cinco postos da Etapa 1, cumpridos ou não, na ordem de PISTA_C (✓ na pista e no card)
+  function passosC(e){ var c = contaTermos(e); return [ !!e.edital, c.total > 0 && c.a_entregar === 0, todosValidados(c), !!e.entrega, !!e.habilitada ]; }
+  // o que ainda vem na Etapa 1: os marcos da rota depois da lista das habilitadas (a mesma fonte do cronograma do topo)
+  function futurosC(){
+    var prox = indiceProx(), lista = MARCOS.slice(I_AVAL, TRECHOS[0].ate + 1), n = lista.length;
+    return lista.map(function(m, i){ return { m: m, pos: n === 1 ? 50 : Math.round(i / (n - 1) * 1000) / 10, estado: marcoFeito(m) ? 'ok' : (MARCOS.indexOf(m) === prox ? 'agora' : 'dep') }; });
+  }
+  // onde fica HOJE no trecho "o que vem": em cima do passo em andamento (a avaliação, logo depois da chegada); terminada a avaliação, pouco antes do
+  // marco que se espera (nunca depois dele). Sempre na fileira oposta à do rótulo desse passo (eles alternam entre duas alturas), para não cobrir nomes
+  function hojeFut(fut){
+    for (var k = 0; k < fut.length; k++) if (fut[k].estado === 'agora') return { pos: k ? fut[k - 1].pos + (fut[k].pos - fut[k - 1].pos) * 0.88 : 0, alto: k % 2 === 1 };
+    return null;
+  }
+  function marcoPorId(id){ for (var i = 0; i < MARCOS.length; i++) if (MARCOS[i].id === id) return i; return -1; }
+  // "até dd/mm" para prazos, "em dd/mm" para divulgações: a mesma grafia na pista, na legenda e nos cards (o \u00a0 não deixa a data se separar na quebra de linha)
+  function quandoMarco(m){ return (m.pre || (m.tipo === 'prazo' ? 'até ' : 'em ')).replace(' ', '\u00a0') + diaMes(m.t); }
+  function proximoTexto(){ var p = indiceProx(); if (p < 0 || p > TRECHOS[0].ate) return ''; var m = MARCOS[p]; return (m.longo || m.nome) + ' · ' + quandoMarco(m) + (m.id === 'aval' ? ' (em andamento)' : ''); }
   function textoEntrega(e){ return e.entregaTxt || (e.entrega ? diaMes(e.entrega) + ' ' + hora(e.entrega) : ''); }
   function resumoC(e){
     if (e.entrega) return 'entrega ' + textoEntrega(e);
@@ -886,25 +1015,60 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
 
   /* ===================== a pista: uma raia por equipe ===================== */
   function marcasHtml(marcas, o){
+    // com o.passos (Etapa 1) e a lista das habilitadas publicada, cada posto ganha ✓ (e a data na chegada): o caminho que todas as habilitadas cumpriram
+    // (sem 🏁 aqui: ele é o selo "Largou na frente", que só 5 equipes têm)
+    var ok = !!(o.passos && E.pub.hab), iHab = marcoPorId('hab');
     return '<div class="marcas' + (o.duas ? ' duas' : '') + (o.legenda ? ' numerar' : '') + '" aria-hidden="true">' + marcas.map(function(m){
-      return '<span class="' + (m[1] >= 100 ? 'fim' : (m[1] <= 0 ? 'ini' : '')) + '" style="left:' + m[1] + '%"><b class="l">' + m[0] + '</b><b class="c">' + (m[2] || m[0]) + '</b><b class="n">' + (m[3] || m[2] || m[0]) + '</b></span>';
+      var fim = m[1] >= 100, ic = ok ? '<i class="ic">✓</i>' : '';
+      return '<span class="' + (fim ? 'fim' : (m[1] <= 0 ? 'ini' : '')) + (ok ? ' ok' : '') + '" style="left:' + m[1] + '%">' + ic + '<b class="l">' + m[0] + '</b><b class="c">' + (m[2] || m[0]) + '</b><b class="n">' + (m[3] || m[2] || m[0]) + '</b>' +
+        (ok && fim && iHab >= 0 ? '<small>' + diaMes(MARCOS[iHab].t) + '<b class="l"> · chegada</b></small>' : '') + '</span>';
     }).join('') + '</div>';
   }
+  // rótulos do que vem, em duas alturas: nome (curto só de 561 a 640 px; número até 560 px) e a data ("até"/"em");
+  // ✓ no cumprido, ⏳ no em andamento, cadeado no que ainda não abriu; e o chip HOJE
+  function marcasFutHtml(fut, base, o){
+    var hoje = hojeFut(fut);
+    return '<div class="marcas fut duas' + (o.legenda ? ' numerar' : '') + '" aria-hidden="true">' + fut.map(function(f, i){
+      // (sem <span> dentro do rótulo: .marcas span posiciona qualquer span de forma absoluta)
+      var m = f.m, ic = f.estado === 'ok' ? '✓' : (f.estado === 'agora' ? '⏳' : CAD_MINI);
+      return '<span class="' + (i === 0 ? 'ini' : (i === fut.length - 1 ? 'fim' : '')) + ' ' + f.estado + '" style="left:' + f.pos + '%"><i class="ic">' + ic + '</i><b class="l">' + esc(m.nome) + '</b><b class="c">' + esc(m.curto || m.nome) + '</b><b class="n">' + (base + i + 1) + '</b>' +
+        '<small>' + quandoMarco(m) + (f.estado === 'agora' && m.tipo === 'prazo' ? '<b class="l"> · em andamento</b>' : '') + '</small></span>';
+    }).join('') + (hoje ? '<i class="tempo-hoje' + (hoje.alto ? ' alto' : '') + '" aria-hidden="true" style="left:' + hoje.pos.toFixed(1) + '%">HOJE</i>' : '') + '</div>';
+  }
+  // títulos dos dois grupos do cabeçalho, com uma ficha de estado (título longo .l / curto .c e ficha longa .l / curta .c, trocados pelo CSS)
+  // ("chegada concluída", não "Etapa 1 concluída": a Classificatória só termina com a lista final das semifinalistas)
+  function titulosHtml(fut){
+    var okE1 = !!E.pub.hab, agora = fut.filter(function(f){ return f.estado === 'agora'; })[0], todos = fut.every(function(f){ return f.estado === 'ok'; });
+    var b1 = okE1 ? ['ok', '✓ chegada concluída', '✓ chegada da Etapa 1'] : ['now', '⏳ em andamento', '⏳ Etapa 1 · em andamento'];
+    var b2 = todos ? ['ok', '✓ concluído', '✓ concluído'] : agora ? ['now', agora.m.tipo === 'prazo' ? '⏳ em andamento' : '<b class="l">⏳ aguardando a divulgação</b><b class="c">⏳ aguardando</b>', '⏳ O que vem'] : null;
+    var ficha = function(b){ return '<span class="badge l ' + b[0] + '">' + b[1] + '</span><span class="badge c ' + b[0] + '">' + b[2] + '</span>'; };
+    return { e1: '<span class="gtit e1"><b class="l">Etapa 1 · Classificatória</b><b class="c">Etapa 1</b>' + ficha(b1) + '</span>',
+      fut: '<span class="gtit fut"><b>O que vem na Etapa 1</b>' + (b2 ? ficha(b2) : '') + '</span>' };
+  }
   function pista(equipes, marcas, o){
-    // o: progresso(e) de 0 a 100 · resumo(e) · extra(e) (HTML depois do resumo) · duas (rótulos em duas linhas) · legenda (números nas telas bem estreitas) · fora(e) · posicao(e) · valor(e) · rastro(e) · dica(e)
-    // a legenda dos postos fica fora do bloco preso no topo (no celular ele já toma boa parte da tela)
-    var cab = (o.legenda ? '<p class="postos">' + o.legenda + '</p>' : '') + '<div class="corrida-topo"><div class="corrida-cab"><span></span>' + marcasHtml(marcas, o) + (o.valor ? '<span></span>' : '') + '</div><div class="zebra"></div></div>';
+    // o: progresso(e) de 0 a 100 · resumo(e) · extra(e) (HTML depois do resumo) · sr(e) (texto só para leitor de tela) · duas (rótulos em duas linhas) · legenda (números nas telas bem estreitas) · fora(e) · posicao(e) · valor(e) · rastro(e) · dica(e)
+    //    passos(e) (✓ em cada posto cumprido) · trilha (caminho preenchido da largada até o carro) · futuro (o que vem, à direita da chegada)
+    // a legenda dos postos e a dos símbolos ficam fora do bloco preso no topo (no celular ele já toma boa parte da tela)
+    var fut = o.futuro ? futurosC() : null;
+    var legendaFut = fut ? 'O que vem na Etapa 1: ' + fut.map(function(f, i){ return '<b class="nn">' + (marcas.length + i + 1) + '\u00a0</b>' + esc(f.m.nome) + ' ' + quandoMarco(f.m); }).join(' · ') : '';
+    var postos = o.legenda ? '<p class="postos"><span class="p1">' + o.legenda.replace(/(\d) /g, '$1\u00a0') + (fut ? ' · ' : '') + '</span>' + (fut ? '<span class="p2">' + legendaFut + '</span>' : '') + '</p>' : '';
+    var marcasCab = marcasHtml(marcas, o);
+    if (fut) { var t = titulosHtml(fut); marcasCab = '<div class="cab-pista"><div class="grupo e1">' + t.e1 + marcasCab + '</div><div class="grupo fut">' + t.fut + marcasFutHtml(fut, marcas.length, o) + '</div></div>'; }
+    // a legenda dos símbolos: na coluna dos nomes, dentro do bloco preso (nas telas menores, acima dele: .simbolos)
+    var cab = postos + (o.passos || fut ? '<div class="simbolos" aria-hidden="true">' + simbolosItens(fut) + '</div>' : '') + '<div class="corrida-topo"><div class="corrida-cab">' + (fut ? '<span class="cab-legenda" aria-hidden="true">' + simbolosItens(fut) + '</span>' : '<span></span>') + marcasCab + (o.valor ? '<span></span>' : '') + '</div><div class="zebra"></div></div>';
     var grade = '<i class="largada" style="left:0%"></i>' + marcas.map(function(m){ return m[1] > 0 && m[1] < 100 ? '<i style="left:' + m[1] + '%"></i>' : ''; }).join('');
+    var futHtml = fut ? '<span class="raia-fut"><span class="fut-eixo">' + fut.map(function(f){ return '<i class="fposto ' + f.estado + '" style="left:' + f.pos + '%"></i>'; }).join('') + '</span></span>' : '';
     var linhas = equipes.map(function(e){
       var p = Math.max(0, Math.min(1, o.progresso(e) / 100)), chave = aba + e.id, antes = tem(ondeEstava[chave]) ? ondeEstava[chave] : 0;
-      var fora = o.fora ? o.fora(e) : false;
+      var fora = o.fora ? o.fora(e) : false, ps = o.passos ? o.passos(e) : null;
+      var postosHtml = ps ? marcas.map(function(m, i){ return '<i class="posto' + (ps[i] ? ' ok' : '') + '" style="left:' + m[1] + '%"></i>'; }).join('') : '';
       return '<div class="item" role="listitem" data-id="' + esc(e.id) + '" data-p="' + p + '"><a class="raia' + (fora ? ' fora' : '') + '" href="' + areaDe(e) + '"' + (o.dica ? ' data-dica="' + esc(o.dica(e)) + '"' : '') + '>' +
-        '<span class="raia-nome">' + (o.posicao ? '<i class="raia-pos">' + o.posicao(e) + '</i>' : '') + '<span class="raia-txt"><b title="' + esc(nomeDe(e)) + '">' + esc(nomeDe(e)) + '</b><small>' + esc(subId(e)) + ' · ' + esc(o.resumo(e)) + (o.extra ? o.extra(e) : '') + '</small></span></span>' +
-        '<span class="raia-pista" aria-hidden="true"><span class="raia-eixo">' + grade + (o.rastro ? '<span class="rastro" style="width:' + (antes * 100) + '%">' + o.rastro(e) + '</span>' : '') +
-        '<span class="raia-carro" style="--p:' + antes + '">' + carro(e, 46, { apagado: fora }) + '</span></span></span>' +
+        '<span class="raia-nome">' + (o.posicao ? '<i class="raia-pos">' + o.posicao(e) + '</i>' : '') + '<span class="raia-txt"><b title="' + esc(nomeDe(e)) + '">' + esc(nomeDe(e)) + '</b><small>' + esc(subId(e)) + ' · ' + esc(o.resumo(e)) + (o.extra ? o.extra(e) : '') + (o.sr ? '<span class="sr"> · ' + esc(o.sr(e)) + '</span>' : '') + '</small></span></span>' +
+        '<span class="raia-pista" aria-hidden="true"><span class="raia-eixo">' + grade + (o.rastro || o.trilha ? '<span class="rastro' + (o.trilha ? ' trilha' : '') + '" style="width:' + (antes * 100) + '%">' + (o.rastro ? o.rastro(e) : '<i></i>') + '</span>' : '') + postosHtml +
+        '<span class="raia-carro" style="--p:' + antes + '">' + carro(e, 46, { apagado: fora }) + '</span></span>' + (fut && fora ? '<span class="raia-fut"></span>' : futHtml) + '</span>' +
         (o.valor ? '<span class="raia-valor">' + o.valor(e) + '</span>' : '') + '<span class="sr"> · abrir a Área da equipe</span></a></div>';
     }).join('');
-    return '<div class="corrida' + (o.valor ? ' com-valor' : '') + (o.rastro ? ' com-rastro' : '') + '">' + cab + '<div class="raias" id="rank" role="list">' + linhas + '</div><div class="zebra"></div></div>';
+    return '<div class="corrida' + (o.valor ? ' com-valor' : '') + (o.rastro ? ' com-rastro' : '') + (o.trilha ? ' com-trilha' : '') + (fut ? ' com-futuro' : '') + '">' + cab + '<div class="raias" id="rank" role="list">' + linhas + '</div><div class="zebra"></div></div>';
   }
   // depois de desenhar: cada carro sai de onde estava e anda até a posição nova (só na primeira vez; depois fica onde chegou)
   function soltarCarros(){
@@ -929,11 +1093,21 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
     if (E.pub.hab && tem(e.habilitada)) h += e.habilitada ? '<span class="st ok"><i aria-hidden="true">✓</i><span><b>Habilitada</b> para a avaliação da Classificatória</span></span>' : '<span class="st erro"><i aria-hidden="true">×</i><span><b>Não habilitada</b></span></span>';
     return h;
   }
+  // o mesmo percurso da pista, em texto: ✓ em cada posto cumprido e o próximo passo do cronograma
+  function percursoHtml(e){
+    var ps = passosC(e), n = ps.filter(Boolean).length;
+    return '<p class="percurso"><b>Caminho até a habilitação · ' + n + ' de ' + ps.length + ' passos cumpridos:</b> ' + PISTA_C.map(function(m, i){ return '<span class="' + (ps[i] ? 'ok' : 'nao') + '"><i aria-hidden="true">' + (ps[i] ? '✓' : '○') + '</i> ' + esc(m[0]) + '<span class="sr">' + (ps[i] ? ' (cumprido)' : ' (pendente)') + '</span></span>'; }).join(' · ') + '</p>';
+  }
+  // o que vem a seguir, do cronograma (os mesmos marcos da rota): o próximo passo e até dois seguintes, sem passar da Etapa 1 (as outras são só de quem se classificar)
+  function proximoHtml(){
+    var prox = indiceProx(); if (prox < 0 || prox > TRECHOS[0].ate) return '';
+    return '<span class="st wait"><i aria-hidden="true">⏳</i><span><b>Próximo:</b> ' + MARCOS.slice(prox, Math.min(prox + 3, TRECHOS[0].ate + 1)).map(function(m, i){ return esc(m.id === 'aval' ? m.nome : m.longo || m.nome) + ' ' + quandoMarco(m) + (i === 0 && m.id === 'aval' ? ' (em\u00a0andamento)' : ''); }).join(' → ') + '</span></span>';
+  }
   function cardDe(e){
     return '<div class="item" role="listitem" data-id="' + esc(e.id) + '"><article class="eq s-' + situacao(e) + '"><span class="cab"><span><span class="id">' + esc(e.id) + '</span>' +
       '<h3 class="tit">' + esc(nomeDe(e)) + '</h3>' + (e.nome ? '' : '<span class="sub-nome">nome não divulgado</span>') + '<span class="gente">' + plural(e.n, 'participante', 'participantes') + '</span></span>' +
       '<span class="garagem" aria-hidden="true">' + carro(e, 84, { numero: numeroCarro(e) }) + '</span></span>' +
-      (e.des ? '<p class="des"><b>Desafio:</b> ' + esc(e.des) + '</p>' : '') + linhasDeStatus(e) + mimosDe(e) +
+      (e.des ? '<p class="des"><b>Desafio:</b> ' + esc(e.des) + '</p>' : '') + linhasDeStatus(e) + percursoHtml(e) + (E.pub.hab && e.habilitada === false ? '' : proximoHtml()) + mimosDe(e) +
       '<a class="abrir" href="' + areaDe(e) + '">Área da equipe<span class="sr"> ' + esc(e.id) + '</span>' + SETA + '</a></article></div>';
   }
   // resultado preliminar (16/02/2027): só a lista das 20, em ordem alfabética, sem notas e sem posição
@@ -947,8 +1121,9 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
   function desenharAndamentoC(){
     var enc = encerradoC(), des = desafiosDe(E.equipes), prefixo = E.pub.resultadoC === 'preliminar' ? htmlPreliminar() : '';
     $('quadro').innerHTML = prefixo + '<div class="secao"><h2>' + (enc ? 'Chegada da Etapa 1' : 'A corrida da Etapa 1') + '</h2><p class="conta" id="conta" role="status"></p>' +
-      '<div class="modo" role="group" aria-label="Como ver"><button type="button" data-modo="pista" aria-pressed="' + (modo === 'pista') + '">Pista</button><button type="button" data-modo="cards" aria-pressed="' + (modo === 'cards') + '">Cards</button></div></div>' +
-      (enc ? '<p class="lembrete"><b>Nesta etapa não há pontos nem classificação:</b> as ' + nHab + ' equipes chegaram juntas à habilitação e aparecem na ordem em que fizeram a entrega única, só para organizar a lista — a posição não indica mérito. Todas aguardam a avaliação (até 12/02/2027).</p>' : '') +
+      '<div class="modo" role="group" aria-labelledby="modo-rot"><span class="modo-rot" id="modo-rot">Ver como</span><button type="button" data-modo="pista" aria-pressed="' + (modo === 'pista') + '"><span class="ic" aria-hidden="true">🏎️</span>Pista</button><button type="button" data-modo="cards" aria-pressed="' + (modo === 'cards') + '"><span class="ic" aria-hidden="true">🗂️</span>Cards</button></div></div>' +
+      (enc ? '<p class="lembrete"><b>Nesta etapa não há pontos nem classificação:</b> as ' + nHab + ' equipes chegaram juntas à habilitação e aparecem na ordem em que fizeram a entrega única, só para organizar a lista — a posição não indica mérito. ' +
+        (prefixo ? 'O resultado preliminar está logo acima.' : E.agora > FIM_AVAL_C ? 'A avaliação terminou; o resultado preliminar está previsto para ' + MARCOS[marcoPorId('prel')].quando + '.' : 'Todas estão no período de avaliação (' + MARCOS[I_AVAL].quando + ').') + '</p>' : '') +
       '<div class="filtros"><input id="busca" type="search" placeholder="Nome ou código da equipe" aria-label="Buscar equipe pelo nome ou pelo código" autocomplete="off" value="' + esc(busca) + '">' +
       FILTROS.map(function(f){ return '<button class="fchip" type="button" data-f="' + f[0] + '" aria-pressed="false">' + f[1] + '</button>'; }).join('') +
       '<label class="sr" for="f-des">Filtrar por desafio</label><select id="f-des"><option value="">Por desafio: todos (' + E.equipes.length + ')</option>' +
@@ -975,7 +1150,9 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
     [].slice.call(document.querySelectorAll('#quadro .fchip')).forEach(function(b){ var f = b.getAttribute('data-f'); b.setAttribute('aria-pressed', String(f === 'todas' ? (filtro === 'todas' && !desafio) : filtro === f)); });
     var sel = $('f-des'); if (sel) { sel.classList.toggle('ativo', !!desafio); if (sel.value !== desafio) sel.value = desafio; }
     if (!vis.length) h = '<div class="fechado"><b>Nenhuma equipe encontrada</b>Confira o nome ou o código, ou limpe os filtros.</div>';
-    else if (modo === 'pista') h = pista(vis, PISTA_C, { duas:true, legenda:LEGENDA_C, progresso:progressoC, resumo:resumoC, extra:selosMini, fora:function(e){ return (E.pub.hab && e.habilitada === false) || (encerradoC() && !e.entrega); } });
+    else if (modo === 'pista') h = pista(vis, PISTA_C, { duas:true, legenda:LEGENDA_C, progresso:progressoC, resumo:resumoC, extra:selosMini, passos:passosC, trilha:true, futuro:true,
+      sr:function(e){ var ps = passosC(e), px = E.pub.hab && e.habilitada === false ? '' : proximoTexto(); return 'caminho até a habilitação: ' + ps.filter(Boolean).length + ' de ' + ps.length + ' passos cumpridos' + (px ? ' · próximo: ' + px : ''); },
+      fora:function(e){ return (E.pub.hab && e.habilitada === false) || (encerradoC() && !e.entrega); } });
     else h = '<div class="grade" id="rank" role="list">' + vis.map(cardDe).join('') + '</div>';
     $('lista').innerHTML = h; dica.hidden = true;
     if (modo === 'pista' && vis.length) soltarCarros();
@@ -1147,9 +1324,15 @@ footer{margin-top:44px;padding:24px 0 34px;border-top:1px solid var(--line);colo
   else if (E.agora > FIM_RECURSO_HAB) $('recurso').textContent = 'o prazo de recurso contra ela terminou em 29/12/2026, às 23h59; os recursos recebidos são respondidos até 08/01/2027, e a lista pode mudar (Complemento nº 1, itens 7.16 a 7.18)';
   $('conteudo').hidden = false;
   desenharTudo();
-  // o relógio anda: a contagem regressiva e a posição de HOJE são refeitas quando mudam (uma vez por minuto, no máximo)
+  // o relógio anda: a contagem regressiva e a posição de HOJE são refeitas quando mudam (uma vez por minuto, no máximo);
+  // quando um prazo termina, os botões das etapas, os indicadores e o quadro inteiro também (aviso, pista e cards), para nada contradizer a rota
   var chave = chaveAgora();
-  setInterval(function(){ E.agora = Date.now(); var k = chaveAgora(); if (k !== chave) { chave = k; desenharRota(); if (aba === 'c') desenharKpis(); } }, 60000);
+  setInterval(function(){
+    E.agora = Date.now(); var k = chaveAgora(); if (k === chave) return;
+    var virou = parseInt(k, 10) !== parseInt(chave, 10); chave = k; desenharRota();
+    if (virou) comFoco(function(){ desenharFases(); desenharKpis(); desenharQuadro(); });
+    else if (aba === 'c') desenharKpis();
+  }, 60000);
 })();
 </script>
 </body>
