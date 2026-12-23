@@ -75,6 +75,7 @@ html{scroll-padding-top:76px}
 .top .logos{flex:none}
 .top nav a,.top .top-cta{white-space:nowrap}
 @media (max-width:1520px){ .top nav a{font-size:13px;padding:6px 7px} .top .logos img{height:24px} .top .wrap{gap:10px} .top .logos{gap:8px} }
+@media (max-width:374px){ .top .logos img{height:22px} } /* 360 px: os logos cabem inteiros e a página não anda para o lado */
 .top .tutela{display:flex;align-items:center;gap:11px;text-decoration:none;flex:none}
 .top .tmark{position:relative;width:42px;height:42px;flex:none}
 .top .tmark img{width:100%;height:100%;display:block;border-radius:50%}
@@ -332,6 +333,54 @@ html{scroll-padding-top:76px}
 #desafios .d{background:var(--dcard);border-color:var(--dcard-line);box-shadow:0 2px 12px rgba(7,26,51,.12)}
 #desafios .d .body{border-top-color:var(--dcard-line)}
 #desafios .d .areas span{background:var(--dband);border-color:var(--dcard-line)}
+
+/* desafios: busca por palavra-chave (caixa amarela) e lista recolhida até a pessoa pedir; os cards continuam iguais */
+.dbusca{margin:24px 0 0;background:var(--gold-2);border-left:6px solid var(--gold);border-radius:0 14px 14px 0;padding:16px 20px 14px;color:var(--amarelo-ink)}
+.dbusca label{display:block;font:700 20px/1.15 var(--display);color:var(--amarelo-ink);margin-bottom:10px}
+.dbusca .campo{position:relative;display:flex;align-items:center}
+.dbusca input{width:100%;min-height:54px;margin:0;padding:0 64px 0 16px;border:2px solid #1A5E8E;border-radius:12px;background:#fff;color:#0B2545;font:400 18px var(--body);text-overflow:ellipsis;-webkit-appearance:none;appearance:none}
+.dbusca.com-texto input{padding-right:108px}
+.dbusca input::placeholder{color:#5F6E87;opacity:1}
+.dbusca input::-webkit-search-cancel-button,.dbusca input::-webkit-search-decoration{-webkit-appearance:none;display:none}
+.dbusca input:focus{outline:3px solid transparent;border-color:var(--amarelo-link);box-shadow:0 0 0 3px rgba(22,78,120,.28)}
+.dbusca .limpar{position:absolute;right:58px;top:50%;transform:translateY(-50%);width:44px;height:44px;margin:0;padding:0;border:0;border-radius:10px;background:transparent;color:#0B2545;font:400 28px/1 var(--body);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.dbusca .limpar:hover{background:rgba(11,37,69,.08)}
+.dbusca .limpar:focus-visible{outline:3px solid var(--amarelo-link);outline-offset:-2px}
+.dbusca .ir{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:50px;height:44px;margin:0;padding:0;border:0;border-radius:9px;background:#1A5E8E;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.dbusca .ir svg{width:22px;height:22px}
+.dbusca .ir:hover{background:#164E78}
+.dbusca .ir:focus-visible{outline:3px solid var(--amarelo-ink);outline-offset:2px}
+.dbusca .dres{margin-top:8px;font-size:16px;color:var(--amarelo-ink)}
+.dbusca .dica-busca{margin-top:8px;font-size:14.5px;color:var(--amarelo-ink-2)}
+.count{margin-bottom:12px;color:var(--ink-2)}
+.count,.dvazio{overflow-wrap:anywhere} /* termo comprido, sem espaço, não alarga a página */
+.dctl{display:flex;flex-wrap:wrap;align-items:center;margin:12px 0 0}
+.dctl.vago{visibility:hidden} /* nada encontrado: não há lista para recolher, mas o lugar fica, para os chips não pularem sob o dedo */
+@media (min-height:500px){
+  .dctl.aberta{position:-webkit-sticky;position:sticky;top:64px;top:calc(64px + env(safe-area-inset-top,0px));z-index:4;background:var(--dband);margin-left:-16px;margin-right:-16px;padding:10px 16px 0}
+  #desafios .count,#desafios .dvazio,#desafios .chip,#desafios .d,#desafios .d summary{scroll-margin-top:66px} /* quem rola até aqui para abaixo da barra presa */
+}
+.dctl .btn{margin:0 10px 10px 0} /* margem em vez de gap: vale também no navegador antigo da TV */
+.dctl .btn:focus-visible,.dfim .btn:focus-visible{outline-color:var(--ink)}
+.dtoggle .seta{width:14px;height:14px;flex:none;margin-left:2px;transition:transform .25s ease}
+.dtoggle[aria-expanded="true"] .seta{transform:rotate(180deg)}
+.dvazio{background:var(--gold-2);color:var(--amarelo-ink);border-left:6px solid var(--gold);border-radius:0 14px 14px 0;padding:16px 20px;margin:0 0 16px;font-size:17px}
+.dvazio b{display:block;font:800 20px/1.2 var(--display);margin-bottom:4px}
+.dvazio .linkbtn,.dbusca .linkbtn{background:none;border:0;margin:-10px -4px;padding:10px 4px;font:inherit;font-weight:700;color:var(--amarelo-link);text-decoration:underline;cursor:pointer;border-radius:6px}
+.dvazio .linkbtn:focus-visible,.dbusca .linkbtn:focus-visible{outline:3px solid var(--amarelo-ink);outline-offset:0}
+.d .achado{grid-column:1 / -1;font-size:15px;color:var(--ink-2);margin-top:4px} /* frase do texto completo em que a palavra buscada aparece */
+.d[open] .achado{display:none}
+.dfim{display:flex;justify-content:center;margin-top:20px}
+.dbusca[hidden],.dctl[hidden],.dctl .btn[hidden],.dvazio[hidden],.dfim[hidden],.dlist[hidden],.dbusca .limpar[hidden]{display:none}
+.dlist[hidden="until-found"]{display:grid} /* recolhida, mas o localizar do navegador (Ctrl+F) ainda encontra */
+@media (max-width:600px){ .dctl .btn,.dfim .btn{width:100%} .dctl .btn{margin-right:0} .dbusca,.dvazio{padding:14px 12px 12px} .dbusca input{font-size:16px} /* os exemplos cabem inteiros no campo a 360 px */
+  .dbusca .dica-busca{display:none}
+  .dctl.aberta{flex-wrap:nowrap} .dctl.aberta .btn{flex:1 1 0;width:auto;min-width:0;min-height:44px;padding:0 8px;font-size:15px} .dctl.aberta #dtodos{margin-left:8px}
+  /* chips em duas faixas que correm para o lado: o botão e a lista ficam perto da busca */
+  #desafios .filters{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:12px -16px 0;padding:3px 16px}
+  #desafios .filters::-webkit-scrollbar{display:none}
+  #desafios .filters .chip{flex:none;min-height:44px} }
+@media (prefers-reduced-motion: reduce){ .dtoggle .seta{transition:none} }
 
 /* premiação */
 .prizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:24px}
@@ -615,7 +664,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <section class="band alt" id="desafios"><div class="wrap">
   <p class="eyebrow">Os desafios</p>
   <h2>Dores reais da indústria da região</h2>
-  <p class="lead">Cada desafio abaixo é um problema real de uma empresa ou cooperativa da região, descrito em linguagem simples e com uma sugestão de por onde começar. O nível é só uma referência: uma equipe iniciante pode resolver uma parte de um desafio avançado. Equipes que trouxeram uma dor ou uma ideia própria participam com um <strong>desafio próprio</strong>.</p>
+  <p class="lead">Cada desafio é um problema real de uma empresa ou cooperativa da região, descrito em linguagem simples e com uma sugestão de por onde começar. O nível é só uma referência: uma equipe iniciante pode resolver uma parte de um desafio avançado. Equipes que trouxeram uma dor ou uma ideia própria participam com um <strong>desafio próprio</strong>.</p>
+  <div class="dbusca" role="search" id="dbusca-caixa" hidden>
+    <label for="dbusca">Procure um desafio por assunto, empresa ou palavra-chave</label>
+    <div class="campo">
+      <input type="search" id="dbusca" placeholder="Ex.: leite, energia, sensor" aria-describedby="dica-busca" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+      <button type="button" class="limpar" id="dbusca-limpar" aria-label="Limpar a busca" title="Limpar a busca" hidden>×</button>
+      <button type="button" class="ir" id="dbuscar" aria-label="Buscar" title="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    </div>
+    <p class="dres" id="dres" hidden><b></b> <button type="button" class="linkbtn" id="dver">Ver o resultado ↓</button></p>
+    <p class="dica-busca" id="dica-busca">Vale qualquer palavra: assunto, setor, empresa ou tecnologia. Não precisa usar acento.</p>
+  </div>
+  <div class="dctl" id="dctl" hidden>
+    <button type="button" class="btn primary dtoggle" id="dtoggle" aria-expanded="false" aria-controls="dlist"><span class="txt">Mostrar os 34 desafios</span><svg class="seta" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2 4.5 7 9.5l5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="btn ghost" id="dtodos" aria-controls="dlist" hidden>Abrir os textos completos</button>
+  </div>
   <div class="filters" role="group" aria-label="Filtrar por nível">
 <button class="chip on" data-nivel="">Todos os níveis</button>
 <button class="chip" data-nivel="Iniciante">Iniciante</button>
@@ -645,6 +708,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <button class="chip" data-area="Visão computacional">Visão computacional</button>
 </div>
   <p class="count" id="count"></p>
+  <p class="dvazio" id="dvazio" hidden><b id="dvazio-t">Nenhum desafio encontrado.</b><span id="dvazio-m"> Tente outra palavra (por exemplo “energia”, “sensor” ou “estoque”) ou </span><button type="button" class="linkbtn" id="dlimpar">limpe a busca e os filtros</button>.</p>
   <div class="dlist" id="dlist">
   <details class="d" data-nivel="Iniciante" data-areas="IoT|Eletrônica|Automação|Dados" id="desafio-1">
 <summary>
@@ -1260,9 +1324,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </div>
 </details>
   </div>
+  <div class="dfim" id="dfim" hidden>
+    <button type="button" class="btn ghost dtoggle" id="dtoggle-fim" aria-expanded="true" aria-controls="dlist"><span class="txt">Recolher a lista</span><svg class="seta" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2 4.5 7 9.5l5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
   <div class="cards3 proprio">
     <div class="pcard"><h3>E o desafio próprio?</h3><p>A equipe que se inscreveu com desafio próprio descreveu a dor, quem sofre com ela e como ela é resolvida hoje. O comitê conversa com a equipe para alinhar o desafio antes da etapa 1. Vale a mesma avaliação dos demais.</p></div>
-    <div class="pcard"><h3>Sua empresa tem uma dor para propor?</h3><p>Novos desafios podem entrar até o fim de novembro. Descreva o problema em poucas linhas e procure o comitê organizador no SENAI Toledo. A empresa apresenta a dor às equipes e acompanha as soluções.</p></div>
+    <div class="pcard"><h3>Sua empresa tem uma dor para propor?</h3><p>Os desafios desta edição já estão definidos. Para propor uma dor da sua empresa, procure o comitê organizador no SENAI Toledo.</p></div>
   </div>
 </div></section>
 
@@ -1386,28 +1453,163 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     document.documentElement.classList.toggle('barra',depoisDoHeroi&&!naTela);
   }
   window.addEventListener('scroll',barra,{passive:true}); window.addEventListener('resize',barra); barra();
-  // Filtros dos desafios
+  // Desafios: busca por palavra-chave + filtros por nível e área; a lista fica recolhida até a pessoa pedir
   var nivel='', area='';
   var cards=[].slice.call(document.querySelectorAll('#dlist .d'));
-  function apply(){
-    var n=0;
-    cards.forEach(function(c){
-      var ok=(!nivel||c.dataset.nivel===nivel)&&(!area||c.dataset.areas.split('|').indexOf(area)>=0);
-      c.hidden=!ok; if(ok) n++;
-    });
-    document.getElementById('count').textContent=n+' de '+cards.length+' desafios'+(nivel?' · '+nivel:'')+(area?' · '+area:'');
+  var dlist=document.getElementById('dlist'), dcount=document.getElementById('count'), dvazio=document.getElementById('dvazio');
+  var dctl=document.getElementById('dctl'), dtop=document.getElementById('dtoggle'), dfim=document.getElementById('dfim'), dfimBtn=document.getElementById('dtoggle-fim');
+  var caixa=document.getElementById('dbusca-caixa'), busca=document.getElementById('dbusca'), limpar=document.getElementById('dbusca-limpar');
+  var dica=document.getElementById('dica-busca'), dres=document.getElementById('dres'), dver=document.getElementById('dver'), dlimpar=document.getElementById('dlimpar');
+  var dtodos=document.getElementById('dtodos'), vazioT=document.getElementById('dvazio-t'), vazioM=document.getElementById('dvazio-m');
+  // Busca: sem acento, maiúscula ou pontuação; vale o começo da palavra, no singular ou no plural; com até 3 letras (IA, TI, ITU), a palavra inteira
+  function norm(s){ s=(s||'').toLowerCase(); if(s.normalize) s=s.normalize('NFKD').replace(/[\u0300-\u036f]/g,''); return s.replace(/[^a-z0-9]+/g,' ').trim(); }
+  function singular(w){ return w.length<4?w:w.replace(/oes$/,'ao').replace(/([aeou])is$/,'$1l').replace(/([rz])es$/,'$1').replace(/ns$/,'m').replace(/s$/,''); }
+  // [o que está escrito no desafio, outras palavras que também acham]
+  var SIN=[[/ ia /,'inteligencia artificial'],[/ suin/,'porco porcos'],[/ bovin/,'gado boi bois'],[/ vaca/,'gado bovino'],[/ (frango|ave) /,'galinha frango ave'],[/ (palete|pallet) /,'palete pallet'],[/ (aplicativo|whatsapp) /,'app'],[/ (refeicao|restaurante) /,'comida alimentacao refeicao refeitorio almoco'],[/ software /,'ti programacao'],[/ microcontrolador /,'arduino esp32'],[/ painel /,'dashboard'],
+    [/ (dejeto|efluente|residuo) /,'residuo'],[/ gas /,'gases'],[/ econom/,'economia economizar'],[/ sustentabilidade /,'sustentavel'],[/ ergonomico /,'ergonomia'],[/ colaborador /,'funcionario'],[/ rh /,'recursos humanos'],[/ agroindustria /,'industria'],[/ nr 12 /,'nr12'],[/ qr code /,'qrcode']];
+  var VAZIAS=' desafio desafios a o as os e ou de do da dos das em no na nos nas ao aos um uma com por para que como sobre '; // não contam na busca
+  function indice(s){ var T=' '+norm(s).split(' ').map(function(w){ var r=singular(w); return r===w?w:w+' '+r; }).join(' ')+' '; SIN.forEach(function(x){ if(x[0].test(T)) T+=x[1]+' '; }); return T; }
+  function ler(c,sel){ return indice([].slice.call(c.querySelectorAll(sel)).map(function(e){ return e.textContent; }).join(' ')); }
+  var FECHADO='summary h3,summary .nivel,summary .setor,summary .areas span'; // o que se lê com o card fechado
+  var textos=cards.map(function(c){ return ler(c,FECHADO+',.body p'); }), vistos=cards.map(function(c){ return ler(c,FECHADO); });
+  function tem(T,v){ return T.indexOf(v[0])>=0||T.indexOf(v[1])>=0; }
+  // vírgula, barra ou a palavra "ou" separam assuntos (basta um deles); palavras juntas precisam aparecer todas
+  function termos(){ return busca.value.split(/[,;\/]|\sou\s/i).map(function(g){ return norm(g).split(' ').filter(function(t){ return t&&VAZIAS.indexOf(' '+t+' ')<0; }).map(function(t){
+    var p=[t,singular(t)], v=p.map(function(x){ var w=' '+x+' '; return x.length<4&&textos.some(function(T){ return T.indexOf(w)>=0; })?w:' '+x; });
+    return t.length>6&&!textos.some(function(T){ return tem(T,v); })?p:v; // nenhuma palavra começa assim: vale no meio (controlador acha microcontrolador)
+  }); }).filter(function(g){ return g.length; }); }
+  function casa(T,gs){ return !gs.length||gs.some(function(g){ return g.every(function(v){ return tem(T,v); }); }); }
+  // frase do texto completo em que a palavra aparece, quando ela não está no que já se lê com o card fechado
+  function trecho(c,i,gs){
+    var vs=[].concat.apply([],gs).filter(function(v){ return tem(textos[i],v)&&!tem(vistos[i],v); }), melhor='', m=0;
+    if(vs.length) [].forEach.call(c.querySelectorAll('.body p'),function(p){ (p.textContent.match(/[^.;:?!]+[.;:?!]*/g)||[]).forEach(function(f){
+      var T=indice(f), q=vs.filter(function(v){ return tem(T,v); }).length; if(q>m){ m=q; melhor=f.trim(); } }); });
+    return melhor;
   }
+  var aberta=false, sozinha=false, soFiltros=false; // sozinha: a lista abriu por causa da busca ou do filtro, não a pedido da pessoa
+  function filtrando(){ return !!(nivel||area||termos().length); }
+  function rotulo(n){
+    if(aberta) return 'Recolher a lista';
+    if(!filtrando()) return 'Mostrar os '+cards.length+' desafios';
+    return n===1?'Mostrar o desafio encontrado':'Mostrar os '+n+' desafios encontrados';
+  }
+  // rede de segurança do efeito de revelação: card que já está na tela nunca fica invisível, seja qual for a ordem dos cliques
+  var tVis; function garantirVisiveis(){ clearTimeout(tVis); tVis=setTimeout(function(){ cards.forEach(function(c){
+    if(c.hidden||!c.classList.contains('pre-reveal')||c.classList.contains('revealed')) return;
+    var r=c.getBoundingClientRect(); if(r.top<window.innerHeight&&r.bottom>0) c.classList.add('revealed'); }); },80); }
+  function mostrarLista(ab){
+    aberta=ab; sozinha=false; dctl.classList.toggle('aberta',ab);
+    if(ab) dlist.hidden=false; else if('onbeforematch' in document.documentElement) dlist.setAttribute('hidden','until-found'); else dlist.hidden=true;
+    dtop.setAttribute('aria-expanded',ab?'true':'false'); dfimBtn.setAttribute('aria-expanded',ab?'true':'false');
+    dtop.classList.toggle('primary',!ab); dtop.classList.toggle('ghost',ab);
+    if(ab) garantirVisiveis();
+  }
+  dlist.addEventListener('beforematch',function(){ mostrarLista(true); apply(false); }); // o localizar do navegador achou algo na lista recolhida: abre
+  // abrir / fechar os textos de todos os cards que estão na lista
+  function visiveis(){ return cards.filter(function(c){ return !c.hidden; }); }
+  function atualizarTodos(){
+    var v=visiveis(), ab=v.filter(function(c){ return c.open; }).length;
+    dtodos.textContent=(v.length&&ab===v.length)?'Fechar os textos completos':'Abrir os textos completos'; dtodos.hidden=!aberta||v.length<2;
+  }
+  function apply(porAcao){
+    var ts=termos(), n=0;
+    cards.forEach(function(c,i){
+      var ok=(!nivel||c.dataset.nivel===nivel)&&(!area||c.dataset.areas.split('|').indexOf(area)>=0)&&casa(textos[i],ts);
+      c.hidden=!ok; if(ok) n++;
+      var a=c.querySelector('.achado'), f=ok&&ts.length?trecho(c,i,ts):'';
+      if(f){ if(!a){ a=document.createElement('span'); a.className='achado'; c.querySelector('summary').insertBefore(a,c.querySelector('.more')); } a.textContent='\u201C'+f+'\u201D'; }
+      else if(a) a.parentNode.removeChild(a);
+    });
+    if(porAcao && !aberta && filtrando()){ mostrarLista(true); sozinha=true; } // quem filtra ou busca quer ver o resultado
+    dcount.textContent=(filtrando()?n+' de '+cards.length+' desafios':cards.length+' desafios publicados')+(nivel?' · '+nivel:'')+(area?' · '+area:'')+(ts.length?' · \u201C'+busca.value.trim()+'\u201D':'');
+    dvazio.hidden=n>0; dctl.classList.toggle('vago',n===0); dfim.hidden=!aberta||n<4;
+    dres.hidden=!ts.length; dica.hidden=!!ts.length;
+    dres.querySelector('b').textContent=n===0?'Nenhum desafio encontrado.':n===1?'1 desafio encontrado.':n+' desafios encontrados.';
+    dver.textContent=n?'Ver o resultado \u2193':'Ver o que fazer \u2193';
+    if(n===0){
+      var fs=[nivel,area].filter(Boolean).join(' · '), fora=ts.length&&fs?textos.filter(function(T){ return casa(T,ts); }).length:0; // fora: quantos a busca acha sem os filtros
+      soFiltros=fora>0;
+      vazioT.textContent=ts.length?'Nenhum desafio encontrado para \u201C'+busca.value.trim()+'\u201D'+(fs?' em '+fs:'')+'.':'Nenhum desafio combina esse nível com essa área.';
+      vazioM.textContent=!ts.length?' Troque um dos filtros ou ':fora?(fora===1?' Há 1 desafio':' Há '+fora+' desafios')+' com essa busca em outros níveis ou áreas: ':ts.some(function(g){ return g.length>1; })?' Tente com uma palavra só ou ':' Tente outra palavra (por exemplo \u201Cenergia\u201D, \u201Csensor\u201D ou \u201Cestoque\u201D) ou ';
+      dlimpar.textContent=!ts.length?'limpe os filtros':fora?'ver em todos os níveis e áreas':fs?'limpe a busca e os filtros':'limpe a busca';
+    }
+    limpar.hidden=!busca.value; caixa.classList.toggle('com-texto',!!busca.value);
+    dtop.querySelector('.txt').textContent=rotulo(n);
+    atualizarTodos(); garantirVisiveis();
+  }
+  function zerarChips(){ [].forEach.call(document.querySelectorAll('#desafios .filters'),function(g){ [].forEach.call(g.querySelectorAll('.chip'),function(x,i){ x.classList.toggle('on',i===0); x.setAttribute('aria-pressed',String(i===0)); }); g.scrollLeft=0; }); nivel=''; area=''; }
   document.querySelectorAll('.chip').forEach(function(ch){
+    ch.setAttribute('aria-pressed',String(ch.classList.contains('on')));
     ch.addEventListener('click',function(){
-      var grp=ch.parentNode; grp.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x===ch);});
+      var grp=ch.parentNode; grp.querySelectorAll('.chip').forEach(function(x){ x.classList.toggle('on',x===ch); x.setAttribute('aria-pressed',String(x===ch)); });
       if('nivel' in ch.dataset) nivel=ch.dataset.nivel; else area=ch.dataset.area;
-      apply();
+      apply(true);
     });
   });
-  apply();
-  // Abre o desafio apontado pelo link (#desafio-3)
-  function openHash(){ var el=location.hash&&document.querySelector(location.hash); if(el&&el.classList.contains('d')){el.open=true;} }
-  window.addEventListener('hashchange',openHash); openHash();
+  function buscar(){ apply(true); if(aberta&&sozinha&&!filtrando()){ mostrarLista(false); apply(false); } } // apagou a busca: a lista que abriu sozinha volta a recolher
+  // Enter, botão da lupa e "Ver o resultado": fecha o teclado do celular, abre a lista se ela foi recolhida e leva até o contador (ou até o aviso de nada encontrado)
+  function irAoResultado(){
+    if(window.matchMedia('(pointer: coarse)').matches) busca.blur();
+    if(!aberta){ mostrarLista(true); sozinha=true; apply(false); }
+    setTimeout(function(){ (dvazio.hidden?dcount:dvazio).scrollIntoView({block:'start'}); },60);
+  }
+  busca.addEventListener('input',buscar);
+  busca.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){ e.preventDefault(); if(norm(busca.value)) irAoResultado(); } // Enter não recarrega a página
+    else if(e.key==='Escape' && busca.value){ e.preventDefault(); busca.value=''; buscar(); }
+  });
+  document.getElementById('dbuscar').addEventListener('click',function(){ if(norm(busca.value)) irAoResultado(); else busca.focus(); });
+  dver.addEventListener('click',irAoResultado);
+  limpar.addEventListener('click',function(){ busca.value=''; buscar(); busca.focus(); });
+  // a busca acha em outros níveis ou áreas: solta só os filtros e mostra; senão, limpa tudo
+  dlimpar.addEventListener('click',function(){ var ver=soFiltros; if(!ver) busca.value=''; zerarChips(); buscar(); if(ver) irAoResultado(); else busca.focus(); });
+  // recolheu com o botão fora da tela: vai direto a ele, sem atravessar a página (a 2ª vez cobre o clique dado no meio de uma rolagem)
+  function irAoBotao(){ var ir=function(){ dtop.scrollIntoView({block:'start',behavior:'instant'}); }; ir(); setTimeout(ir,120); }
+  dtop.addEventListener('click',function(){
+    mostrarLista(!aberta); apply(false);
+    if(!aberta){ if(dtop.getBoundingClientRect().top<76) irAoBotao(); }
+    else if(dlist.getBoundingClientRect().top>window.innerHeight-160) dctl.scrollIntoView({block:'start'}); // abriu abaixo da tela: leva até a lista
+  });
+  dfimBtn.addEventListener('click',function(){ mostrarLista(false); apply(false); irAoBotao(); dtop.focus({preventScroll:true}); });
+  // "Ver os desafios" (no topo da página e na inscrição) já abre a lista
+  [].forEach.call(document.querySelectorAll('.hero a[href="#desafios"],#inscricao a[href="#desafios"]'),function(a){ a.addEventListener('click',function(){ if(!aberta){ mostrarLista(true); apply(false); } }); });
+  dtodos.addEventListener('click',function(){ var v=visiveis(), abrir=v.some(function(c){ return !c.open; }); v.forEach(function(c){ c.open=abrir; }); atualizarTodos(); garantirVisiveis(); });
+  cards.forEach(function(c){ c.addEventListener('toggle',atualizarTodos); });
+  // Abre o desafio apontado pelo link (#desafio-3): abre a lista, desfaz filtros que o escondam e rola até ele
+  function alvoDoHash(){ var h=location.hash; if(!/^#desafio-\d+$/.test(h)) return null; var el=document.getElementById(h.slice(1)); return (el&&el.classList.contains('d'))?el:null; }
+  function openHash(){
+    var el=alvoDoHash(); if(!el) return;
+    if(el.hidden){ busca.value=''; zerarChips(); apply(false); }
+    if(!aberta){ mostrarLista(true); apply(false); }
+    sozinha=false; el.open=true;
+    // o card entra já revelado e sem transição: com o deslocamento do efeito (22 px) a rolagem pararia com o topo dele atrás do cabeçalho fixo
+    el.style.transition='none'; el.classList.add('revealed'); void el.offsetWidth;
+    el.scrollIntoView({block:'start'});
+    requestAnimationFrame(function(){ el.style.transition=''; });
+  }
+  // 1ª visita com #desafio-N: as fontes chegam depois da rolagem e mudam a altura do texto acima. Salto direto (sem rolagem suave) e novo alinhamento
+  // quando a página e as fontes terminam de carregar, se a pessoa ainda não mexeu. Ao recarregar ou voltar, quem manda é a posição guardada pelo navegador.
+  var nav0=window.performance&&performance.getEntriesByType?performance.getEntriesByType('navigation')[0]:null;
+  if(alvoDoHash()&&!(nav0&&/reload|back/.test(nav0.type))){
+    var doc=document.documentElement, tocou=false; doc.style.scrollBehavior='auto';
+    ['wheel','touchstart','pointerdown','keydown'].forEach(function(ev){ window.addEventListener(ev,function(){ tocou=true; },{once:true,passive:true}); });
+    var alinhar=function(){ var el=alvoDoHash(); if(el&&aberta&&!tocou) el.scrollIntoView({block:'start'}); };
+    window.addEventListener('load',function(){ alinhar(); var pronto=function(){ alinhar(); doc.style.scrollBehavior=''; }; if(document.fonts&&document.fonts.ready) document.fonts.ready.then(pronto); else pronto(); });
+  }
+  caixa.hidden=false; dctl.hidden=false;           // os controles só aparecem com JS (sem JS a lista fica inteira, como antes)
+  mostrarLista(!!alvoDoHash()); apply(false); openHash();
+  dcount.setAttribute('role','status');            // leitores de tela ouvem "N de 34 desafios · ..." a cada filtro
+  window.addEventListener('hashchange',openHash);
+  // versão de TV (gerador offline: só nela existe #qrm): a lista nasce aberta, como sempre foi, e a busca de um visitante não fica para o próximo.
+  // O gerador fecha os cards, zera os chips e volta ao topo com 3 min sem uso; a busca e a lista voltam logo depois. Só conta toque, tecla e roda:
+  // a própria volta ao topo gera "scroll" e, se contasse, adiaria a limpeza por mais 3 min.
+  window.addEventListener('load',function(){
+    if(!document.getElementById('qrm')) return;
+    function inicio(){ busca.value=''; zerarChips(); mostrarLista(true); apply(false); }
+    var t; function mexeu(){ clearTimeout(t); t=setTimeout(function(){ busca.blur(); inicio(); },190000); }
+    ['pointerdown','pointerup','touchstart','touchend','keydown','wheel'].forEach(function(ev){ window.addEventListener(ev,mexeu,{passive:true,capture:true}); });
+    inicio(); mexeu();
+  });
 
   // ===== efeitos (do site da Tutela Tech, adaptados) =====
   var motion=window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
