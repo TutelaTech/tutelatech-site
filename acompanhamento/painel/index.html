@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" type="image/svg+xml" href="../icones/icone.svg">
+<title>Painel · Meu acompanhamento</title>
+<!-- Google Fonts é opcional: se não carregar, os tokens já têm as fontes de reserva -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="painel.css?v=91f827cc9f">
+</head>
+<body>
+
+<!-- ============================================================
+     TELA ENTRAR
+     ============================================================ -->
+<section id="tela-entrar" class="entrar" aria-labelledby="entrar-titulo">
+  <form class="cartao cartao-g" id="form-entrar" novalidate>
+    <div class="marca">Meu acompanhamento</div>
+    <h1 id="entrar-titulo" style="font-size:22px">Painel da clínica</h1>
+    <p class="suave" id="entrar-sub">Entre com o seu usuário e a sua senha.</p>
+    <div class="campo mt2">
+      <label class="rotulo" for="entrar-login">Usuário</label>
+      <input id="entrar-login" name="login" autocomplete="username" required>
+    </div>
+    <div class="campo">
+      <label class="rotulo" for="entrar-senha">Senha</label>
+      <input id="entrar-senha" name="senha" type="password" autocomplete="current-password" required>
+    </div>
+    <div id="entrar-erro" class="aviso aviso-erro oculto" role="alert"></div>
+    <button class="btn btn-destaque mt2" type="submit" id="entrar-botao" style="width:100%">Entrar</button>
+    <p class="suave mt2" id="entrar-demo"></p>
+  </form>
+</section>
+
+<!-- ============================================================
+     APLICATIVO (barra lateral + conteúdo)
+     ============================================================ -->
+<div id="app" class="app">
+  <aside class="lateral" aria-label="Menu principal">
+    <div class="logo">Meu acompanhamento<small>Painel da clínica</small></div>
+    <nav class="nav" id="nav-lateral" aria-label="Telas"></nav>
+    <div class="lateral-rodape">
+      <div class="linha" style="flex-wrap:nowrap"><span class="avatar" id="lateral-avatar" aria-hidden="true"></span><div class="crescer"><div class="nome" id="lateral-nome"></div><div class="perfil" id="lateral-perfil"></div></div></div>
+      <div class="linha rodape-botoes"><button class="btn btn-p" type="button" data-acao="trocarSenha">Trocar senha</button><button class="btn btn-p" type="button" data-acao="sair" id="btn-sair-lateral">Sair</button></div>
+    </div>
+  </aside>
+
+  <div class="principal-wrap">
+    <header class="cabecalho-movel">
+      <div class="logo">Meu acompanhamento</div>
+      <button class="usuario-chip" type="button" id="chip-usuario-movel" data-acao="menuUsuario" aria-haspopup="dialog" title="Sua conta"></button>
+    </header>
+    <main class="principal" id="principal">
+      <div class="cabecalho">
+        <div class="titulo-tela">
+          <h1 id="tela-titulo" tabindex="-1">Início</h1>
+          <span class="suave" id="tela-sub"></span>
+          <span class="chip chip-primaria selo-leitura oculto" id="selo-leitura" title="Você vê tudo e não altera nada.">Somente leitura</span>
+        </div>
+        <div class="cabecalho-direita" id="cabecalho-direita"></div>
+      </div>
+      <div id="conteudo"></div>
+    </main>
+  </div>
+
+  <nav class="barra-inferior" id="nav-inferior" aria-label="Telas"></nav>
+</div>
+
+<!-- ============================================================
+     MODAL e TOASTS
+     ============================================================ -->
+<div class="modal-fundo" id="modal-fundo">
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="modal-cabeca">
+      <h2 id="modal-titulo"></h2>
+      <button class="btn btn-discreto btn-icone" type="button" data-acao="fecharModal" aria-label="Fechar"></button>
+    </div>
+    <div id="modal-corpo"></div>
+    <div id="modal-pergunta" class="oculto" role="group" aria-labelledby="modal-pergunta-texto">
+      <p id="modal-pergunta-texto"><strong>Fechar sem salvar?</strong><br>O que você preencheu nesta janela se perde.</p>
+      <div class="modal-rodape"><button class="btn btn-secundario" type="button" data-acao="continuarNaJanela">Continuar preenchendo</button><button class="btn btn-perigo" type="button" data-acao="descartarModal">Descartar</button></div>
+    </div>
+  </div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+<script src="ponte.js?v=91f827cc9f"></script>
+<script src="painel.js?v=91f827cc9f"></script>
+</body>
+</html>

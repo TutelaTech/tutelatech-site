@@ -1,0 +1,576 @@
+/* ============================================================
+   1. TOKENS (cópia integral de design/tokens.css; não alterar aqui)
+   ============================================================ */
+/* Tokens do protótipo "Meu acompanhamento".
+   Paleta tirada do CSS do site da médica em 22/12/2026 (variáveis oklch convertidas para hex).
+   Estes nomes são usados pela página do paciente (estilo.css) e pelo painel (Painel.html). Não inventar cores fora daqui.
+   Regra 60-30-10 (23/12/2026): creme = fundo (60%); verdes = cor de apoio (30%: cabeçalhos, barra, ícones, botões comuns,
+   interruptor ligado, item ativo); dourado = destaque (10%: só o botão principal da tela, selos e o que pede atenção),
+   sempre com texto escuro (--destaque-texto). Branco sobre dourado é proibido.
+   Estilo "vidro" (23/12/2026; substitui o relevo de sombra dupla): superfícies translúcidas da MESMA paleta (creme, verdes
+   e dourado em rgba, branco só nos reflexos), desfoque do que fica atrás, fio de contorno em verde translúcido, reflexo de
+   1px no alto e uma sombra macia única em verde profundo (nunca preta). O desfoque só entra onde aparece de verdade. Os nomes --relevo* e --gradiente-cartao continuam
+   existindo, agora com valores do vidro. Quem não tem desfoque, ou pede menos transparência, recebe superfície opaca: os
+   dois blocos no fim deste arquivo trocam só os valores, os componentes não mudam. */
+:root{
+  /* superfícies e texto */
+  --fundo:#f9f6f1;            /* --background do site */
+  --cartao:#fdfcf8;           /* --card */
+  --texto:#0f2419;            /* --foreground */
+  --texto-suave:#4f5f56;      /* --muted-foreground */
+  --neutra:#f0ece4;           /* --muted */
+  --borda:#dcd7ca;            /* --border / --input */
+  /* marca */
+  --primaria:#073d25;         /* --primary (verde profundo) */
+  --primaria-texto:#f9f5ec;   /* --primary-foreground */
+  --secundaria:#dfece1;       /* --secondary (sálvia clara) */
+  --secundaria-texto:#0f301f; /* --secondary-foreground */
+  --salvia:#d9eadc;           /* --sage */
+  --destaque:#d4a14a;         /* --accent / --gold / --ring */
+  --destaque-suave:#e5c68e;   /* --gold-soft */
+  --destaque-texto:#072013;   /* --accent-foreground */
+  --profundo:#072a1a;         /* --deep (fundo escuro: barra lateral, cabeçalho) */
+  --profundo-texto:#f6f1e7;   /* --deep-foreground */
+  /* estados (derivados da paleta, sem azul) */
+  --ok:#1f6b45; --ok-fundo:#e3f1e8;
+  --atencao:#8a5a12; --atencao-fundo:#fbf1dc;
+  --erro:#b42318; --erro-fundo:#fbeae7;
+  /* gradientes (aproximação dos do site) */
+  --gradiente-dourado:linear-gradient(180deg,#e0b86d 0%,#d4a14a 52%,#c9943d 100%);   /* vertical e curto: vidro âmbar, não metal escovado */
+  --gradiente-profundo:radial-gradient(120% 90% at 80% 10%,#0e4a2f 0%,#0b3220 55%,#082417 100%);
+  --gradiente-cartao:linear-gradient(180deg,rgba(255,255,255,.95) 0%,rgba(253,252,248,.90) 100%); /* vidro quase opaco: serve em cima de qualquer coisa */
+  /* raios (site usa 1rem) */
+  --raio-p:10px; --raio:16px; --raio-g:24px; --raio-pilula:999px;
+
+  /* ---------- vidro ---------- */
+  /* luz de fundo: campos fixos e suaves (sálvia e dourado, em baixa opacidade) para o vidro ter o que mostrar. Vai no body, atrás de tudo, e é copiada no véu da barra inferior. */
+  --luz-fundo:radial-gradient(120% 75% at 0% 0%,rgba(217,234,220,1) 0%,rgba(217,234,220,.62) 30%,rgba(217,234,220,.22) 58%,rgba(217,234,220,0) 86%),radial-gradient(85% 55% at 100% 26%,rgba(212,161,74,.24) 0%,rgba(212,161,74,.13) 32%,rgba(212,161,74,.04) 60%,rgba(212,161,74,0) 86%),radial-gradient(110% 65% at 30% 100%,rgba(217,234,220,.92) 0%,rgba(217,234,220,.56) 30%,rgba(217,234,220,.20) 58%,rgba(217,234,220,0) 86%);   /* paradas intermediárias: a luz some em curva, sem marcar a borda do campo */
+  /* superfícies */
+  --vidro:linear-gradient(180deg,rgba(255,255,255,.60) 0%,rgba(253,252,248,.42) 100%);       /* contêiner principal; só em cima do fundo creme (a luz de fundo é lisa: não precisa de desfoque) */
+  --vidro-lista:linear-gradient(180deg,rgba(255,255,255,.70) 0%,rgba(253,252,248,.50) 100%); /* cartão que se repete, SEM desfoque */
+  --vidro-forte:linear-gradient(180deg,#fff 0%,var(--cartao) 100%); /* flutua sobre qualquer conteúdo (modal, toast claro): OPACO e SEM desfoque (translúcido sem desfoque deixa "fantasma" do texto de trás); o acabamento de vidro fica na borda */
+  --vidro-vitrine:linear-gradient(180deg,rgba(255,255,255,.78) 0,rgba(253,252,248,.95) 84px,rgba(253,252,248,.97) 100%); /* cartão de entrar do painel, COM desfoque: os 84 px do alto deixam ver a faixa verde desfocada; ali só há título (texto grande e escuro) */
+  --vidro-barra:linear-gradient(180deg,rgba(255,255,255,.82) 0%,rgba(253,252,248,.72) 100%);  /* barra inferior, COM desfoque: mais transparente, por isso SÓ com texto em --texto ou --primaria */
+  --vidro-escuro:radial-gradient(110% 80% at 85% 0%,rgba(255,255,255,.07) 0%,rgba(255,255,255,0) 60%),linear-gradient(160deg,#0e4a2f 0%,#093220 55%,#072417 100%); /* cabeçalho, barra lateral, boas-vindas, toast: OPACO (o cabeçalho preso e o toast ficam sobre conteúdo, sem desfoque) */
+  --vidro-salvia:linear-gradient(180deg,var(--secundaria) 0%,var(--salvia) 100%); /* sálvia: opção marcada (em fluxo) e a faixa "vale a receita" presa no alto (OPACA, SEM desfoque) */
+  --vidro-trilho:rgba(7,61,37,.07);            /* trilho de abas, segmentos, passos e interruptor desligado */
+  --vidro-claro-no-escuro:rgba(255,255,255,.12); /* botão e bloco de vidro dentro de área escura */
+  --vidro-pressao:rgba(7,61,37,.08);           /* passar o mouse / linha de lista ativa, sobre vidro claro */
+  --vidro-campo:linear-gradient(180deg,rgba(253,252,248,.66) 0%,rgba(255,255,255,.90) 100%); /* campo de texto: mais claro embaixo, como vidro oco */
+  /* contornos */
+  --vidro-borda:rgba(255,255,255,.85);         /* reflexo de 1px por dentro */
+  --vidro-borda-escura:rgba(255,255,255,.18);  /* o mesmo, em área escura */
+  --vidro-fio:rgba(7,61,37,.20);               /* fio de fora dos cartões: é ele que separa um cartão do outro */
+  --vidro-fio-medio:rgba(7,61,37,.30);         /* cartão de opção, item do plano, tracejados */
+  --vidro-fio-forte:rgba(7,61,37,.58);         /* contorno de controle (campo, interruptor, caixa, rádio, botão de vidro claro, tecla): 3:1 sobre o creme */
+  /* desfoque: só onde ele aparece (barra inferior e cartão de entrar); nunca em superfície quase opaca, nunca em linha de lista, nunca animar */
+  --vidro-desfoque:blur(16px) saturate(160%);
+  /* sombras e reflexos */
+  --vidro-reflexo:inset 0 0 0 1px var(--vidro-borda),inset 0 1.5px 0 rgba(255,255,255,1),inset 0 12px 16px -14px rgba(255,255,255,.95),inset 0 -1px 0 rgba(7,61,37,.10),inset 0 -12px 20px -16px rgba(7,61,37,.16);   /* borda com espessura: reflexo claro no alto, fio escuro embaixo */
+  --vidro-reflexo-escuro:inset 0 0 0 1px rgba(255,255,255,.07),inset 0 1px 0 rgba(255,255,255,.24);
+  --vidro-sombra:0 14px 30px -18px rgba(7,42,26,.34);
+  --vidro-sombra-forte:0 24px 48px -22px rgba(7,42,26,.46);
+  --vidro-acabamento:var(--vidro-reflexo),0 0 0 1px var(--vidro-fio),var(--vidro-sombra);                 /* box-shadow completo de um cartão de vidro */
+  --vidro-acabamento-forte:var(--vidro-reflexo),0 0 0 1px var(--vidro-fio),var(--vidro-sombra-forte);     /* o que flutua, e o cartão sob o mouse */
+  --vidro-acabamento-escuro:var(--vidro-reflexo-escuro),0 0 0 1px rgba(7,42,26,.55),0 18px 40px -22px rgba(7,42,26,.60);
+  --vidro-afundado:inset 0 0 0 1px rgba(7,61,37,.12),inset 0 2px 4px -1px rgba(7,42,26,.14);              /* pressionado e trilhos */
+  --brilho-verde:0 0 0 1px rgba(7,42,26,.60),0 0 14px -2px rgba(31,107,69,.50),0 8px 20px -8px rgba(7,61,37,.60);
+  --brilho-dourado:0 0 0 1px rgba(138,90,18,.38),0 8px 18px -10px rgba(212,161,74,.62);
+  /* acabamento dos botões (background + box-shadow) */
+  --acabamento-dourado:linear-gradient(180deg,rgba(255,255,255,.32) 0%,rgba(255,255,255,.08) 46%,rgba(255,255,255,0) 54%,rgba(138,90,18,.10) 100%),var(--gradiente-dourado);
+  --acabamento-dourado-sombra:inset 0 1px 0 rgba(255,255,255,.80),inset 0 0 0 1px rgba(255,255,255,.22),inset 0 -1px 0 rgba(138,90,18,.28),var(--brilho-dourado);
+  --acabamento-verde:linear-gradient(180deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.05) 46%,rgba(255,255,255,0) 54%),var(--gradiente-profundo);
+  --acabamento-verde-sombra:inset 0 1px 0 rgba(255,255,255,.30),inset 0 0 0 1px rgba(255,255,255,.08),var(--brilho-verde);
+  --acabamento-claro:linear-gradient(180deg,rgba(255,255,255,.96) 0%,rgba(253,252,248,.70) 100%);
+  --acabamento-claro-sombra:inset 0 1px 0 rgba(255,255,255,1),inset 0 -8px 12px -10px rgba(7,61,37,.16),0 0 0 1px var(--vidro-fio-forte),0 8px 18px -12px rgba(7,42,26,.32);   /* fio forte: o contorno do botão e da tecla passa de 3:1 */
+
+  /* nomes antigos do relevo, agora com o acabamento de vidro (sem sombra dupla e sem baixo-relevo) */
+  --relevo:var(--vidro-acabamento);
+  --relevo-forte:var(--vidro-acabamento-forte);
+  --relevo-interno:var(--vidro-afundado);
+  --sombra-suave:0 30px 80px -30px rgba(7,42,26,.35);   /* --shadow-soft do site */
+  --sombra-dourada:0 14px 40px -12px rgba(212,161,74,.6); /* --shadow-gold do site */
+  --anel-foco:0 0 0 3px rgba(212,161,74,.35);
+  /* tipografia (as do site) */
+  --fonte:"Manrope",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --fonte-titulo:"Instrument Serif",ui-serif,Georgia,serif;
+  /* escala de espaço, ícones, bordas */
+  --e1:4px; --e2:8px; --e3:12px; --e4:16px; --e5:24px; --e6:32px;
+  --icone-p:16px; --icone:20px; --icone-g:24px;
+  --borda-fina:1px; --borda-media:1.5px; --borda-grossa:2.5px;
+  --ease-out:cubic-bezier(.16,1,.3,1); --transicao:180ms var(--ease-out);
+  --toque-min:44px;
+  --respiro-cartoes:18px;     /* distância entre cartões que se repetem (16 a 22 px) */
+}
+/* Sem desfoque no navegador, ou com "reduzir transparência" ou "mais contraste" ligado no aparelho: tudo opaco, com as cores sólidas da paleta. */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  :root{--vidro:var(--cartao);--vidro-lista:var(--cartao);--vidro-forte:var(--cartao);--vidro-vitrine:var(--cartao);--vidro-barra:var(--cartao);--vidro-salvia:var(--salvia);--vidro-escuro:var(--gradiente-profundo);--gradiente-cartao:linear-gradient(180deg,#fffdf9 0%,#fdfcf8 100%);--acabamento-claro:var(--cartao);--vidro-campo:var(--cartao);--vidro-trilho:var(--neutra);--vidro-pressao:var(--neutra);--vidro-desfoque:none;--luz-fundo:none}
+}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
+  :root{--vidro:var(--cartao);--vidro-lista:var(--cartao);--vidro-forte:var(--cartao);--vidro-vitrine:var(--cartao);--vidro-barra:var(--cartao);--vidro-salvia:var(--salvia);--vidro-escuro:var(--gradiente-profundo);--gradiente-cartao:linear-gradient(180deg,#fffdf9 0%,#fdfcf8 100%);--acabamento-claro:var(--cartao);--vidro-campo:var(--cartao);--vidro-trilho:var(--neutra);--vidro-pressao:var(--neutra);--vidro-desfoque:none;--luz-fundo:none}
+}
+
+/* sombras pequenas que os tokens não trazem, no acabamento de vidro (reflexo no alto, fio, sombra única em verde) */
+:root{--relevo-tile:inset 0 1px 0 rgba(255,255,255,.85),inset 0 0 0 1px rgba(7,61,37,.12),0 4px 10px -6px rgba(7,42,26,.30);--relevo-campo:inset 0 2px 4px -1px rgba(7,42,26,.12),0 1px 0 rgba(255,255,255,.9)}
+
+/* ============================================================
+   2. BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background-color:var(--fundo);color:var(--texto);font-family:var(--fonte);font-size:15px;line-height:1.45;min-height:100vh}
+/* luz de fundo: campos fixos e suaves (sálvia e dourado-suave) atrás de tudo, para o vidro ter o que mostrar. No modo opaco o token vira none. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--luz-fundo);pointer-events:none}
+h1,h2,h3{font-family:var(--fonte-titulo);font-weight:400;margin:0;line-height:1.15;color:var(--texto)}
+h1{font-size:28px}h2{font-size:22px}h3{font-size:18px}
+p{margin:0 0 var(--e3)}
+/* Sem palavra órfã: títulos equilibram as linhas; o texto corrido evita sobra de uma palavra na última linha. */
+body{text-wrap:pretty}
+h1,h2,h3{text-wrap:balance}
+button{font-family:inherit;font-size:inherit;color:inherit}
+a{color:var(--primaria)}
+.oculto{display:none !important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:var(--borda-grossa) solid var(--primaria);outline-offset:2px;box-shadow:var(--anel-foco)}
+.lateral :focus-visible,.cabecalho-movel :focus-visible,.boas-vindas :focus-visible{outline-color:var(--destaque)}
+[tabindex="-1"]:focus,[tabindex="-1"]:focus-visible{outline:none;box-shadow:none}
+.fila-grupo[tabindex="-1"]:focus{outline:var(--borda-media) solid var(--primaria);box-shadow:var(--vidro-acabamento),var(--anel-foco)}
+.sem-rolagem{overflow:hidden}
+.pilha{display:flex;flex-direction:column;gap:var(--e2)}
+.pilha .btn{width:100%;justify-content:flex-start}
+.suave{color:var(--texto-suave);font-size:13px}
+.rotulo{display:block;font-size:13px;font-weight:600;color:var(--texto-suave);margin-bottom:var(--e1)}
+.linha{display:flex;align-items:center;gap:var(--e2);flex-wrap:wrap}
+.entre{justify-content:space-between}
+.crescer{flex:1 1 auto;min-width:0}
+.texto-centro{text-align:center}
+.mt1{margin-top:var(--e2)}.mt2{margin-top:var(--e4)}.mt3{margin-top:var(--e5)}
+.vazio{padding:var(--e5);text-align:center;color:var(--texto-suave)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none !important;animation:none !important}}
+
+/* ============================================================
+   3. ESTRUTURA: barra lateral, cabeçalho, conteúdo, barra inferior
+   ============================================================ */
+.app{display:none;min-height:100vh}
+.app.visivel{display:grid;grid-template-columns:240px 1fr}
+/* barra lateral: painel de vidro escuro solto da borda (sem desfoque: nada passa por trás dela) */
+.lateral{background:var(--vidro-escuro);color:var(--profundo-texto);padding:var(--e5) 14px var(--e4);display:flex;flex-direction:column;gap:var(--e2);position:sticky;top:var(--e3);height:calc(100vh - 2*var(--e3));margin:var(--e3) 0 var(--e3) var(--e3);border-radius:var(--raio-g);box-shadow:var(--vidro-acabamento-escuro);overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.logo{font-family:var(--fonte-titulo);font-size:24px;padding:var(--e2) var(--e3) var(--e4);color:var(--profundo-texto)}
+.logo small{display:block;font-family:var(--fonte);font-size:12px;opacity:.8;margin-top:4px}
+.nav{display:flex;flex-direction:column;gap:var(--e1)}
+.nav-item{display:flex;align-items:center;gap:var(--e3);min-height:var(--toque-min);padding:10px 16px;border:0;border-radius:22px;background:transparent;color:var(--profundo-texto);font-weight:600;font-size:14px;cursor:pointer;text-align:left;transition:background var(--transicao),box-shadow var(--transicao),color var(--transicao);width:100%;-webkit-tap-highlight-color:transparent}
+.nav-item svg{flex:none;width:var(--icone);height:var(--icone)}
+@media (hover:hover){.nav-item:hover{background:var(--vidro-claro-no-escuro);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}}
+.nav-item:active{background:rgba(255,255,255,.08)}
+/* item ativo: pílula de vidro claro com texto verde */
+.nav-item.ativo{background:var(--vidro-forte);color:var(--primaria);box-shadow:inset 0 1px 0 #fff,inset 0 -8px 14px -10px rgba(7,61,37,.25),0 10px 22px -12px rgba(7,36,23,.9)}
+@media (hover:hover){.nav-item.ativo:hover{background:var(--vidro-forte)}}
+.lateral .nav-item:focus-visible{box-shadow:0 0 0 3px var(--destaque)}
+.lateral .nav-item.ativo:focus-visible{box-shadow:inset 0 1px 0 #fff,0 0 0 3px var(--destaque)}
+.lateral-rodape{margin-top:auto;padding:var(--e3);border-radius:20px;background:var(--vidro-claro-no-escuro);box-shadow:inset 0 1px 0 rgba(255,255,255,.20),inset 0 0 0 1px rgba(255,255,255,.08);display:flex;flex-direction:column;gap:var(--e2)}
+.lateral-rodape .nome{font-weight:600;font-size:14px}
+.lateral-rodape .perfil{font-size:12px}
+/* botão de vidro dentro de área escura */
+.lateral .btn{--s:inset 0 1px 0 rgba(255,255,255,.26),inset 0 0 0 1px var(--vidro-borda-escura);background:var(--vidro-claro-no-escuro);color:var(--profundo-texto);box-shadow:var(--s)}
+@media (hover:hover){.lateral .btn:hover{filter:none;background:rgba(255,255,255,.16);box-shadow:var(--s)}}
+.lateral .btn:active{filter:none;background:rgba(255,255,255,.08);box-shadow:inset 0 2px 4px rgba(7,36,23,.5),inset 0 0 0 1px var(--vidro-borda-escura)}
+.lateral .btn:focus-visible,.boas-vindas .btn:focus-visible{box-shadow:var(--s),0 0 0 3px rgba(212,161,74,.45)}
+.rodape-botoes .btn{flex:1 1 auto;padding:0 10px}
+.avatar{display:inline-flex;align-items:center;justify-content:center;flex:none;width:32px;height:32px;border-radius:50%;background:linear-gradient(180deg,var(--secundaria),var(--salvia));color:var(--secundaria-texto);font-weight:700;font-size:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 0 0 1px rgba(7,61,37,.16)}
+.lateral .avatar{width:38px;height:38px}
+.avatar-g{width:52px;height:52px;font-size:20px}
+.principal{min-width:0;padding:var(--e5) var(--e6) 96px}
+.cabecalho{display:flex;align-items:center;justify-content:space-between;gap:var(--e4);margin-bottom:var(--e5);flex-wrap:wrap}
+.cabecalho .titulo-tela{display:flex;flex-direction:column;gap:2px}
+.selo-leitura{align-self:flex-start;margin-top:var(--e1)}
+.cabecalho-direita{display:flex;align-items:center;gap:var(--e3);flex-wrap:wrap}
+.usuario-chip{--s:var(--acabamento-claro-sombra);border:0;color:var(--texto);font-family:inherit;cursor:pointer;display:flex;align-items:center;gap:var(--e2);padding:5px 16px 5px 6px;border-radius:var(--raio-pilula);background:var(--acabamento-claro);box-shadow:var(--s);font-size:13px;font-weight:600;min-height:var(--toque-min);transition:box-shadow var(--transicao),background var(--transicao);-webkit-tap-highlight-color:transparent}
+@media (hover:hover){.usuario-chip:hover{box-shadow:inset 0 1px 0 #fff,0 0 0 1px var(--primaria),0 10px 20px -12px rgba(7,42,26,.40)}}
+.usuario-chip:active{background:var(--secundaria);box-shadow:var(--vidro-afundado)}
+.usuario-chip:focus-visible{box-shadow:var(--s),var(--anel-foco)}
+.cabecalho-movel{display:none}
+.barra-inferior{display:none}
+/* janela baixa (notebook 1366x768 com barra de favoritos): a lateral encosta nas bordas e ocupa a altura toda, como antes, para "Trocar senha" e "Sair" caberem */
+@media (min-width:900px) and (max-height:700px){.lateral{top:0;height:100vh;margin:0;border-radius:0 var(--raio-g) var(--raio-g) 0;padding-top:var(--e4);padding-bottom:var(--e3);gap:var(--e1)}.lateral .logo{padding-bottom:var(--e2)}}
+@media (max-width:1023px){.app.visivel{grid-template-columns:200px 1fr}.lateral{padding-left:10px;padding-right:10px}.nav-item{padding-left:12px;padding-right:12px;gap:10px}.principal{padding:var(--e4) var(--e4) 96px}}
+@media (max-width:899px){
+  .app.visivel{grid-template-columns:1fr}
+  .lateral{display:none}
+  /* cabeçalho preso no alto: vidro escuro opaco, SEM desfoque (no celular o único desfoque fixo é o da barra de baixo) */
+  .cabecalho-movel{display:flex;align-items:center;justify-content:space-between;gap:var(--e3);background:var(--vidro-escuro);color:var(--profundo-texto);padding:var(--e3) var(--e4);position:sticky;top:0;z-index:20;box-shadow:inset 0 -1px 0 rgba(255,255,255,.14),0 14px 28px -20px rgba(7,42,26,.60)}
+  .cabecalho-movel .logo{padding:0;font-size:20px}
+  .cabecalho-movel .usuario-chip{--s:inset 0 1px 0 rgba(255,255,255,.26),inset 0 0 0 1px var(--vidro-borda-escura);background:var(--vidro-claro-no-escuro);color:var(--profundo-texto);box-shadow:var(--s)}
+  @media (hover:hover){.cabecalho-movel .usuario-chip:hover{background:rgba(255,255,255,.16);box-shadow:var(--s)}}
+  .cabecalho-movel .usuario-chip:active{background:rgba(255,255,255,.08);box-shadow:inset 0 2px 4px rgba(7,36,23,.5),inset 0 0 0 1px var(--vidro-borda-escura)}
+  .cabecalho-movel .usuario-chip:focus-visible{box-shadow:var(--s),0 0 0 3px rgba(212,161,74,.45)}
+  /* barra inferior: pílula de vidro flutuante, COM desfoque; o conteúdo passa por trás dela */
+  .barra-inferior{display:flex;gap:2px;position:fixed;left:var(--e3);right:var(--e3);bottom:var(--e3);max-width:560px;margin:0 auto;z-index:30;background:var(--vidro-barra);-webkit-backdrop-filter:var(--vidro-desfoque);backdrop-filter:var(--vidro-desfoque);border-radius:36px;box-shadow:var(--vidro-acabamento-forte);padding:6px}
+  /* véu (igual ao do paciente): cópia do próprio fundo, presa na tela e recortada por máscara só no pé. O que rola some do terço de cima da barra para baixo;
+     não sobra fatia de texto entre a barra e a borda da tela. Fica abaixo da barra (30) e acima do conteúdo e do cabeçalho (20). */
+  .app.visivel::after{content:"";position:fixed;top:0;right:0;bottom:0;left:0;z-index:29;background:var(--luz-fundo),var(--fundo);-webkit-mask-image:linear-gradient(0deg,#000 0,#000 18px,rgba(0,0,0,.94) 34px,rgba(0,0,0,.62) 50px,transparent 78px);mask-image:linear-gradient(0deg,#000 0,#000 18px,rgba(0,0,0,.94) 34px,rgba(0,0,0,.62) 50px,transparent 78px);pointer-events:none}
+  /* item parado em --texto com ícone em --primaria: com --texto-suave o contraste cairia quando passa algo escuro por trás */
+  .barra-inferior .nav-item{flex:1;min-width:0;flex-direction:column;gap:2px;min-height:56px;padding:6px 2px;font-size:11px;font-weight:700;color:var(--texto);border-radius:30px;text-align:center;justify-content:center}   /* 11 px: com 5 itens, "Pacientes" e "Consultas" não cabem na pílula a 12 px */
+  .barra-inferior .nav-item svg{color:var(--primaria)}
+  @media (hover:hover){.barra-inferior .nav-item:hover{background:var(--vidro-pressao);box-shadow:none}}
+  .barra-inferior .nav-item:active{background:rgba(7,61,37,.14)}
+  /* item ativo: pílula verde de 48 px desenhada em ::before, dentro do alvo de toque de 56 px, sem halo */
+  .barra-inferior .nav-item.ativo{background:transparent;color:var(--primaria-texto);box-shadow:none;position:relative;isolation:isolate}
+  .barra-inferior .nav-item.ativo::before{content:"";position:absolute;top:4px;right:-4px;bottom:4px;left:-4px;z-index:-1;border-radius:16px;background:var(--acabamento-verde);box-shadow:inset 0 1px 0 rgba(255,255,255,.30),inset 0 0 0 1px rgba(255,255,255,.08),0 0 0 1px rgba(7,42,26,.60),0 6px 12px -8px rgba(7,61,37,.55)}
+  .barra-inferior .nav-item.ativo svg{color:inherit}
+  @media (hover:hover){.barra-inferior .nav-item.ativo:hover{background:transparent}}
+  .barra-inferior .nav-item.ativo:focus-visible{box-shadow:var(--anel-foco)}
+  .cabecalho-direita .usuario-chip{display:none}
+  .grade-indicadores{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .indicador{padding:var(--e4)}
+  .indicador .numero{font-size:36px}
+}
+
+/* ============================================================
+   4. CARTÕES, GRADES, INDICADORES, TABELAS
+   ============================================================ */
+/* cartão = contêiner de vidro de cada bloco da tela. Em fluxo, só com a luz de fundo atrás: translúcido SEM desfoque.
+   O fio de fora (dentro de --vidro-acabamento) é o que separa um cartão do outro. */
+.cartao{background:var(--vidro);border-radius:var(--raio-g);box-shadow:var(--vidro-acabamento);padding:var(--e5)}
+.cartao-g{border-radius:28px}
+.cartao-interno{background:var(--vidro-trilho);box-shadow:var(--vidro-afundado);border-radius:18px}
+.cartao + .cartao{margin-top:var(--respiro-cartoes)}
+.grade>.cartao,.lista-fila>.cartao{margin-top:0}
+.cartao-cabeca{display:flex;align-items:center;justify-content:space-between;gap:var(--e3);margin-bottom:var(--e4);flex-wrap:wrap}
+.cartao-cabeca,.cartao-cabeca h2,.cartao-cabeca h3,.cartao-cabeca strong{overflow-wrap:anywhere}   /* inclui o texto livre do pedido de consulta */
+.grade{display:grid;gap:var(--respiro-cartoes)}
+.grade-indicadores{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grade-2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.grade-modelos{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+/* indicadores: cartões que se repetem (sem desfoque), raio 20 */
+.indicador{display:flex;flex-direction:column;align-items:flex-start;gap:var(--e2);padding:20px;border-radius:20px;background:var(--vidro-lista);color:var(--texto);cursor:pointer;border:0;text-align:left;font-family:inherit;transition:transform var(--transicao),box-shadow var(--transicao);-webkit-tap-highlight-color:transparent}
+@media (hover:hover){.indicador:hover{transform:translateY(-1px);box-shadow:var(--vidro-acabamento-forte)}}
+.indicador:active{transform:none;box-shadow:var(--vidro-reflexo),0 0 0 1px var(--vidro-fio-medio)}
+.indicador:focus-visible{box-shadow:var(--vidro-acabamento),var(--anel-foco)}
+.indicador .numero{font-family:var(--fonte-titulo);font-size:44px;line-height:1;color:var(--primaria);margin-top:auto}
+.indicador .legenda{font-size:13px;line-height:1.3;color:var(--texto);font-weight:600}
+.indicador .tile{background:var(--acabamento-claro);box-shadow:var(--relevo-tile);margin-bottom:var(--e1)}
+/* as cores de situação ficam opacas (contraste já medido); o acabamento é o mesmo do vidro */
+.indicador-salvia{background:linear-gradient(180deg,var(--secundaria),var(--salvia))}
+.indicador-dourado{background:linear-gradient(180deg,var(--cartao),var(--atencao-fundo))}
+.indicador-neutro{background:var(--vidro-lista)}
+.indicador-erro{background:linear-gradient(180deg,var(--cartao),var(--erro-fundo))}
+.indicador-erro .numero,.indicador-erro .tile{color:var(--erro)}
+.indicador-zero{box-shadow:var(--vidro-reflexo),0 0 0 1px var(--vidro-fio)}
+.indicador-zero .numero,.indicador-zero .legenda{color:var(--texto-suave)}
+/* faixa de boas-vindas da tela Início: vidro escuro */
+.boas-vindas{display:flex;align-items:center;justify-content:space-between;gap:var(--e5);padding:var(--e6);border-radius:var(--raio-g);background:var(--vidro-escuro);color:var(--profundo-texto);box-shadow:var(--vidro-acabamento-escuro);position:relative}
+.boas-vindas::before{content:"";position:absolute;left:12%;right:12%;top:0;height:1px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none}
+.boas-vindas h2{color:var(--profundo-texto);font-size:32px}
+.boas-vindas p{margin:var(--e2) 0 var(--e4);opacity:.9}
+.ativos{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:132px;height:132px;border-radius:50%;border:0;background:var(--vidro-claro-no-escuro);color:var(--profundo-texto);font-size:13px;font-weight:600;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.30),inset 0 0 0 1px var(--vidro-borda-escura),inset 0 -14px 22px -16px rgba(255,255,255,.22),0 12px 26px -16px rgba(4,24,15,.9);transition:background var(--transicao)}
+@media (hover:hover){.ativos:hover{background:rgba(255,255,255,.16)}}
+.ativos:active{background:rgba(255,255,255,.08)}
+.ativos .numero{font-family:var(--fonte-titulo);font-weight:400;font-size:48px;line-height:1;color:var(--profundo-texto)}
+.titulo-secao{margin-bottom:var(--e3)}
+@media (max-width:600px){.boas-vindas{padding:var(--e5) 20px;gap:var(--e3)}.boas-vindas h2{font-size:26px}.ativos{width:92px;height:92px;font-size:11px}.ativos .numero{font-size:34px}}
+/* pastilhas de ícone */
+.tile{width:44px;height:44px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--secundaria),var(--salvia));color:var(--primaria);flex:none}
+.tile{box-shadow:var(--relevo-tile)}
+.tile svg{width:var(--icone-g);height:var(--icone-g)}
+.tile-dourado{background:linear-gradient(180deg,var(--cartao),var(--atencao-fundo));color:var(--atencao);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 0 0 1px rgba(138,90,18,.24),0 4px 10px -6px rgba(7,42,26,.30)}
+.tile-neutro{background:var(--acabamento-claro)}
+.tile-erro{background:var(--erro-fundo);color:var(--erro)}
+.tile-p{width:36px;height:36px;border-radius:12px}
+.tile-p svg{width:var(--icone);height:var(--icone)}
+/* tabelas e linhas de lista: ficam dentro de UM cartão de vidro; a linha não tem desfoque nem sombra, só a divisória */
+.tabela{display:flex;flex-direction:column}
+.tabela-linha{display:grid;align-items:center;gap:var(--e3);padding:12px var(--e3);border-radius:16px;transition:background var(--transicao),box-shadow var(--transicao);min-height:56px}
+/* divisória: um fio reto de 1 px no alto da linha (camada de fundo); some na linha sob o mouse e na seguinte */
+.tabela-linha + .tabela-linha{background:linear-gradient(rgba(7,61,37,.09),rgba(7,61,37,.09)) 50% 0/calc(100% - 24px) 1px no-repeat}
+@media (hover:hover){.tabela-linha:hover{background:var(--vidro-pressao)}}
+.tabela-linha.ativa,.tabela-linha.selecionada{background:var(--secundaria);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 0 0 1px rgba(7,61,37,.20)}
+@media (hover:hover){.tabela-linha:hover + .tabela-linha{background-image:none}}
+.tabela-linha.ativa + .tabela-linha,.tabela-linha.selecionada + .tabela-linha{background-image:none}
+.tabela-linha.clicavel{cursor:pointer}
+.tabela-linha.clicavel:active{background:rgba(7,61,37,.14)}
+.tabela-cabeca{font-size:12px;font-weight:700;color:var(--texto-suave);min-height:0;padding-top:4px;padding-bottom:8px}
+@media (hover:hover){.tabela-cabeca:hover{background:transparent}}
+@media (hover:hover){.tabela-cabeca:hover + .tabela-linha{background:linear-gradient(rgba(7,61,37,.09),rgba(7,61,37,.09)) 50% 0/calc(100% - 24px) 1px no-repeat}}
+@media (hover:hover){.tabela-cabeca:hover + .tabela-linha:hover{background:var(--vidro-pressao)}}
+.cols-pacientes{grid-template-columns:minmax(160px,2fr) 110px 120px 120px minmax(150px,1fr)}
+.com-inicial{display:flex;align-items:center;gap:var(--e3);overflow-wrap:anywhere}
+.inicial{flex:none;width:40px;height:40px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--secundaria),var(--salvia));color:var(--primaria);font-family:var(--fonte-titulo);font-size:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 0 0 1px rgba(7,61,37,.14)}
+.cols-fila{grid-template-columns:minmax(160px,1.2fr) minmax(200px,2fr) auto}
+/* item do plano: cartão que se repete (contorno visível e respiro entre um e outro) */
+.item-plano .c-observacao{grid-column:span 12}
+.item-plano + .item-plano{margin-top:var(--respiro-cartoes)}
+.item-plano{border:var(--borda-fina) solid var(--vidro-fio-medio);background:var(--vidro-lista);background-clip:padding-box;box-shadow:inset 0 1px 0 #fff,0 10px 22px -18px rgba(7,42,26,.34);display:grid;grid-template-columns:repeat(12,1fr);gap:var(--e2) var(--e3);padding:var(--e4);border-radius:20px;align-items:end}
+.item-plano .c-medicamento,.item-plano .c-instrucao{grid-column:span 6}
+.item-plano .item-topo{grid-column:span 12;display:flex;align-items:center;justify-content:space-between;margin-bottom:calc(-1*var(--e2))}
+.item-plano .c-horarios,.item-plano .c-inicio,.item-plano .c-fim,.item-plano .c-dias{grid-column:span 3}
+.tabela-linha.cols-lista{display:flex;flex-wrap:wrap;justify-content:space-between}
+.cols-lista>:first-child{flex:1 1 240px;min-width:0;overflow-wrap:anywhere}
+.cols-lista>.linha{flex:0 0 auto}
+.cols-lista.empilhada>:first-child{flex-basis:100%}
+.cols-lista.empilhada>.linha{margin-left:-14px}
+@media (max-width:899px){.tabela-linha{grid-template-columns:minmax(0,1fr) !important}.tabela-cabeca{display:none}.item-plano .c-medicamento,.item-plano .c-instrucao{grid-column:span 12}.item-plano .c-horarios,.item-plano .c-inicio,.item-plano .c-fim,.item-plano .c-dias{grid-column:span 6}}
+.lista-fila{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--respiro-cartoes)}
+.fila-grupo,.lista-fila .indicador{scroll-margin-top:72px}
+.fila-grupo{padding:var(--e4)}
+.fila-grupo-titulo{display:flex;align-items:center;gap:var(--e3);margin-bottom:var(--e3)}
+.fila-grupo-titulo h3{flex:1}
+.contador{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 8px;border-radius:var(--raio-pilula);background:var(--vidro-trilho);font-size:13px;font-weight:700;color:var(--texto-suave);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 0 0 1px rgba(7,61,37,.12)}
+.fila-item{display:flex;align-items:center;gap:var(--e3);padding:10px var(--e3);border-radius:16px;flex-wrap:wrap;transition:background var(--transicao)}
+.fila-item + .fila-item{background:linear-gradient(rgba(7,61,37,.09),rgba(7,61,37,.09)) 50% 0/calc(100% - 24px) 1px no-repeat}
+@media (hover:hover){.fila-item:hover{background:var(--vidro-pressao)}}
+@media (hover:hover){.fila-item:hover + .fila-item{background-image:none}}
+.fila-item .texto{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}
+.fila-item .texto strong{display:block;font-size:14px}
+.fila-item .acoes{display:flex;gap:var(--e2);flex-wrap:wrap}
+.dado{display:flex;flex-direction:column;gap:2px;padding:var(--e2) 0;border-bottom:1px solid rgba(7,61,37,.10)}
+.dado:last-child{border-bottom:0}
+.dado .chave{font-size:12px;color:var(--texto-suave);font-weight:600}
+.dado .valor{font-size:15px;word-break:break-word}
+.consentimentos{display:flex;flex-wrap:wrap;gap:var(--e2)}
+.grafico-7{display:flex;align-items:flex-end;gap:var(--e2);height:156px;padding:var(--e2) 0 0}
+.grafico-7 .dia{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.grafico-7 .dia-valor{font-size:12px;font-weight:700;color:var(--texto);min-height:18px}
+.grafico-7 .barra{width:100%;max-width:38px;height:100px;border-radius:12px;background:var(--vidro-trilho);box-shadow:var(--vidro-afundado);display:flex;flex-direction:column-reverse;overflow:hidden}
+.grafico-7 .seg-tomei{background:var(--ok)}.grafico-7 .seg-adiado{background:var(--destaque)}.grafico-7 .seg-pulei{background:var(--texto-suave)}
+/* fio verde em cada segmento e na amostra da legenda: o limite do segmento não depende só da cor (o dourado sozinho dava 1,96:1 contra o trilho) */
+.grafico-7 .seg-tomei,.grafico-7 .seg-adiado,.grafico-7 .seg-pulei,.legenda-grafico i{box-shadow:inset 0 0 0 1px rgba(7,42,26,.55)}
+.grafico-7 .dia-rotulo{font-size:11px;color:var(--texto-suave)}
+.legenda-grafico{display:flex;gap:var(--e3);flex-wrap:wrap;font-size:12px;color:var(--texto-suave)}
+.legenda-grafico i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle}
+.codigo-grande{font-family:var(--fonte-titulo);font-size:44px;letter-spacing:.18em;text-align:center;padding:var(--e4);border-radius:18px;background:var(--vidro-trilho);box-shadow:var(--vidro-afundado),0 1px 0 rgba(255,255,255,.85);color:var(--primaria);user-select:all}
+.link-caixa{font-size:13px;word-break:break-all;padding:var(--e3) var(--e4);border-radius:14px;background:var(--vidro-trilho);box-shadow:inset 0 0 0 1px rgba(7,61,37,.10);color:var(--texto-suave)}
+/* modelo de plano: cartão que se repete; o escolhido ganha fio verde de 1,5 px e sálvia (não dourado) */
+.modelo{cursor:pointer;border:0;background:var(--vidro-lista);border-radius:20px;text-align:left;font-family:inherit;display:flex;flex-direction:column;gap:var(--e2);transition:transform var(--transicao),box-shadow var(--transicao);-webkit-tap-highlight-color:transparent}
+@media (hover:hover){.modelo:hover{transform:translateY(-1px);box-shadow:var(--vidro-acabamento-forte)}}
+.modelo:active{transform:none;box-shadow:var(--vidro-reflexo),0 0 0 1px var(--vidro-fio-medio)}
+.modelo:focus-visible{box-shadow:var(--vidro-acabamento),var(--anel-foco)}
+.modelo.selecionado{background:var(--vidro-salvia);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 0 0 var(--borda-media) var(--primaria),var(--vidro-sombra)}
+.modelo.selecionado:focus-visible{box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 0 0 var(--borda-media) var(--primaria),var(--anel-foco)}
+.modelo h3{font-size:17px}
+.passos{display:flex;gap:var(--e3);align-items:center;font-size:12px;color:var(--texto-suave);flex-wrap:wrap}
+.passo{display:inline-flex;align-items:center;gap:6px}
+.passo i{width:10px;height:10px;border-radius:50%;background:var(--vidro-trilho);box-shadow:inset 0 0 0 1px var(--vidro-fio-forte);display:inline-block}
+.dias-escolha{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--e2);min-width:0}
+/* pílula de dia: caixa de seleção em forma de pílula; marcada = verde com brilho */
+.dia-pilula{position:relative;cursor:pointer}
+.dia-pilula input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+.dia-pilula span{display:inline-flex;align-items:center;justify-content:center;min-width:52px;min-height:var(--toque-min);padding:0 14px;border-radius:var(--raio-pilula);background:var(--acabamento-claro);color:var(--texto-suave);font-weight:600;font-size:13px;box-shadow:inset 0 1px 0 #fff,0 0 0 1px var(--vidro-fio-forte);transition:box-shadow var(--transicao),color var(--transicao)}
+@media (hover:hover){.dia-pilula:hover span{color:var(--texto)}}
+.dia-pilula input:checked + span{background:var(--acabamento-verde);color:var(--primaria-texto);box-shadow:var(--acabamento-verde-sombra)}
+.dia-pilula input:focus-visible + span{outline:var(--borda-grossa) solid var(--primaria);outline-offset:2px}
+.dia-pilula input:disabled + span{opacity:.5}
+/* resumo de "Conferir e publicar": cartões que se repetem dentro do modal */
+.resumo-item{padding:var(--e3) var(--e4);border-radius:18px;background:var(--vidro-lista);background-clip:padding-box;box-shadow:inset 0 1px 0 #fff,0 8px 18px -16px rgba(7,42,26,.34);border:var(--borda-fina) solid var(--vidro-fio-medio);margin-top:var(--e4)}
+.resumo-item h4{margin:0 0 var(--e2);font-family:var(--fonte);font-size:16px}
+.resumo-item h4,.resumo-item li,.resumo-item p{overflow-wrap:anywhere}
+.resumo-item dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--e2) var(--e4)}
+.resumo-item dt{font-size:12px;font-weight:600;color:var(--texto-suave)}
+.resumo-item dd{margin:0;font-weight:600;word-break:break-word;white-space:pre-line}
+.mudancas{list-style:none;margin:var(--e2) 0 0;padding:0;display:flex;flex-direction:column;gap:var(--e2)}
+.mudancas li{display:flex;gap:var(--e3);align-items:flex-start}
+.mudancas .chip{flex:none;min-width:58px;justify-content:center}
+.mudancas .chip + span{white-space:pre-line;min-width:0;overflow-wrap:anywhere}
+.campos-2.fica-sai{row-gap:var(--e3)}
+.fica-sai ul{margin:var(--e1) 0 0;padding-left:18px}
+.dados-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 var(--e6)}
+.cartao.apagado{background:var(--vidro-trilho);box-shadow:var(--vidro-afundado)}
+.passo.feito i{background:var(--primaria);box-shadow:0 0 0 3px rgba(31,107,69,.18)}
+.passo.feito{color:var(--texto);font-weight:600}
+/* abas: trilho de vidro com pílula verde no item ativo */
+.abas{display:inline-flex;gap:2px;padding:4px;border-radius:var(--raio-pilula);background:var(--vidro-trilho);box-shadow:var(--vidro-afundado),0 1px 0 rgba(255,255,255,.85)}
+.aba{border:0;background:transparent;border-radius:var(--raio-pilula);padding:8px 18px;min-height:40px;font-weight:600;font-size:13px;color:var(--texto-suave);cursor:pointer;transition:color var(--transicao),background var(--transicao),box-shadow var(--transicao);-webkit-tap-highlight-color:transparent}
+@media (hover:hover){.aba:hover{color:var(--texto);background:rgba(255,255,255,.55)}}
+.aba.ativa,.aba.ativa:hover{background:var(--acabamento-verde);color:var(--primaria-texto);box-shadow:var(--acabamento-verde-sombra)}
+.aba.ativa:focus-visible{box-shadow:var(--acabamento-verde-sombra),var(--anel-foco)}
+/* avisos: cor de situação opaca, raio 18 e fio da própria cor */
+.aviso{padding:var(--e3) var(--e4);border-radius:18px;background:var(--atencao-fundo);color:var(--atencao);font-size:14px;overflow-wrap:anywhere;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 0 0 1px rgba(138,90,18,.28)}
+.aviso-ok{background:var(--ok-fundo);color:var(--ok);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 0 0 1px rgba(31,107,69,.26)}
+.aviso-erro{background:var(--erro-fundo);color:var(--erro);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 0 0 1px rgba(180,35,24,.26)}
+.aviso-neutro{background:var(--neutra);color:var(--texto-suave);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 0 0 1px rgba(7,61,37,.14)}
+.bloco-texto{white-space:pre-wrap;word-break:break-word}
+summary{cursor:pointer}
+summary::marker{color:var(--primaria)}
+
+/* ============================================================
+   5. BOTÕES, CAMPOS, TOGGLE, CHIPS
+   (todo :hover do painel fica dentro de @media (hover:hover): no toque ele ficaria preso)
+   ============================================================ */
+/* --s guarda a sombra do próprio botão: o foco soma o anel em vez de apagar o acabamento */
+.btn{--s:var(--acabamento-verde-sombra);display:inline-flex;align-items:center;justify-content:center;gap:var(--e2);min-height:var(--toque-min);padding:0 20px;border:0;border-radius:var(--raio-pilula);font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform var(--transicao),box-shadow var(--transicao),filter var(--transicao),opacity var(--transicao);background:var(--acabamento-verde);color:var(--primaria-texto);box-shadow:var(--s);-webkit-tap-highlight-color:transparent}
+.btn svg{width:18px;height:18px;flex:none}
+@media (hover:hover){.btn:hover{transform:translateY(-1px);filter:brightness(1.07) saturate(1.05)}}
+.btn:active{transform:scale(.985);filter:brightness(.96);box-shadow:inset 0 2px 5px rgba(7,36,23,.45),0 0 0 1px rgba(7,42,26,.55)}
+.btn:focus-visible{box-shadow:var(--s),var(--anel-foco)}
+.btn:disabled,.btn[aria-disabled="true"]{opacity:.5;box-shadow:0 0 0 1px rgba(7,61,37,.25);filter:none;cursor:not-allowed;transform:none}
+/* botão pequeno verde (vários por tela, dentro de listas): o mesmo acabamento, com halo menor */
+.btn-p{--s:inset 0 1px 0 rgba(255,255,255,.30),inset 0 0 0 1px rgba(255,255,255,.08),0 0 0 1px rgba(7,42,26,.60),0 6px 14px -8px rgba(7,61,37,.60)}
+/* principal (dourado): UM por tela, sempre com texto escuro */
+.btn-destaque{--s:var(--acabamento-dourado-sombra);background:var(--acabamento-dourado);color:var(--destaque-texto)}
+.btn-destaque:active{box-shadow:inset 0 2px 5px rgba(138,90,18,.45),0 0 0 1px rgba(138,90,18,.40)}
+/* secundário: vidro claro, texto verde, fio */
+.btn-secundario{--s:var(--acabamento-claro-sombra);background:var(--acabamento-claro);color:var(--primaria)}
+@media (hover:hover){.btn-secundario:hover{filter:none;box-shadow:inset 0 1px 0 #fff,0 0 0 1px var(--primaria),0 10px 20px -12px rgba(7,42,26,.40)}}
+.btn-secundario:active{filter:none;background:var(--secundaria);box-shadow:var(--vidro-afundado)}
+.btn-quebra{white-space:normal;max-width:100%;padding-top:10px;padding-bottom:10px;text-align:left;line-height:1.3;border-radius:22px}
+.btn-quebra svg{flex:none}
+/* discreto: só texto */
+.btn-discreto{--s:0 0 0 0 transparent;background:transparent;color:var(--primaria)}
+@media (hover:hover){.btn-discreto:hover{transform:none;filter:none;background:var(--vidro-pressao)}}
+.btn-discreto:active{transform:none;filter:none;background:rgba(7,61,37,.14);box-shadow:none}
+.btn-discreto:disabled,.btn-discreto[aria-disabled="true"]{box-shadow:none}
+/* perigo */
+.btn-perigo{--s:inset 0 1px 0 rgba(255,255,255,.75),0 0 0 1px rgba(180,35,24,.30);background:var(--erro-fundo);color:var(--erro)}
+@media (hover:hover){.btn-perigo:hover{filter:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 0 0 1px rgba(180,35,24,.55),0 8px 18px -12px rgba(180,35,24,.45)}}
+.btn-perigo:active{filter:none;box-shadow:inset 0 2px 4px rgba(180,35,24,.22),0 0 0 1px rgba(180,35,24,.45)}
+/* vidro dentro de área escura (boas-vindas) */
+.btn-claro{--s:inset 0 1px 0 rgba(255,255,255,.26),inset 0 0 0 1px var(--vidro-borda-escura);background:var(--vidro-claro-no-escuro);color:var(--profundo-texto)}
+@media (hover:hover){.btn-claro:hover{filter:none;background:rgba(255,255,255,.16)}}
+.btn-claro:active{filter:none;background:rgba(255,255,255,.08);box-shadow:inset 0 2px 4px rgba(7,36,23,.5),inset 0 0 0 1px var(--vidro-borda-escura)}
+.btn-icone{width:var(--toque-min);padding:0;flex:none}
+.btn-p{min-height:40px;padding:0 14px;font-size:13px}
+.btn:disabled:hover,.btn[aria-disabled="true"]:hover,.btn:disabled:active,.btn[aria-disabled="true"]:active{box-shadow:0 0 0 1px rgba(7,61,37,.25);filter:none;transform:none}
+.btn-secundario:disabled:active{background:var(--acabamento-claro)}
+.btn-discreto:disabled:hover,.btn-discreto:disabled:active,.btn-discreto[aria-disabled="true"]:hover{background:transparent;box-shadow:none}
+.btn.carregando{pointer-events:none;opacity:.85}
+.spinner{width:16px;height:16px;border-radius:50%;border:2px solid rgba(249,245,236,.35);border-top-color:currentColor;animation:girar .8s linear infinite;flex:none}
+.btn-secundario .spinner,.btn-discreto .spinner,.btn-destaque .spinner,.btn-perigo .spinner{border-color:rgba(7,42,26,.2);border-top-color:currentColor}
+@keyframes girar{to{transform:rotate(360deg)}}
+/* campos: uma linha = pílula de vidro; textarea com raio 18; contorno em --vidro-fio-forte (3:1) */
+.campo{display:flex;flex-direction:column;gap:var(--e1);margin-bottom:var(--e4)}
+.campo>.rotulo,.campo>.ajuda,.campo>.erro-campo{padding-left:6px}
+.campo input,.campo select,.campo textarea{width:100%;min-height:48px;padding:10px 18px;border:var(--borda-fina) solid var(--vidro-fio-forte);border-radius:var(--raio-pilula);background:var(--vidro-campo);box-shadow:var(--relevo-campo);color:var(--texto);font-family:inherit;font-size:16px;transition:border-color var(--transicao),box-shadow var(--transicao);-webkit-appearance:none;appearance:none}
+.campo input::placeholder,.campo textarea::placeholder,.busca input::placeholder{color:var(--texto-suave);opacity:1}
+@media (hover:hover){.campo input:hover,.campo select:hover,.campo textarea:hover{border-color:var(--primaria)}}
+.campo textarea{min-height:96px;border-radius:18px;padding:12px 16px;resize:vertical;line-height:1.45}
+/* a seta do select vai no atalho background, com o vidro do campo na ÚLTIMA camada (no modo opaco ele vira cor sólida) */
+.campo select{background:linear-gradient(45deg,transparent 50%,var(--primaria) 50%) calc(100% - 24px) 50%/6px 6px no-repeat,linear-gradient(135deg,var(--primaria) 50%,transparent 50%) calc(100% - 18px) 50%/6px 6px no-repeat,var(--vidro-campo);padding-right:44px;cursor:pointer}
+.campo input:focus-within,.campo select:focus,.campo textarea:focus{outline:none;border-color:var(--primaria);box-shadow:inset 0 2px 4px -1px rgba(7,42,26,.12),0 0 0 1px var(--primaria),var(--anel-foco)}
+.campo input:focus-within:not(:focus)::-webkit-calendar-picker-indicator{outline:var(--borda-grossa) solid var(--primaria)}
+.campo input:disabled,.campo select:disabled,.campo textarea:disabled{opacity:.55;background:var(--vidro-trilho);cursor:not-allowed}
+.campo .ajuda{font-size:12px;color:var(--texto-suave)}
+.campo .erro-campo{font-size:13px;font-weight:600;color:var(--erro)}
+.campo input[aria-invalid="true"],.campo textarea[aria-invalid="true"],.campo select[aria-invalid="true"]{border-color:var(--erro);box-shadow:inset 0 2px 4px -1px rgba(7,42,26,.12),0 0 0 1px var(--erro),0 0 0 4px rgba(180,35,24,.14)}
+.campos-2{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--e4)}
+@media (max-width:600px){.campos-2{grid-template-columns:1fr}}
+.busca{position:relative;min-width:220px}
+.busca svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--texto-suave);pointer-events:none}
+.busca input{width:100%;min-height:var(--toque-min);padding:8px 18px 8px 44px;border:var(--borda-fina) solid var(--vidro-fio-forte);border-radius:var(--raio-pilula);background:var(--vidro-campo);box-shadow:var(--relevo-campo);color:var(--texto);font-family:inherit;font-size:14px;transition:border-color var(--transicao),box-shadow var(--transicao);-webkit-appearance:none;appearance:none}
+@media (hover:hover){.busca input:hover{border-color:var(--primaria)}}
+.busca input:focus{outline:none;border-color:var(--primaria);box-shadow:inset 0 2px 4px -1px rgba(7,42,26,.12),0 0 0 1px var(--primaria),var(--anel-foco)}
+/* interruptor: trilho de vidro; ligado = verde com brilho, e a bolinha muda de lado (não depende só da cor) */
+.toggle{display:inline-flex;align-items:center;gap:var(--e3);cursor:pointer;min-height:var(--toque-min);font-size:14px}
+.toggle input{position:absolute;opacity:0;width:0;height:0}
+.toggle .trilho{width:48px;height:28px;border-radius:var(--raio-pilula);background:var(--vidro-trilho);box-shadow:inset 0 0 0 var(--borda-media) var(--vidro-fio-forte),inset 0 3px 5px -1px rgba(7,42,26,.16);position:relative;transition:background var(--transicao),box-shadow var(--transicao);flex:none}
+.toggle .trilho::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:linear-gradient(180deg,#fff 0%,var(--neutra) 100%);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(7,61,37,.22),0 2px 5px rgba(7,42,26,.30);transition:transform var(--transicao)}
+.toggle input:checked + .trilho{background:var(--acabamento-verde);box-shadow:inset 0 1px 0 rgba(255,255,255,.30),inset 0 0 0 1px rgba(255,255,255,.08),0 0 0 1px rgba(7,42,26,.60),0 0 16px 0 rgba(31,107,69,.50)}
+.toggle input:checked + .trilho::after{transform:translateX(20px);box-shadow:inset 0 1px 0 #fff,0 2px 5px rgba(7,36,23,.55)}
+.toggle input:focus-visible + .trilho{outline:var(--borda-grossa) solid var(--primaria);outline-offset:3px}
+.toggle input:disabled + .trilho{opacity:.5}
+/* selos: as cores de situação não mudam; entra o reflexo de 1 px no alto e o fio por dentro na cor do próprio selo */
+.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:var(--raio-pilula);font-size:12px;font-weight:700;background:var(--neutra);color:var(--texto-suave);white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 0 0 1px rgba(7,61,37,.12)}
+.chip-ok{background:var(--ok-fundo);color:var(--ok);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 0 0 1px rgba(31,107,69,.24)}
+.chip-atencao{background:var(--atencao-fundo);color:var(--atencao);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 0 0 1px rgba(138,90,18,.26)}
+.chip-erro{background:var(--erro-fundo);color:var(--erro);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 0 0 1px rgba(180,35,24,.24)}
+.chip-primaria{background:var(--secundaria);color:var(--secundaria-texto);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 0 0 1px rgba(7,61,37,.16)}
+.chip-dourado{background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,0)),var(--destaque-suave);color:var(--destaque-texto);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 0 0 1px rgba(138,90,18,.30)}
+.chip-escuro{background:var(--primaria);color:var(--primaria-texto);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+
+/* ============================================================
+   6. ENTRAR, MODAL, TOASTS
+   ============================================================ */
+/* 60-30-10: fundo creme, faixa verde só no alto, dourado só no botão Entrar. O cartão é a peça de vitrine do vidro: COM desfoque, e os 84 px do alto
+   (só o nome do app e o título, texto grande e escuro) deixam ver a faixa verde desfocada. A tela não rola e é um elemento só. */
+.entrar{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:var(--e5);background:linear-gradient(180deg,var(--profundo) 0,var(--primaria) 32%,transparent 32%)}
+.entrar .cartao{width:100%;max-width:420px;padding:var(--e6);background:var(--vidro-vitrine);-webkit-backdrop-filter:var(--vidro-desfoque);backdrop-filter:var(--vidro-desfoque);box-shadow:var(--vidro-reflexo),0 0 0 1px rgba(7,42,26,.22),0 30px 60px -28px rgba(7,36,23,.60)}
+.entrar .marca{font-family:var(--fonte-titulo);font-size:30px;color:var(--primaria);margin-bottom:var(--e1)}
+.entrar h1{margin-bottom:var(--e1)}
+/* nem o fundo escurecido nem a janela levam desfoque: a janela é vidro forte, opaca (medido: o desfoque não aparecia e, no celular, cobria 81% da tela) */
+.modal-fundo{position:fixed;inset:0;background:rgba(7,42,26,.42);/* --profundo a 42% */display:none;align-items:center;justify-content:center;padding:var(--e4);z-index:50}
+.modal-fundo.aberto{display:flex}
+.modal{background:var(--vidro-forte);border-radius:28px;box-shadow:var(--vidro-reflexo),0 0 0 1px rgba(7,42,26,.30),0 30px 60px -24px rgba(7,36,23,.70);width:100%;max-width:560px;max-height:calc(100vh - 32px);overflow:auto;padding:var(--e5)}
+.modal{scrollbar-width:thin;scrollbar-color:rgba(7,61,37,.28) transparent}
+.modal-g{max-width:760px}
+/* rodapé preso dentro do modal: OPACO (desfoque dentro de desfoque não enxerga o que está atrás do pai) */
+.modal-rodape-fixo{position:sticky;bottom:calc(-1*var(--e5));margin:var(--e4) calc(-1*var(--e5)) calc(-1*var(--e5));padding:var(--e4) var(--e5);background:var(--cartao);border-top:var(--borda-fina) solid var(--vidro-fio);box-shadow:0 -12px 20px -18px rgba(7,42,26,.35)}
+.modal-cabeca{display:flex;align-items:center;justify-content:space-between;gap:var(--e3);margin-bottom:var(--e4)}
+.modal-rodape{display:flex;justify-content:flex-end;gap:var(--e2);margin-top:var(--e4);flex-wrap:wrap}
+.toasts{pointer-events:none;position:fixed;right:var(--e4);bottom:var(--e4);display:flex;flex-direction:column;gap:var(--e2);z-index:60;max-width:360px}
+.so-celular{display:none}
+@media (max-width:899px){.so-celular{display:inline}}
+@media (max-width:899px){.toasts{left:var(--e4);right:var(--e4);bottom:92px;max-width:none}}
+/* toast: vidro forte (opaco, SEM desfoque) e um ponto de cor no lugar da faixa lateral (o texto já diz o que houve) */
+.toast{position:relative;background:var(--vidro-forte);border-radius:18px;box-shadow:var(--vidro-acabamento-forte);padding:12px 18px 12px 38px;border-left:0;font-size:14px;animation:subir .25s var(--ease-out)}
+.toast::before{content:"";position:absolute;left:16px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--primaria);box-shadow:0 0 0 4px rgba(7,61,37,.12)}
+.toast-ok::before{background:var(--ok);box-shadow:0 0 0 4px rgba(31,107,69,.16)}
+.toast-erro::before{background:var(--erro);box-shadow:0 0 0 4px rgba(180,35,24,.16)}
+.toast-atencao::before{background:var(--destaque);box-shadow:0 0 0 4px rgba(212,161,74,.24)}
+@keyframes subir{from{opacity:0}to{opacity:1}}
+.carregando-tela{display:flex;align-items:center;gap:var(--e3);color:var(--texto-suave);padding:var(--e5)}
+.carregando-tela .spinner{border-color:rgba(7,61,37,.16);border-top-color:var(--primaria);width:22px;height:22px}
+
+/* ============================================================
+   7. TELAS ESTREITAS (fica por último para valer sobre o resto)
+   ============================================================ */
+@media (max-width:1100px){.grade-indicadores{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--e4)}.indicador{padding:var(--e4)}}
+/* tela de toque de qualquer largura (tablet deitado usa o desenho de computador): alvos de 44 px */
+@media (pointer:coarse){.btn-p,.aba{min-height:var(--toque-min)}summary{padding:11px 0}}
+@media (max-width:899px){
+  /* o que recebe foco (Tab, leitor de tela) ou é trazido para a tela para abaixo do cabeçalho preso e acima da barra de baixo */
+  html{scroll-padding-top:76px;scroll-padding-bottom:100px}
+  .fila-grupo,.lista-fila .indicador{scroll-margin-top:var(--e2)}
+  /* com janela aberta, o aviso sobe para o alto: embaixo ele cobria os botões do rodapé da janela */
+  body:has(.modal-fundo.aberto) .toasts{top:var(--e4);bottom:auto}
+  .btn-p,.aba{min-height:var(--toque-min)}
+  summary{padding:11px 0}
+  .grade-indicadores{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e4)}
+  .indicador .numero{font-size:36px}
+  .cabecalho{margin-bottom:var(--e4)}
+  .cabecalho-direita{flex:1 1 auto}
+  .cabecalho-direita .busca{flex:1 1 200px;min-width:0}
+  .tabela-linha.cols-pacientes{display:flex;flex-wrap:wrap;gap:var(--e2);padding:var(--e4) var(--e2);border-radius:16px}
+  .tabela-cabeca + .tabela-linha{background-image:none}
+  .tabela-linha.cols-pacientes .com-inicial{flex:1 0 100%}
+  .tabela-linha.tabela-cabeca{display:none}
+  .tabela-linha.cols-lista{display:flex;flex-wrap:wrap}
+  .tabela-linha.cols-lista>*{min-width:0;max-width:100%}
+  .tabela-linha.cols-lista>:first-child{flex:1 1 220px}
+  .cartao-cabeca>.linha:has(.tile){flex-wrap:nowrap}
+}
+@media (max-width:600px){
+  .cartao{padding:var(--e4)}
+  .entrar .cartao{padding:var(--e5)}
+  .item-plano{padding:var(--e3)}
+  .item-plano .c-horarios,.item-plano .c-dias{grid-column:span 12}
+  .item-plano input[type="date"]{padding-left:12px;padding-right:8px;font-size:15px}
+  .modal{padding:20px;border-radius:24px}
+  .modal-rodape-fixo{bottom:-20px;margin:var(--e4) -20px -20px;padding:var(--e3) 20px}
+  .modal-rodape .btn{flex:1 1 auto}
+  .fila-item{padding-left:var(--e1);padding-right:var(--e1)}
+}
+
+/* ============================================================
+   8. CORES FORÇADAS (alto contraste do Windows): o navegador apaga sombra e degradê, e era com eles que se
+   desenhava contorno e estado. Aqui tudo ganha borda de verdade e cor de sistema. Fora desse modo nada muda.
+   ============================================================ */
+@media (forced-colors:active){
+  body::before{display:none}
+  .entrar{background:Canvas}
+  .cartao,.indicador,.modelo,.item-plano,.resumo-item,.aviso,.chip,.tile,.inicial,.avatar,.contador,.codigo-grande,.link-caixa,.boas-vindas,.lateral,.lateral-rodape,.abas,.ativos,.grafico-7 .barra{border:1px solid CanvasText}
+  .btn,.usuario-chip,.dia-pilula span{border:1px solid ButtonText}
+  .btn-destaque{border-width:3px}
+  .btn-discreto{border:0;text-decoration:underline}
+  .toggle .trilho,.passo i{forced-color-adjust:none;background:Canvas;box-shadow:none;border:2px solid CanvasText}
+  .toggle .trilho::after{forced-color-adjust:none;top:1px;left:1px;background:CanvasText;box-shadow:none}
+  .toggle input:checked + .trilho,.passo.feito i{background:Highlight;border-color:Highlight;box-shadow:none}
+  .toggle input:checked + .trilho::after{background:HighlightText;box-shadow:none}
+  .nav-item.ativo,.aba.ativa,.aba.ativa:hover,.dia-pilula input:checked + span{forced-color-adjust:none;background:Highlight;color:HighlightText;box-shadow:none}
+  .barra-inferior .nav-item.ativo{background:transparent}
+  .barra-inferior .nav-item.ativo::before{background:Highlight;box-shadow:none}
+  /* ícone com cor própria não é trocado pelo navegador: herda a cor (já forçada) de quem o contém */
+  .barra-inferior .nav-item svg,.busca svg{color:inherit}
+  .modelo.selecionado{border:3px solid Highlight}
+  .tabela-linha.ativa,.tabela-linha.selecionada{outline:2px solid Highlight;outline-offset:-2px}
+  .grafico-7 .barra,.legenda-grafico i,.toast::before{forced-color-adjust:none}
+  .barra-inferior,.modal,.modal-rodape-fixo,.toast,.cabecalho-movel,.entrar .cartao{background:Canvas;-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid CanvasText}
+  .app.visivel::after{background:Canvas}
+}

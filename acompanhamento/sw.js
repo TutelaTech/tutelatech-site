@@ -3,7 +3,7 @@
    Busca na rede primeiro, para a página nunca ficar velha; sem rede, usa a cópia guardada.
    A API (POST para o Apps Script, outra origem) e qualquer outro pedido ficam só na rede (network-only):
    nenhum dado do paciente é guardado aqui. Só apaga guardados deste app (ma-), nunca os de outra página do mesmo endereço. */
-var NOME_CACHE = 'ma-5fd2054bea';
+var NOME_CACHE = 'ma-da4fb4d16a';
 var CASCA = [
   './index.html', './estilo.css', './config.js', './app.js', './manifest.webmanifest',
   './icones/icone.svg', './icones/icone-192.png', './icones/icone-512.png'
