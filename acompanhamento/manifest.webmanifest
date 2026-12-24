@@ -1,0 +1,16 @@
+{
+  "name": "Meu acompanhamento",
+  "short_name": "Acompanhamento",
+  "description": "Lembretes do seu plano, exames pedidos, dicas e contato com a clínica.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#073d25",
+  "background_color": "#f9f6f1",
+  "icons": [
+    { "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

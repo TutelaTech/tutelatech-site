@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Meu acompanhamento">
+  <!-- Ícone neutro do app: quadrado de cantos arredondados verde profundo, círculo creme e um ponto dourado no canto. -->
+  <rect x="0" y="0" width="512" height="512" rx="113" ry="113" fill="#073d25"/>
+  <circle cx="256" cy="256" r="133" fill="#f9f5ec"/>
+  <circle cx="399" cy="399" r="36" fill="#d4a14a"/>
+</svg>

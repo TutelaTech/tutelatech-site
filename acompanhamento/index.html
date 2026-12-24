@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Meu acompanhamento</title>
+  <meta name="description" content="Acompanhamento pós-consulta: lembretes do seu plano, exames pedidos, dicas e contato com a clínica.">
+  <meta name="theme-color" content="#073d25">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <!-- instalação (PWA): manifesto e, no iPhone, as metas do Safari -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Acompanhamento">
+  <link rel="apple-touch-icon" href="icones/icone-192.png">
+  <link rel="icon" type="image/svg+xml" href="icones/icone.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="icones/icone-192.png">
+  <!-- fontes do site da médica, opcionais: o app.js pede depois de abrir a tela; sem rede, valem as do sistema -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="estilo.css?v=5fd2054bea">
+</head>
+<body>
+  <a class="visualmente-oculto pular-conteudo" href="#tela">Ir para o conteúdo</a>
+  <div id="app" class="app">
+    <main class="tela tela--entrada" id="tela">
+      <div class="carregando" role="status"><span class="spinner spinner--escuro" aria-hidden="true"></span>Abrindo o app...</div>
+    </main>
+  </div>
+  <div id="modal" class="oculto"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript>
+    <div class="app"><main class="tela tela--entrada"><div class="cartao" role="alert"><h1>Meu acompanhamento</h1><p>Este app precisa do JavaScript ligado no navegador.</p></div></main></div>
+  </noscript>
+  <script src="config.js?v=5fd2054bea"></script>
+  <script src="app.js?v=5fd2054bea"></script>
+</body>
+</html>
