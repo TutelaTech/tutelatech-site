@@ -2376,24 +2376,31 @@ html.com-janela{overflow:hidden}
   if (!API) {
     $('aviso-espera').hidden = false;
   } else {
-    buscar('').then(function (e) {
-      aplicarEstado(e);
-      var salvo = sessaoGuardada();
-      if (salvo) {
-        token = salvo;
-        return chamar({ acao: 'equipe', token: token }).then(mostrarArea).catch(function (e2) {
-          if (semSessao(e2)) return;
-          token = ''; $('entrar').hidden = false;
-          erroEm('erro-entrar', (e2.servidor ? e2.message : (e2.aviso || 'Não foi possível abrir a área da equipe agora.')) + ' Entre de novo com o código da equipe e a senha.');
-        });
-      }
+    // A entrada aparece na hora: a consulta ao sistema leva alguns segundos e corre por trás.
+    // Até ela responder, o aviso do prazo vem do relógio do aparelho, com o mesmo texto do sistema.
+    if (Date.now() > prazoMs) { $('aviso-fechado').hidden = false; $('motivo-fechado').textContent = 'O prazo terminou em 21/12/2026 às 23:59.'; }
+    var salvo = sessaoGuardada();
+    if (salvo) { // recarregou com a equipe aberta: volta direto para ela
+      token = salvo;
+      chamar({ acao: 'equipe', token: token }).then(mostrarArea).catch(function (e2) {
+        if (semSessao(e2)) return;
+        token = ''; $('entrar').hidden = false;
+        erroEm('erro-entrar', (e2.servidor ? e2.message : (e2.aviso || 'Não foi possível abrir a área da equipe agora.')) + ' Entre de novo com o código da equipe e a senha.');
+      });
+    } else {
       $('entrar').hidden = false;
       if (CODIGO_URL) {
         $('usuario').value = CODIGO_URL;
         var mc = $('msg-codigo'); mc.textContent = 'Equipe ' + CODIGO_URL + ' — digite a senha.'; mc.hidden = false;
         $('senha').focus();
       }
+    }
+    buscar('').then(function (e) {
+      if (!estado) aplicarEstado(e); // quem já entrou recebeu o estado junto com a equipe
     }).catch(function (e) {
+      // quem já entrou, está entrando ou começou a digitar não perde a tela: o próprio Entrar avisa se algo falhar
+      if (token || equipe || $('b-entrar').disabled || !$('erro-entrar').hidden || $('senha').value || ($('usuario').value && $('usuario').value !== CODIGO_URL)) return;
+      $('entrar').hidden = true;
       $('aviso-rede').hidden = false;
       if (e && e.servidor) { $('aviso-rede-t').textContent = 'Sistema em manutenção'; $('aviso-rede-x').textContent = e.message + ' '; }
     });
