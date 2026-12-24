@@ -276,12 +276,14 @@ section[id]{scroll-margin-top:-24px}
 .rota .chegada{position:absolute;right:-22px;bottom:28px;width:24px;height:30px;color:var(--tinta)}
 .rota.prep .carro{left:4%} .rota.prep .linha i{width:4%}
 .rota.andando .carro{transition:left 1.5s cubic-bezier(.3,.1,.2,1)} .rota.andando .linha i{transition:width 1.5s cubic-bezier(.3,.1,.2,1)}
-/* uma etapa, um cartão. A que passou fica chapada; a próxima tem a borda amarela, como o ponto da rota */
+/* uma etapa, um cartão, com a data numa faixa colorida: verde na concluída, amarela na próxima (como os pontos da rota), azul nas que vêm */
 .paradas{list-style:none;display:grid;gap:18px}
-.parada{display:grid;grid-template-columns:140px minmax(0,1fr);gap:6px 26px;max-width:none;padding:24px 28px 26px;border:1px solid var(--contorno);border-radius:26px;background:var(--vidro);box-shadow:var(--cartao)}
-.parada.feita{background:none;box-shadow:none} .parada.atual{padding:23px 27px 25px;border:2px solid var(--destaque)}
-.parada .quando{padding-top:2px;color:var(--tinta);font:600 17px/1.45 var(--titulo)}
-.parada .quando small{display:block;color:var(--apagado);font:400 16px/1.4 var(--corpo)}
+.parada{--fx:var(--cab);--fxt:var(--nome);display:grid;grid-template-columns:172px minmax(0,1fr);max-width:none;border:1px solid var(--contorno);border-radius:26px;background:var(--vidro);box-shadow:var(--cartao);overflow:hidden}
+.parada.feita{--fx:var(--selo-feito);--fxt:var(--selo-feito-t);border-color:var(--feito)}
+.parada.atual{--fx:var(--destaque);--fxt:var(--destaque-tinta);border:2px solid var(--destaque)}
+.parada>div{padding:24px 28px 26px}
+.parada .quando{padding:26px 16px 24px 24px;background:var(--fx);color:var(--fxt);font:600 17px/1.45 var(--titulo)}
+.parada .quando small{display:block;color:inherit;font:400 16px/1.4 var(--corpo)}
 .parada h3{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
 .parada p{margin-top:8px}
 :root[data-theme="dark"] .rota .carro{filter:drop-shadow(0 0 .8px #fff) drop-shadow(0 0 .8px #fff)}
@@ -407,7 +409,7 @@ section[id]{scroll-margin-top:-24px}
 @media (max-width:374px){#premiacao>.larg{padding-inline:16px}}
 @media (max-width:640px){
   .abre .arte{border-width:7px;border-radius:30px} .abre .texto{gap:16px} .abre .texto>p{font-size:18px} .passo{padding:22px 18px 18px;gap:18px}
-  .parada{grid-template-columns:minmax(0,1fr);padding:20px 20px 22px} .parada.atual{padding:19px 19px 21px} .parada .quando small{display:inline;margin-left:8px}
+  .parada{grid-template-columns:minmax(0,1fr)} .parada>div{padding:16px 20px 22px} .parada .quando{padding:11px 20px} .parada .quando small{display:inline;margin-left:8px}
   .d .body,.notas,.marcas{grid-template-columns:minmax(0,1fr)}
   .d summary{padding:20px 14px 20px 20px;gap:4px 14px} .d .body{margin:0 20px}
   .lista li,.lista .largo{grid-template-columns:minmax(0,1fr);padding:20px 20px 22px} .tres>div{padding:22px 20px}
