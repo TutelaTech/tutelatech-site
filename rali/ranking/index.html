@@ -258,8 +258,8 @@ section[id]{scroll-margin-top:-24px}
 button{font:inherit;color:inherit}
 [tabindex="-1"]:focus{outline:none}
 .conta{max-width:none;color:var(--apagado);font-size:16px}
-/* no celular e em tela baixa o topo rola com a página: só os nomes dos passos ficam presos (ver medirTopo) */
-@media (max-width:560px),(max-height:480px){.topo{position:relative}}
+/* em tela muito baixa (celular deitado) o topo rola com a página (ver medirTopo) */
+@media (max-height:480px){.topo{position:relative}}
 
 /* alto: título, uma frase e a situação */
 .abre{padding:52px 0 0}
@@ -605,14 +605,14 @@ button{font:inherit;color:inherit}
 /* no celular, o painel dos nomes gruda no alto da tela */
 @media (max-width:560px){
   :root{--disco-x:calc(100% + 150px);--disco-y:206px}
-  .corrida-topo{margin-inline:-20px;padding:8px 20px 12px} .corrida-topo::before{display:none} .simbolos{margin-bottom:18px}
+  .corrida-topo{margin-inline:-20px;padding:0 20px 12px} .corrida-cab{padding-top:10px} .gtit{margin-bottom:6px} .simbolos{margin-bottom:18px}
   .fchips,.desafio{flex:1 1 100%;width:auto} .fchip{flex:1}
 }
 @media (max-width:480px){.filtros{gap:14px 10px} .fchip{padding:6px 12px} .corrida{--fut:40%;--mg:17px;--mgr:54px;--mgf:14px;--mgfr:32px} .marcas.vert span{font-size:15px} .gtit{font-size:16px;white-space:normal;overflow-wrap:anywhere}}
 @media (max-width:860px){.com-trilha:not(.com-futuro){--mgr:68px}}
 @media (max-width:374px){:root{--disco-x:calc(100% + 186px)} .corrida{--mg:15px;--mgr:48px;--mgf:12px;--mgfr:29px} .com-futuro .raia-carro svg{width:36px;height:18px} .com-trilha .raia-carro{transform:translate(11px,-50%)} .filtros{gap:12px 8px} .fchip{padding:6px 9px} .filtros select{padding:8px 34px 8px 14px} .desafio::after{right:8px}}
 /* tela baixa (celular deitado): os nomes dos passos rolam com a página, para sobrar tela para as raias */
-@media (max-height:560px){.corrida-topo{position:static}}
+@media (max-height:560px),(max-width:560px) and (max-height:600px){.corrida-topo{position:static}}
 @media (prefers-reduced-motion:reduce){.raia-carro,.rastro{transition:none}}
 /* alto contraste do sistema: o caminho, as paradas e o que está aberto aparecem pelo contorno */
 @media (forced-colors:active){
