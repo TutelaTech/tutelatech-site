@@ -677,7 +677,7 @@ function salvarPacienteNovo(form, btn) {
   });
 }
 function modalWhatsapp(m, mudouConsulta) {
-  abrirModal('Mensagem pelo WhatsApp', (mudouConsulta === true ? '<p>O app não avisa o paciente na hora. Mande esta mensagem para ele saber da mudança.</p>' : '') + '<p class="bloco-texto cartao cartao-interno" style="padding:16px">' + esc(m.texto) + '</p><div class="linha mt2"><button class="btn btn-secundario" type="button" data-acao="copiar" data-texto="' + esc(m.texto) + '">' + icone('copiar', 16) + 'Copiar texto</button>' +
+  abrirModal('Mensagem pelo WhatsApp', (mudouConsulta === true || mudouConsulta === 'nova' ? '<p>O app não avisa o paciente na hora. Mande esta mensagem para ele saber da ' + (mudouConsulta === true ? 'mudança' : 'consulta') + '.</p>' : '') + '<p class="bloco-texto cartao cartao-interno" style="padding:16px">' + esc(m.texto) + '</p><div class="linha mt2"><button class="btn btn-secundario" type="button" data-acao="copiar" data-texto="' + esc(m.texto) + '">' + icone('copiar', 16) + 'Copiar texto</button>' +
     (m.link_whatsapp ? '<a class="btn btn-destaque" href="' + esc(m.link_whatsapp) + '" target="_blank" rel="noopener">' + icone('telefone', 16) + 'Abrir no WhatsApp</a>' : '<span class="suave">Sem celular cadastrado.</span>') + '</div>');
 }
 function modalConvite(nome, c) {
@@ -708,16 +708,16 @@ function telaPaciente(cont, params) {
       dado('Celular', esc(telefoneBR(p.celular))) + (ehSim(p.menor) ? dado('Responsável', esc(p.responsavel_nome) + (p.responsavel_celular ? ' · ' + esc(telefoneBR(p.responsavel_celular)) : '')) : '') + dado('E-mail', esc(p.email)) +
       dado('Canal de lembrete', esc(ROTULO_CANAL[p.canal_lembrete] || p.canal_lembrete) + (p.canal_lembrete === 'telegram' ? (p.telegram_vinculado === 'sim' ? ' (vinculado)' : ' (ainda não vinculado)') : '')) +
       dado('Último acesso', esc(dataHoraBR(d.ultimo_acesso))) + dado('Aceitou o termo em', esc(dataHoraBR(p.aceitou_termo_em))) + dado('Observações administrativas', esc(p.observacoes_admin)) +
-      '<div class="mt2"><span class="rotulo">Consentimentos</span><div class="consentimentos">' + (p.aceitou_termo_em && c ? chipC('Termo', c.termo) + chipC('Nome dos remédios', c.mostrar_nome_remedio) + chipC('Compartilha o que tomou', c.compartilhar_tomadas) + chipC('Resumo por e-mail', c.email) + chipC('Dicas', c.dicas) : '<span class="suave">Ainda não ativou o app.</span>') + '</div></div>' +
+      '<div class="mt2"><span class="rotulo">Consentimentos</span><div class="consentimentos">' + (p.aceitou_termo_em && c ? chipC('Termo', c.termo) + chipC('Nome dos remédios', c.mostrar_nome_remedio) + chipC('Compartilha o que tomou', c.compartilhar_tomadas) + chipC('Resumo por e-mail', c.email) + chipC('Dicas', c.dicas) : '<span class="suave">Ainda não ativou o app.</span>') + '</div>' + (p.aceitou_termo_em && c ? '<p class="suave mt1">Quem escolhe é o paciente, no primeiro acesso ao app. Ele pode mudar depois, em Mais.</p>' : '') + '</div>' +
       (p.nome === 'Paciente removido' ? '<div class="aviso aviso-neutro mt2">Os dados pessoais deste cadastro foram apagados.</div>' : (somenteLeitura() ? '' : '<div class="mt3"><span class="rotulo">Situação</span><div class="linha">' + statusBotoes + '</div></div>') +
       '<div class="mt3 linha"><button class="btn btn-p" type="button" data-acao="novoConvite" data-id="' + esc(p.id_paciente) + '" data-nome="' + esc(p.nome) + '"' + (p.status === 'encerrado' ? ' disabled title="Acompanhamento encerrado"' : '') + '>' + icone('documento', 16) + 'Novo convite</button>' +
       (p.status !== 'convidado' ? '<button class="btn btn-secundario btn-p" type="button" data-acao="redefinirPin" data-id="' + esc(p.id_paciente) + '" data-nome="' + esc(p.nome) + '"' + (p.status === 'encerrado' ? ' disabled title="Acompanhamento encerrado"' : '') + '>' + icone('chave', 16) + 'Redefinir PIN</button>' : '') +
       (p.status === 'convidado' ? '<button class="btn btn-discreto btn-p" type="button" data-acao="whatsapp" data-tipo="convite" data-id="' + esc(p.id_paciente) + '">' + icone('telefone', 16) + 'WhatsApp do convite</button>' : '') +
       '<button class="btn btn-secundario btn-p" type="button" data-acao="exportar" data-id="' + esc(p.id_paciente) + '">' + icone('baixar', 16) + 'Exportar dados</button>' +
-      '<button class="btn btn-perigo btn-p" type="button" data-acao="excluir" data-id="' + esc(p.id_paciente) + '" data-nome="' + esc(p.nome) + '"' + (perfilPublica() ? '' : ' disabled title="Só a médica exclui"') + '>' + icone('lixeira', 16) + 'Excluir</button></div>') +
+      '<button class="btn btn-perigo btn-p" type="button" data-acao="excluir" data-id="' + esc(p.id_paciente) + '" data-nome="' + esc(p.nome) + '"' + (perfilPublica() ? '' : ' disabled title="Só a médica exclui"') + '>' + icone('lixeira', 16) + 'Excluir</button></div><p class="suave mt1">Exportar dados baixa um arquivo com os dados deste paciente.</p>') +
       (d.convites && d.convites.length ? '<div class="mt3"><span class="rotulo">Convites</span>' + d.convites.map(function (cv) { return '<div class="dado"><span class="valor">' + (cv.codigo ? esc(cv.codigo) : 'Convite') + ' ' + chip(cv.vencido ? 'expirado' : cv.status) + '</span><span class="suave">criado ' + esc(dataHoraBR(cv.criado_em)) + ' · vale até ' + esc(dataHoraBR(cv.expira_em)) + '</span></div>'; }).join('') + (somenteLeitura() ? '<p class="suave mt1">O código do convite aparece só para quem atende o paciente.</p>' : '') + '</div>' : '') +
       '</section>';
-    var dir = cartaoPlano(p, d.plano_atual, d.rascunho) + cartaoTomadas(d.tomadas) + cartaoExames(p, d.exames) + cartaoDuvidasPaciente(d.duvidas) + cartaoConsultasPaciente(d.consultas);
+    var dir = cartaoPlano(p, d.plano_atual, d.rascunho) + cartaoTomadas(d.tomadas) + cartaoExames(p, d.exames) + cartaoDuvidasPaciente(d.duvidas) + cartaoConsultasPaciente(p, d.consultas, d.retorno_sugerido);
     pintar(cont, '<div class="grade grade-2"><div>' + esq + '</div><div>' + dir + '</div></div>');
   });
 }
@@ -798,8 +798,16 @@ function cartaoDuvidasPaciente(duvidas) {
   });
   return html + '</section>';
 }
-function cartaoConsultasPaciente(consultas) {
-  var html = '<section class="cartao"><div class="cartao-cabeca"><h3>Consultas</h3><button class="btn btn-discreto btn-p" type="button" data-acao="navegar" data-tela="consultas">Ver agenda</button></div>';
+function cartaoConsultasPaciente(p, consultas, retorno) {
+  /* com pedido em aberto, marcar é responder ao pedido: senão ele ficaria esperando e viraria uma segunda consulta */
+  var aberto = (consultas || []).filter(function (c) { return c.status === 'pedido' || c.status === 'remarcar'; })[0];
+  var marcar = function (rotulo, classe, data, hora) { return '<button class="btn ' + classe + ' btn-p" type="button" data-acao="novaConsulta" data-id="' + esc(p.id_paciente) + '" data-nome="' + esc(p.nome) + '" data-data="' + esc(data) + '" data-hora="' + esc(hora) + '">' + rotulo + '</button>'; };
+  var html = '<section class="cartao"><div class="cartao-cabeca"><h3>Consultas</h3><div class="linha">' + (p.status === 'encerrado' ? '' : aberto ? '<button class="btn btn-secundario btn-p" type="button" data-acao="confirmarConsulta" data-id="' + esc(aberto.id_consulta) + '" data-nome="' + esc(p.nome) + '" data-opcoes="' + esc(aberto.opcoes_pedidas) + '" data-obs="' + esc(aberto.observacao) + '">Confirmar horário</button>' : marcar('Marcar consulta', 'btn-secundario', '', '')) + '<button class="btn btn-discreto btn-p" type="button" data-acao="navegar" data-tela="consultas">Ver agenda</button></div></div>';
+  if (retorno) {
+    var dela = ' dias da consulta de ' + esc(dataBR(retorno.ultima_consulta));
+    html += '<div class="aviso aviso-neutro"><strong>' + (retorno.data ? 'Sugestão de retorno: ' + esc(dataLonga(retorno.data).split(',')[0] + ', ' + dataBR(retorno.data)) : 'Retorno sem data marcada') + '</strong><br>O prazo de ' + esc(retorno.dias) + dela + (retorno.passou ? ' já passou.' : ' vai até ' + esc(dataBR(retorno.limite)) + '.') +
+      (retorno.data && !somenteLeitura() ? '<div class="mt1">' + marcar('Usar esta data', '', retorno.data, retorno.hora) + '</div>' : '') + '</div>';
+  }
   if (!consultas || !consultas.length) return html + '<p class="suave">Nenhuma consulta registrada.</p></section>';
   consultas.slice().sort(function (a, b) { return (b.data_hora || b.criado_em).localeCompare(a.data_hora || a.criado_em); }).forEach(function (c) {
     html += '<div class="dado"><span class="valor">' + chip(c.status) + ' ' + (c.data_hora ? esc(dataHoraBR(c.data_hora)) : '<span class="suave">sem data</span>') + (c.opcoes_pedidas ? ' · pediu: ' + esc(c.opcoes_pedidas) : '') + '</span>' + (c.observacao ? '<span class="suave">' + esc(c.observacao) + '</span>' : '') + '</div>';
@@ -1300,12 +1308,23 @@ function telaConsultas(cont) {
     pintar(cont, html);
   });
 }
+function avisarDiaDaSemana() {
+  document.getElementById('cc-data').addEventListener('input', function () { document.getElementById('cc-dia').textContent = dataValida(this.value) ? dataLonga(this.value) : 'Escolha a data para ver o dia da semana.'; });
+}
+/* a clínica marca sem pedido do paciente; data e hora podem vir da sugestão de retorno, e continuam editáveis */
+function modalNovaConsulta(id, nome, data, hora) {
+  abrirModal('Marcar consulta · ' + nome, '<form data-form="salvarNovaConsulta" data-id="' + esc(id) + '" novalidate>' +
+    '<div class="campos-2 mt2"><div class="campo"><label class="rotulo" for="cc-data">Data</label><input id="cc-data" name="data" type="date" required autofocus min="' + hojeISO() + '" value="' + esc(data) + '"><span class="ajuda" id="cc-dia" aria-live="polite">' + (data ? esc(dataLonga(data)) : 'Escolha a data para ver o dia da semana.') + '</span></div><div class="campo"><label class="rotulo" for="cc-hora">Hora</label><input id="cc-hora" name="hora" type="time" required value="' + esc(hora) + '"></div></div>' +
+    '<div class="campo"><label class="rotulo" for="cc-obs">Observação (opcional)</label><input id="cc-obs" name="observacao" maxlength="300" placeholder="Ex.: retorno, trazer exames" value="' + (data ? 'Retorno' : '') + '"><span class="ajuda">O paciente vê este texto.</span></div>' +
+    '<div class="modal-rodape"><button class="btn btn-secundario" type="button" data-acao="fecharModal">Cancelar</button><button class="btn" type="submit">Marcar consulta</button></div></form>');
+  avisarDiaDaSemana();
+}
 function modalConfirmarConsulta(id, nome, opcoes, obs) {
   abrirModal('Confirmar horário · ' + nome, (opcoes ? '<div class="aviso aviso-neutro">O paciente pediu: ' + esc(opcoes) + (obs ? '<br>Observação do pedido: ' + esc(obs) : '') + '</div>' : '') + '<form data-form="salvarConfirmacao" data-id="' + esc(id) + '" novalidate>' +
     '<div class="campos-2 mt2"><div class="campo"><label class="rotulo" for="cc-data">Data</label><input id="cc-data" name="data" type="date" required autofocus min="' + hojeISO() + '"><span class="ajuda" id="cc-dia" aria-live="polite">Escolha a data para ver o dia da semana.</span></div><div class="campo"><label class="rotulo" for="cc-hora">Hora</label><input id="cc-hora" name="hora" type="time" required></div></div>' +
     '<div class="campo"><label class="rotulo" for="cc-obs">Observação (opcional)</label><input id="cc-obs" name="observacao" placeholder="Ex.: retorno, trazer exames"><span class="ajuda">O paciente vê este texto. Em branco, fica a observação do pedido.</span></div>' +
     '<div class="modal-rodape"><button class="btn btn-secundario" type="button" data-acao="fecharModal">Cancelar</button><button class="btn" type="submit">Confirmar consulta</button></div></form>');
-  document.getElementById('cc-data').addEventListener('input', function () { document.getElementById('cc-dia').textContent = dataValida(this.value) ? dataLonga(this.value) : 'Escolha a data para ver o dia da semana.'; });
+  avisarDiaDaSemana();
 }
 
 /* ============================================================
@@ -1538,6 +1557,7 @@ var acoes = {
     seguir.then(function (sim) { if (!sim) return; botaoCarregando(el, true); chamar('painelExameStatus', id, st).then(function (x) { toast(st === 'pedido' ? 'Desfeito. O exame voltou para ' + (ROTULO_STATUS[x.status] || x.status).toLowerCase() + '.' : 'Exame atualizado.', 'ok'); renderizar(true); }).catch(function (e) { botaoCarregando(el, false); mostrarErro(e); }); });
   },
   filtroDuvidas: function (el) { irPara('duvidas', {filtro: el.dataset.filtro}, true); },
+  novaConsulta: function (el) { modalNovaConsulta(el.dataset.id, el.dataset.nome, el.dataset.data, el.dataset.hora); },
   confirmarConsulta: function (el) { modalConfirmarConsulta(el.dataset.id, el.dataset.nome, el.dataset.opcoes, el.dataset.obs); },
   consultaStatus: function (el) {
     var st = el.dataset.status, id = el.dataset.id;
@@ -1577,13 +1597,21 @@ var formularios = {
       if (e.erro === 'duvida_respondida') chamar('painelDuvidas', 'todas').then(function (l) { l.filter(function (d) { return d.id_duvida === form.dataset.id; }).forEach(mostrar); }).catch(mostrarErro);
     });
   },
+  salvarNovaConsulta: function (form, btn) {
+    var d = dadosFormulario(form);
+    if (!dataValida(d.data) || !/^\d{2}:\d{2}$/.test(d.hora)) { erroCampo(dataValida(d.data) ? 'cc-hora' : 'cc-data', 'Informe a data e a hora.'); return; }
+    botaoCarregando(btn, true);
+    chamar('painelConsultaNova', form.dataset.id, d.data + ' ' + d.hora, d.observacao).then(function (c) {
+      fecharModal(); toast('Consulta marcada para ' + dataHoraBR(c.data_hora) + '.', 'ok'); renderizar(true); if (c.aviso_whatsapp) modalWhatsapp(c.aviso_whatsapp, 'nova');
+    }).catch(function (e) { botaoCarregando(btn, false); if (e.erro === 'data_invalida' || e.erro === 'consulta_repetida') erroCampo(d.data === hojeISO() || e.erro === 'consulta_repetida' ? 'cc-hora' : 'cc-data', e.msg); else mostrarErro(e); });
+  },
   salvarConfirmacao: function (form, btn) {
     var d = dadosFormulario(form);
     if (!dataValida(d.data) || !/^\d{2}:\d{2}$/.test(d.hora)) { erroCampo(dataValida(d.data) ? 'cc-hora' : 'cc-data', 'Informe a data e a hora.'); return; }
     botaoCarregando(btn, true);
     chamar('painelConsultaConfirmar', form.dataset.id, d.data + ' ' + d.hora, d.observacao).then(function (c) {
       fecharModal(); toast('Consulta confirmada para ' + dataHoraBR(c.data_hora) + '.', 'ok'); renderizar(true); if (c.aviso_whatsapp) modalWhatsapp(c.aviso_whatsapp, true);
-    }).catch(function (e) { botaoCarregando(btn, false); if (e.erro === 'data_invalida') erroCampo(d.data === hojeISO() ? 'cc-hora' : 'cc-data', e.msg); else mostrarErro(e); });
+    }).catch(function (e) { botaoCarregando(btn, false); if (e.erro === 'data_invalida' || e.erro === 'consulta_repetida') erroCampo(d.data === hojeISO() || e.erro === 'consulta_repetida' ? 'cc-hora' : 'cc-data', e.msg); else mostrarErro(e); });
   },
   salvarDica: function (form, btn) {
     var d = dadosFormulario(form); if (form.dataset.id) d.id_dica = form.dataset.id;

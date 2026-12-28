@@ -1002,8 +1002,13 @@
     };
     estado.temporizadorNomes = setTimeout(tick, 1000);
   }
+  /* combinado da clínica sobre retorno e renovação (TEXTO_RETORNO na Config); sem texto, não aparece */
+  function avisoRetornoHtml(classe) {
+    var t = (estado.config && estado.config.aviso_retorno) || '';
+    return t ? '<div class="aviso' + (classe ? ' ' + classe : '') + '" data-aviso-retorno>' + icone('calendario') + '<span>' + h(t) + '</span></div>' : '';
+  }
   function pedirRenovacao() {
-    abrirModal('<h2 id="modal-titulo">Pedir renovação da receita?</h2><p class="pequeno">A clínica recebe o pedido, a médica avalia e a resposta chega em até ' + h((estado.config && estado.config.prazo_resposta_duvidas) || '1 dia útil') + '. A nova receita é entregue da forma combinada com a clínica.</p>' +
+    abrirModal('<h2 id="modal-titulo">Pedir renovação da receita?</h2><p class="pequeno">A clínica recebe o pedido, a médica avalia e a resposta chega em até ' + h((estado.config && estado.config.prazo_resposta_duvidas) || '1 dia útil') + '. A nova receita é entregue da forma combinada com a clínica.</p>' + avisoRetornoHtml() +
       '<div class="acoes"><button type="button" class="botao botao--secundario" data-acao="modal-fechar">Agora não</button><button type="button" class="botao botao--destaque" data-acao="renovar-confirmar" data-foco-inicial>Pedir renovação</button></div>');
   }
   function confirmarRenovacao(botao) {
@@ -1077,6 +1082,7 @@
   };
   function htmlDicas() {
     var d = estado.dicas || {liberadas: []}, html = '<main class="tela" id="tela">' + topoHtml('Dicas');
+    if (estado.config && estado.config.aviso_retorno) html += '<section class="cartao mb3"><div class="cartao__titulo"><span class="tile">' + icone('calendario') + '</span><h2>Retorno e renovação de receita</h2></div><p class="pequeno livre">' + h(estado.config.aviso_retorno) + '</p></section>';
     if (estado.paciente && estado.paciente.aceita_dicas === 'nao') {
       return html + '<div class="cartao"><div class="cartao__titulo"><span class="tile">' + icone('estrela') + '</span><h2>As dicas estão desligadas</h2></div><p>Para voltar a receber, ligue "Receber dicas da clínica" nas preferências.</p>' +
         '<button type="button" class="botao botao--secundario mt3" data-acao="ir" data-tela="mais">' + icone('engrenagem') + ' Abrir preferências</button></div></main>';
@@ -1108,7 +1114,7 @@
   function htmlDuvidas() {
     var html = '<main class="tela" id="tela">' + topoHtml('Dúvidas', estado.voltar) + prazoUrgenciaHtml();
     html += '<section aria-labelledby="t-nova"><div class="secao"><h2 id="t-nova">Nova dúvida</h2></div><form class="cartao" data-form="duvida" novalidate>' +
-      '<label class="campo"><span class="campo__rotulo">Sobre o quê?</span><select class="campo__entrada" name="categoria" required>' + Object.keys(CATEGORIAS).map(function (k) { return '<option value="' + k + '">' + h(CATEGORIAS[k]) + '</option>'; }).join('') + '</select></label>' +
+      '<label class="campo"><span class="campo__rotulo">Sobre o quê?</span><select class="campo__entrada" name="categoria" required>' + Object.keys(CATEGORIAS).map(function (k) { return '<option value="' + k + '">' + h(CATEGORIAS[k]) + '</option>'; }).join('') + '</select></label>' + avisoRetornoHtml('oculto') +
       '<label class="campo"><span class="campo__rotulo">Sua dúvida</span><textarea class="campo__entrada" name="texto" maxlength="600" minlength="5" required placeholder="Escreva com suas palavras" aria-describedby="contador-duvida"></textarea></label><p class="contador" id="contador-duvida" data-contador>0 de 600 caracteres</p>' +
       '<p class="campo__erro oculto" role="alert" data-erro-form></p>' +
       '<button type="submit" class="botao botao--destaque botao--largo" data-botao-enviar>' + icone('aviao') + ' Enviar dúvida</button></form></section>';
@@ -1152,7 +1158,7 @@
   function consultaHtml(cs) {
     var rotulo = rotuloConsulta(cs.status), futura = cs.data_hora && cs.data_hora >= agoraISO();
     var html = '<li class="cartao' + (cs.status === 'realizada' || cs.status === 'cancelada' ? ' cartao--interno' : '') + '"><div class="linha linha--topo"><span class="tile' + (futura || cs.status === 'pedido' ? '' : ' tile--neutro') + '">' + icone('calendario') + '</span><div class="cresce">' + quandoConsulta(cs) +
-      (cs.opcoes_pedidas ? '<div class="pequeno suave">Opções pedidas: ' + h(cs.opcoes_pedidas) + '</div>' : '') + (cs.observacao ? '<div class="pequeno suave livre">' + h(cs.observacao) + '</div>' : '') + '<div class="mini suave">Pedido em ' + h(fData(cs.criado_em)) + '</div></div><span class="chip chip--' + rotulo.classe + '">' + rotulo.texto + '</span></div>';
+      (cs.opcoes_pedidas ? '<div class="pequeno suave">Opções pedidas: ' + h(cs.opcoes_pedidas) + '</div>' : '') + (cs.observacao ? '<div class="pequeno suave livre">' + h(cs.observacao) + '</div>' : '') + '<div class="mini suave">' + (cs.opcoes_pedidas ? 'Pedido em ' : 'Marcada em ') + h(fData(cs.criado_em)) + '</div></div><span class="chip chip--' + rotulo.classe + '">' + rotulo.texto + '</span></div>';
     if (cs.status === 'confirmada' && futura) {
       html += '<div class="acoes">' + botaoConsulta(cs, 'confirmo', 'botao--destaque cresce') + botaoConsulta(cs, 'remarcar', 'botao--secundario cresce') + '</div>';
     } else if (cs.status === 'presenca_confirmada' && futura) {
@@ -1505,6 +1511,10 @@
         estado.ativacao.consent[alvo.getAttribute('data-consent')] = alvo.checked;
         var continuar = raiz.querySelector('[data-acao="ativar-passo3"]');
         if (continuar) continuar.disabled = !estado.ativacao.consent.termo;
+      }
+      if (alvo.name === 'categoria' && alvo.form) {
+        var avisoRet = alvo.form.querySelector('[data-aviso-retorno]');
+        if (avisoRet) avisoRet.classList.toggle('oculto', alvo.value !== 'renovacao');
       }
       if (alvo.name === 'canal') {
         var campo = alvo.form && alvo.form.querySelector('[data-campo-email]');
